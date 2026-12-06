@@ -1,5 +1,6 @@
 # 后续 Agent 入口
 
+- [IP 设计与表情包](../ip-design/README.md)记录从参考拆解、角色减笔到聊天缩略图检查的方法，以及实际案例和取舍。
 - [按既有旋律创作新词](creative-song-workflow.md)：跨题材的方法、来源、阅读顺序、乐句模板与验收边界。
 - [先看社区作品，再做视频](community-first-video-workflow.md)：先实看参考、拆铺垫与反转、做短开头，再独立看片返修；与根 [AGENTS 的七条视频开工规则](../AGENTS.md#视频内容开工规则)配套。
 - [视频图片清晰度返修](visual-source-refresh.md)：找同帧、锁定表情和道具、做满屏构图，保留原件与改版索引。
