@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1094" height="1080" viewBox="0 0 1094 1080" role="img" aria-labelledby="title">
+  <title id="title">蓝色 23 号球衣跑姿第六帧</title>
+  <defs>
+    <path id="ball" d="M365 718       C348 706 337 687 332 666 C325 638 333 600 343 568       C357 528 385 489 413 465 C420 441 448 413 477 396       C503 381 532 370 566 362 C555 338 545 314 542 293       C539 280 547 275 558 279 C582 282 610 298 636 313       C664 330 691 349 711 368 C751 386 785 413 810 446       C839 481 853 520 859 561 C867 612 860 656 846 694       C832 738 804 774 766 798 C729 819 688 831 640 835       C583 840 537 834 492 818 C453 804 417 782 389 750       C380 740 372 729 365 718 Z" />
+    <clipPath id="ball-interior"><use href="#ball" /></clipPath>
+  </defs>
+  <g fill="#fff" stroke="#10100f" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M281 707 C270 710 264 722 267 735       C271 752 289 763 310 770 C339 781 373 783 394 760       L409 732 L366 710 C341 718 310 716 281 707 Z" />
+    <path d="M365 718 C342 732 306 721 281 708       C249 687 226 650 222 610 C216 569 226 525 244 495       C262 466 290 453 310 458 C334 460 350 474 340 494       C329 517 307 538 296 566 C284 591 288 620 296 644       C304 661 315 671 334 680 C342 698 354 712 365 718 Z" />
+    <path d="M707 821 C715 822 722 823 725 829       C731 847 740 862 754 865 C767 866 777 858 777 840       C780 824 775 811 761 797 L730 797 Z" />
+  </g>
+
+  <use href="#ball" fill="#fff" />
+  <g clip-path="url(#ball-interior)">
+    <path fill="#123dbb" d="M320 623 C350 630 381 651 410 669 C464 696 513 716 560 732       C611 750 653 771 697 777 C751 785 804 750 849 696       L891 771 L851 894 L307 886 Z" />
+    <path fill="none" stroke="#1035a6" stroke-width="5" stroke-linecap="round" d="M432 779 C450 792 474 803 493 809" />
+    <path fill="none" stroke="#123371" stroke-width="4.5" stroke-linecap="round" d="M320 623 C350 630 381 651 410 669 C464 696 513 716 560 732       C611 750 653 771 697 777 C751 785 804 750 849 696" />
+    <path fill="none" stroke="#fdfbf4" stroke-width="7.5" stroke-linecap="round" d="M725 795 C741 793 756 789 774 778" />
+    <path fill="none" stroke="#ce2443" stroke-width="4.8" stroke-linecap="round" d="M725 794 C741 792 756 788 774 777" />
+    <g transform="translate(-8 -1)" fill="none" stroke="#fdfdfb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" aria-label="77">
+      <path d="M3 3 C17 2 33 2 48 3 C36 16 25 31 20 48" transform="translate(614.00 781) scale(0.7818 0.82)" /><path d="M3 3 C17 2 33 2 48 3 C36 16 25 31 20 48" transform="translate(660.13 781) scale(0.7818 0.82)" /></g>
+  </g>
+
+  <use href="#ball" fill="none" stroke="#10100f" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M565 361 C568 370 573 381 579 392" fill="none" stroke="#10100f" stroke-width="9.5" stroke-linecap="round" />
+  <g id="vj-hair" clip-path="url(#ball-interior)">
+    <g transform="translate(588 360) rotate(4) scale(.60 .50)">
+      <path d="M0 125C7 106 16 94 28 85C28 67 41 53 55 55             C61 35 78 28 92 34C100 15 120 11 135 21C150 5 170 8 182 20             C200 16 215 27 220 42C238 42 249 56 249 70             C265 73 278 87 278 100C287 108 293 120 295 130             C255 109 202 96 151 100C93 99 41 108 0 125Z" fill="#211f22" />
+          <path d="M5 118C50 96 100 87 152 87C204 86 252 99 289 119             C292 125 291 133 288 139C247 119 201 111 151 111             C97 110 50 120 8 139C4 132 3 124 5 118Z" fill="#fcfcfc" stroke="#aeb1ba" stroke-width="5" stroke-linejoin="round" />
+          <path d="M79 112C107 105 131 103 151 103C176 103 200 106 218 111" fill="none" stroke="#dfe1e7" stroke-width="3.3" stroke-linecap="round" />
+    </g>
+  </g>
+  <path fill="#0a0a09" d="M738 493     C749 486 764 470 777 473 C796 474 819 499 824 520     C831 540 826 552 829 571 C833 587 837 604 831 623     C827 641 816 650 804 656 C790 676 777 689 758 684     C738 682 719 668 704 651 C679 636 667 610 667 582     C666 563 673 543 686 525 C697 510 719 498 738 493 Z" />
+  <path fill="#fff" d="M735 523     C744 514 765 500 780 504 C798 509 807 527 810 542     C812 557 814 571 803 576 C781 590 758 580 744 572     C729 565 720 555 722 544 C723 535 729 528 735 523 Z" />
+  <path fill="#fff" d="M705 624     C710 609 727 596 741 595 C761 595 770 615 775 631     C781 647 781 655 773 664 C766 672 754 669 745 665     C729 657 715 644 708 636 C704 632 704 627 705 624 Z" />
+  <path fill="#fff" d="M794 602 C799 595 809 591 815 597     C821 602 820 612 814 623 C810 632 805 637 798 634     C790 630 787 612 794 602 Z" />
+  <path fill="#ffe694" d="M693 573     C694 562 701 557 706 560 C713 562 715 573 712 583     C710 590 701 590 696 588 C692 586 692 580 693 573Z" />
+  <path fill="none" stroke="#10100f" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M696 698 C705 707 723 715 739 712 C757 708 770 718 769 732       C766 751 737 756 716 758 C687 760 656 750 636 731" />
+</svg>

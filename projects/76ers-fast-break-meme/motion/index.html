@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280,height=720">
+  <title>76 人快攻跟拍测试</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #122141;
+    }
+    #motion { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+    #court { position: absolute; top: 0; left: 0; height: 720px; width: 1689px; transform: translateX(-18px); }
+    #formation { position: absolute; inset: 0; }
+    .runner { position: absolute; width: var(--size); height: var(--size); }
+    .poses { position: absolute; inset: 0; overflow: hidden; }
+    .poses img { position: absolute; top: 0; left: 0; width: calc(var(--size) * 6); height: var(--size); }
+    .shadow {
+      position: absolute;
+      left: 23%;
+      right: 18%;
+      top: 84%;
+      height: 14px;
+      border-radius: 50%;
+      background: #122141;
+      opacity: .20;
+      transform: skewX(-14deg);
+    }
+    .maxey { --size: 224px; left: 525px; top: 382px; }
+    .vj { --size: 222px; left: 324px; top: 349px; }
+    .brown { --size: 230px; left: 130px; top: 376px; }
+    .james { --size: 244px; left: 765px; top: 353px; }
+  </style>
+</head>
+<body>
+  <main id="motion" data-composition-id="sixers-follow" data-start="0" data-duration="4.2" data-width="1280" data-height="720">
+    <img id="court" class="clip" src="assets/court.jpg" alt="" data-start="0" data-duration="4.2" data-track-index="0" data-layout-ignore>
+    <div id="formation">
+      <div class="runner brown" data-phase="4" data-cadence="10">
+        <div class="shadow"></div><div class="poses" data-layout-allow-overflow><img src="assets/brown-poses.png" alt="杰伦·布朗"></div>
+      </div>
+      <div class="runner vj" data-phase="1" data-cadence="10">
+        <div class="shadow"></div><div class="poses" data-layout-allow-overflow><img src="assets/vj-poses.png" alt="VJ"></div>
+      </div>
+      <div class="runner maxey" data-phase="3" data-cadence="12">
+        <div class="shadow"></div><div class="poses" data-layout-allow-overflow><img src="assets/maxey-poses.png" alt="马克西"></div>
+      </div>
+      <div class="runner james" data-phase="0" data-cadence="11">
+        <div class="shadow"></div><div class="poses" data-layout-allow-overflow><img src="assets/james-poses.png" alt="詹姆斯"></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    timeline.fromTo('#court', { x: -18 }, { x: -397, duration: 4.08, ease: 'none' }, 0.12);
+    timeline.fromTo('#formation', { x: 0 }, { x: 48, duration: 4.08, ease: 'none' }, 0.12);
+    timeline.to('.james', { x: 12, duration: 4.08, ease: 'none' }, 0.12);
+    timeline.to('.maxey', { x: 73, duration: 3.88, ease: 'power1.in' }, 0.32);
+
+    for (const runner of document.querySelectorAll('.runner')) {
+      const strip = runner.querySelector('img');
+      const phase = Number(runner.dataset.phase);
+      const cadence = Number(runner.dataset.cadence);
+      const size = parseInt(getComputedStyle(runner).getPropertyValue('--size'), 10);
+      for (let step = 0; step / cadence < 4.2; step++) {
+        const pose = (step + phase) % 6;
+        timeline.set(strip, { x: -pose * size }, step / cadence);
+      }
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['sixers-follow'] = timeline;
+    timeline.seek(0);
+  </script>
+</body>
+</html>
