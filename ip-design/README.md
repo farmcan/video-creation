@@ -1,5 +1,6 @@
 # IP 设计档案
 
+- [Crabro · Bro 1 和 Bro 2](../ip/crabro/README.md)收录双蟹定稿、透明全身图和短内容的角色约定。
 - [侧眼鼠](side-eye-mouse/README.md)记录从照片提取神态、舍弃复杂造型、改成线稿的过程。两张简稿待选。
 - [侧眼鼠参考图与来源](side-eye-mouse/REFERENCES.md)记录每张参考图看了什么、借用了什么，以及热度数据的口径。
 - [角色怎么扩展](EXTENSION.md)记录从一张主形象扩到不同表情、动作和媒介的办法，附侧眼鼠验证题与可复制模板。
