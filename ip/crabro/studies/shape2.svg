@@ -1,0 +1,35 @@
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>Crabro · 一拍即合</title>
+<defs>
+ <g id="frame" stroke="#44242a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="none">
+   <defs><path id="arms" d="M39 127Q37 184 116 160M106 184Q59 178 34 213M117 183Q82 190 77 232M131 177Q115 214 124 240M146 181Q170 200 173 240M160 175Q205 181 213 228M186 167Q236 165 250 206" /></defs><use xlink:href="#arms" stroke-width="25"/>
+   <use xlink:href="#arms" stroke="#e24424" stroke-width="11"/>
+  </g>
+  <path d="M18 130Q4 102 28 88Q33 85 35 92L41 111L52 97Q58 92 61 100C76 141 33 159 18 130Z"/>
+  <path d="M99 139L88 93Q75 55 107 50C124 48 143 62 137 91L129 134Z"/>
+  <path d="M163 133L151 85C144 40 202 38 201 79L193 135Z"/>
+  <path d="M56 171C56 129 92 111 151 111C207 111 240 130 240 169C240 198 207 217 147 217C89 217 56 200 56 171Z"/>
+  <g fill="#ffb177" stroke="none">
+   <ellipse cx="95" cy="159" rx="12" ry="6"/>
+   <ellipse cx="196" cy="159" rx="12" ry="6"/>
+  </g>
+ </g>
+ <g id="magic">
+  <path d="M320 89C290 44 232 62 228 112C223 159 265 191 320 221V188Q313 148 272 142Q262 139 272 136Q311 132 320 96Z"/>
+  <path fill="none" stroke="#ffb177" stroke-width="8" stroke-linecap="round" d="M247 106Q252 86 273 83"/>
+ </g>
+</defs>
+<use xlink:href="#frame" fill="#ff662a"/>
+<use xlink:href="#frame" fill="#ff503d" transform="translate(640) scale(-1 1)"/>
+<g fill="#382029">
+ <path d="M104 80L132 78C133 105 103 106 104 80M166 80L195 78C195 104 166 106 166 80"/>
+ <path fill="#fff4d9" d="M445 75H484Q484 97 464 98Q446 98 445 75M508 75H547Q547 97 528 98Q509 98 508 75"/>
+ <path d="M445 75H468C472 90 461 98 455 94Q445 89 445 75M508 75H531C535 90 524 98 518 94Q508 89 508 75"/>
+ <path d="M92 81L132 78M156 81L195 78M445 75H484M508 75H547" stroke="#44242a" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g stroke="#44242a" stroke-width="6.5" stroke-linejoin="round">
+ <use xlink:href="#magic" fill="#ff662a"/>
+ <use xlink:href="#magic" fill="#ff503d" transform="translate(640) scale(-1 1)"/>
+</g>
+</svg>

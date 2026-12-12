@@ -1,0 +1,37 @@
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>Crabro · 冲锋和刹车</title>
+<defs>
+<g id="fast">
+ <path fill="none" stroke="#BF301B" stroke-width="20" stroke-linecap="round" d="M128 175Q60 164 28 210M113 189Q76 196 62 232M132 192Q107 206 104 241M160 190Q191 205 192 242M178 184Q216 194 227 228M174 173Q243 169 259 203"/>
+ <path fill="none" stroke="#BF301B" stroke-width="22" stroke-linecap="round" d="M127 163Q44 189 43 117M151 172Q240 178 251 123"/>
+</g>
+<path id="pinch" d="M19 130C8 113 16 89 34 82Q42 79 42 87L42 105Q42 110 46 106L57 90Q61 84 66 90C81 111 68 140 46 142Q28 144 19 130Z"/>
+<g id="snap">
+ <path d="M210 109C214 64 255 33 292 51Q300 55 295 62L264 98Q260 103 266 102L303 94Q312 92 312 103C311 141 275 167 238 154Q206 143 210 109Z"/>
+</g>
+</defs>
+<g fill="#ff5325">
+ <use xlink:href="#fast"/>
+ <use xlink:href="#pinch" transform="rotate(-18 43 117)"/>
+ <path d="M58 157C64 127 107 116 145 114C181 112 214 126 225 147Q236 169 214 187C179 216 101 218 67 193Q51 181 58 157Z"/>
+ <path d="M109 139L102 94H127L133 136ZM163 128L159 88H184L186 123Z"/>
+ <circle cx="114" cy="91" r="26"/>
+ <circle cx="171" cy="85" r="26"/>
+ <path fill="#341F25" d="M109 92L136 90C137 114 107 120 109 92M166 86L193 84C194 108 164 114 166 86"/>
+ <path d="M94 94L135 90M151 88L192 84" stroke="#341F25" stroke-width="5" stroke-linecap="round"/>
+ <path d="M192 143q-7 12-20 9" stroke="#341F25" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <use xlink:href="#snap"/>
+</g>
+<g transform="translate(640) scale(-1 1)" fill="#f63e31">
+ <use xlink:href="#fast"/>
+ <use xlink:href="#pinch" transform="translate(-6 -7) rotate(13 43 117)"/>
+ <path d="M61 143Q65 109 104 109H170Q208 109 215 143L220 169Q224 210 180 210H102Q55 210 57 175Z"/>
+ <path d="M96 133V85H120V133ZM155 135V86H179V135Z"/>
+ <circle cx="108" cy="79" r="28"/>
+ <circle cx="167" cy="79" r="28"/>
+ <path fill="#fff3d8" d="M85 79H131A23 23 0 0 1 85 79M144 79H190A23 23 0 0 1 144 79"/>
+ <path fill="#341F25" d="M108 79H131Q131 94 115 101Q102 95 108 79M167 79H190Q190 94 174 101Q161 95 167 79"/>
+ <path d="M86 78H130M145 78H189M158 144H174" fill="none" stroke="#341F25" stroke-width="6" stroke-linecap="round"/>
+ <use xlink:href="#snap" transform="translate(-10 0) rotate(-16 251 118)"/>
+</g>
+</svg>

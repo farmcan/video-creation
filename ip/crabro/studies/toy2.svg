@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+<title>Crabro · 包在我身上？</title>
+<defs>
+<g id="leg">
+ <path d="M0 0Q-29-15-49 28Q-54 42-39 37Q-19 24-7 24L17 26Z"/>
+</g>
+<g id="six">
+ <use href="#leg" transform="translate(83 180) rotate(8)"/>
+ <use href="#leg" transform="translate(105 194) rotate(-7)"/>
+ <use href="#leg" transform="translate(128 200) rotate(-31)"/>
+ <use href="#leg" transform="translate(222 179) scale(-1 1) rotate(12)"/>
+ <use href="#leg" transform="translate(201 192) scale(-1 1) rotate(-6)"/>
+ <use href="#leg" transform="translate(177 199) scale(-1 1) rotate(-33)"/>
+</g>
+<g id="arms">
+ <path d="M51 110Q52 161 85 159L90 176Q30 187 30 110Z"/>
+ <path d="M191 157Q254 156 252 114L276 118Q284 186 209 189Z"/>
+</g>
+<g id="snip">
+ <path d="M-20 40C-42 31-52 6-44-16Q-28-61 25-53Q38-50 31-43L3-19L15-15L9-5L48-11Q61-13 56 1Q40 55-20 40Z"/>
+ <path d="M-39 5Q-29 38 9 36Q-24 37-39 5" fill="#9b231f" stroke="none"/>
+ <path d="M-27-16Q-21-29-8-33" fill="none" stroke="#fff2cb" stroke-width="8"/>
+</g>
+<g id="small">
+ <path d="M-12 26C-34 20-37-13-19-27Q-12-34-10-25L0-6L13-29Q20-34 24-23C40 7 16 36-12 26Z"/>
+</g>
+<g id="left">
+ <path d="M-9 51Q-9 35-19 23C-44-3-33-42-5-42Q30-43 33-5Q34 15 18 28L20 53"/>
+ <path fill="#261919" stroke="none" d="M-17-5L28-8Q31 21 7 22Q-11 24-17-5Z"/>
+ <path fill="#fff6dc" stroke="none" d="M28-4L12 3L26 7Z"/>
+ <path d="M-28-5L29-8" stroke-width="7"/>
+</g>
+<g id="right">
+ <path d="M-14 50L-16 28C-44 8-37-38-8-42Q23-48 32-13Q40 11 16 31L17 48"/>
+ <path fill="#fff6dc" d="M-33-11L32-3C35 42-37 44-33-13Z" stroke-width="7"/>
+ <path fill="#261919" stroke="none" d="M-31-11L5-6C8 32-37 26-31-11Z"/>
+ <path fill="#fff6dc" stroke="none" d="M-30-9L-17-2L-29 2Z"/>
+</g>
+</defs>
+<g stroke="#261919" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" fill="#ff522b">
+ <use href="#six" fill="#ec4022" transform="rotate(-6 146 175)"/>
+ <use href="#arms" transform="rotate(-5 146 164)"/>
+ <use href="#left" transform="translate(99 84) rotate(-13) scale(.91 1)"/>
+ <use href="#left" transform="translate(172 76) rotate(-7) scale(.92 1)"/>
+ <g transform="rotate(-7 148 164)">
+  <path d="M58 146Q78 116 131 116Q200 112 226 139L237 145Q240 200 186 209C125 222 69 209 52 175L49 163L51 150Z"/>
+  <path d="M75 186Q115 205 176 199Q195 197 225 182Q211 212 136 208Q91 206 75 186" fill="#db351c" stroke="none"/>
+  <path fill="#fff7d7" d="M144 155Q170 167 207 145C201 184 167 192 144 155Z" stroke-width="6.5"/>
+  <path fill="none" d="M181 161L183 175M201 141L212 149" stroke-width="4.5"/>
+  <path d="M97 139L106 136M116 135L119 135" stroke="#ffb079" stroke-width="7"/>
+ </g>
+ <use href="#small" transform="translate(40 119) rotate(-19) scale(.94)"/>
+ <use href="#snip" transform="translate(263 102) rotate(-10) scale(.95 1)"/>
+ <g fill="#ff6935">
+  <use href="#six" fill="#f04a24" transform="translate(648 38) scale(-1 .81)"/>
+  <use href="#arms" transform="translate(645 3) scale(-1 1) rotate(9 146 164)"/>
+  <use href="#right" transform="translate(448 79) rotate(-6) scale(.91 1)"/>
+  <use href="#right" transform="translate(525 80) rotate(6) scale(.94 1)"/>
+  <path d="M414 137Q450 105 519 118Q563 124 580 153L586 169C587 211 548 219 490 215Q411 209 406 153L409 142Z"/>
+  <path d="M418 177Q464 216 576 193Q548 218 481 209Q439 206 418 177" fill="#e3441f" stroke="none"/>
+  <path d="M446 165Q460 157 477 166" fill="none" stroke-width="8"/>
+  <path d="M534 143L543 146M554 151L557 153" stroke="#ffba7b" stroke-width="7"/>
+  <use href="#small" transform="translate(598 106) rotate(25) scale(.95)"/>
+  <use href="#snip" transform="translate(381 155) rotate(-32) scale(-.96 .96)"/>
+ </g>
+</g>
+</svg>

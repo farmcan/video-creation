@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+<title>Crabro · 捏捏蟹</title>
+<defs>
+ <radialGradient id="rose" cx=".35" cy=".19" r=".84"><stop stop-color="#ffad77"/><stop offset=".36" stop-color="#ff7b4e"/><stop offset=".72" stop-color="#ff5533"/><stop offset=".934" stop-color="#d6301c"/><stop offset="1" stop-color="#f45f3e"/></radialGradient>
+ <radialGradient id="orange" cx=".35" cy=".19" r=".87"><stop stop-color="#ffbf77"/><stop offset=".38" stop-color="#ff8f45"/><stop offset=".72" stop-color="#ff6128"/><stop offset=".93" stop-color="#d63a1a"/><stop offset="1" stop-color="#f86a34"/></radialGradient>
+ <radialGradient id="pad" cx=".39" cy=".27" r=".76"><stop stop-color="#ffd0a5"/><stop offset=".62" stop-color="#ffab79"/><stop offset="1" stop-color="#f36c40"/></radialGradient>
+ <radialGradient id="leg" cx=".26" cy=".28" r=".79"><stop stop-color="#ff7a39"/><stop offset=".51" stop-color="#f1421d"/><stop offset=".89" stop-color="#bb2118"/><stop offset="1" stop-color="#ef4926"/></radialGradient>
+ <radialGradient id="ivory" cx=".38" cy=".37" r=".63"><stop stop-color="#fffdf1"/><stop offset=".73" stop-color="#fff6e3"/><stop offset="1" stop-color="#f3ad86"/></radialGradient>
+ <linearGradient id="stem"><stop stop-color="#bd2713"/><stop offset=".4" stop-color="#ff6d37"/><stop offset=".83" stop-color="#dd3819"/><stop offset="1" stop-color="#bd2819"/></linearGradient>
+ <linearGradient id="pupil" x2="0" y2="1"><stop stop-color="#130f1e"/><stop offset=".72" stop-color="#32202b"/><stop offset="1" stop-color="#793534"/></linearGradient>
+ <radialGradient id="ground"><stop stop-color="#812c22" stop-opacity=".29"/><stop offset="1" stop-color="#8b3328" stop-opacity="0"/></radialGradient>
+ <radialGradient id="flush"><stop stop-color="#ff304e" stop-opacity=".94"/><stop offset="1" stop-color="#ff3b54" stop-opacity="0"/></radialGradient>
+ <g id="toe">
+ <path fill="url(#leg)" d="M0 0C-13-19-39-2-36 25C-35 37-24 42-14 35Q13 17 0 0"/>
+ </g>
+ <g id="three">
+ <use href="#toe" transform="translate(73 187) rotate(22)"/>
+ <use href="#toe" transform="translate(91 199) rotate(2)"/>
+ <use href="#toe" transform="translate(117 208) rotate(-10)"/>
+ </g>
+ <g id="base">
+ <ellipse fill="url(#ground)" cx="145" cy="242" rx="126" ry="16"/>
+ <use href="#three"/><use href="#three" transform="translate(290) scale(-1 1)"/>
+ <path fill="url(#leg)" d="M33 126 Q31 180 98 176L92 140Q61 152 53 119M216 178Q264 184 278 130L246 129Q244 151 215 146"/>
+ </g>
+ <g id="claw">
+ <path fill="url(#rose)" d="M-37 27C-63-5-40-50 4-55C19-57 25-50 20-38C14-26 4-20 6-14C9-7 26-22 39-21C66-18 38 38 3 40Q-23 44-37 27Z"/>
+ <path fill="#b32314" opacity=".42" d="M20-44Q20-39 7-19Q4-14 7-12Q-2-12 4-22Z"/>
+ <ellipse fill="#fff2c6" opacity=".65" cx="-20" cy="-33" rx="12" ry="5.5" transform="rotate(-35 -20 -33)"/>
+ <circle fill="#fff4ce" opacity=".57" cx="-34" cy="-18" r="3.6"/>
+ </g>
+ <g id="socket">
+ <path fill="url(#stem)" d="M-19 1L-16 52H20L17-4"/>
+ <ellipse fill="url(#rose)" rx="31" ry="33"/>
+ </g>
+ <g id="l">
+ <use href="#socket"/>
+ <path fill="url(#pupil)" d="M-22-3Q-3-8 24-5C26 11 17 21 6 21C-10 21-19 12-22-3Z"/>
+ <path d="M-21-8Q-1-13 21-10" stroke="#ffb18a" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="13" cy="2" rx="4.2" ry="3.3" fill="#fff7ed"/>
+ </g>
+ <g id="r">
+ <use href="#socket"/>
+ <path fill="url(#ivory)" d="M-25-5C-24 32 20 31 24-4Q4-10-25-5Z"/>
+ <path fill="url(#pupil)" d="M-25-5C-23 24 4 19 2-7Z"/>
+ <circle fill="white" cx="-9" cy="0" r="3.4"/>
+ <path d="M-24-6Q0-11 24-5" stroke="#a63623" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g id="face">
+ <ellipse fill="url(#flush)" cx="-56" cy="1" rx="26" ry="14"/>
+ <ellipse fill="url(#flush)" cx="54" cy="1" rx="26" ry="14"/>
+ <ellipse fill="#fff1b9" cx="-62" cy="-3" rx="5" ry="2.8" opacity=".76"/>
+ <ellipse fill="#fff1b9" cx="49" cy="-3" rx="5" ry="2.8" opacity=".76"/>
+ </g>
+</defs>
+<use href="#base"/>
+<use href="#l" transform="translate(112 82) rotate(-8)"/>
+<use href="#l" transform="translate(182 79) rotate(-5)"/>
+<path fill="url(#rose)" d="M45 166C49 107 115 102 156 104C220 105 249 133 246 175C243 220 201 226 146 226C80 226 42 209 45 166Z"/>
+<path fill="url(#pad)" d="M92 196C109 176 186 173 205 194C225 216 184 222 150 222C114 222 75 217 92 196Z"/>
+<use href="#face" transform="translate(153 155) rotate(-3)"/>
+<path d="M147 147Q161 158 176 141" stroke="#642326" stroke-width="6" stroke-linecap="round"/>
+<use href="#claw" transform="translate(45 121) rotate(-65) scale(.64)"/>
+<use href="#claw" transform="translate(261 121) rotate(16) scale(1.05)"/>
+<use href="#base" transform="translate(640) scale(-1 1)"/>
+<use href="#r" transform="translate(448 65) rotate(-4)"/>
+<use href="#r" transform="translate(523 73) rotate(9)"/>
+<path fill="url(#orange)" d="M399 170C399 117 438 101 491 102C549 103 591 131 591 177C591 212 555 227 497 227C423 227 399 214 399 170Z"/>
+<path fill="url(#pad)" d="M439 193C453 173 525 176 545 196C564 215 524 224 492 223C449 222 427 211 439 193Z"/>
+<use href="#face" transform="translate(482 151) rotate(4)"/>
+<path d="M463 146Q474 141 483 146" stroke="#642326" stroke-width="6" stroke-linecap="round"/>
+<use href="#claw" transform="translate(595 137) rotate(15) scale(.64)"/>
+<use href="#claw" transform="translate(380 161) rotate(-35) scale(-1.05 1.05)"/>
+</svg>
