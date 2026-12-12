@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ART=ROOT/'site/garden'
 garden=json.loads((ROOT/'projects/garden.json').read_text())
 import ideas, cinema
+from beach import render_beach
 def note(slug):
     return f'<details class="more"><summary>展开笔记</summary><div>{escape(notes[slug])}</div></details>'
 
@@ -26,6 +27,8 @@ def render_site(fields,links=None,library='',*,local_garden=None):
         items=[]
         for slug,title,state,desc,*cta in bed['items']:
             actions=links[slug] if local else note(slug)
+            if slug == 'wang':
+                actions='<a class="watch" href="#wang">王者海滩图集 ↗</a>'+actions
             if slug in ('crabro','family'):
                 actions+='<a href="#aquarium">潜入水族馆</a><a href="#cast">角色与分镜</a>'
             if slug in ('crabro','holiday'):
@@ -41,7 +44,7 @@ def render_site(fields,links=None,library='',*,local_garden=None):
             scope=' data-local' if local and slug not in notes else ''
             items.append(f'<article id="entry-{slug}" class="item"{scope} data-key="{escape(slug)} {name}"><div><span class="kind">{escape(state)}</span><h4>{escape(title)}</h4></div><p>{escape(desc)}</p><div class="links">{actions}</div></article>')
         shelves.append(f'<section id="{key}" class="shelf" style="--petal:{tint}"><h3>{name}<small>{escape(bed["en"])}　/　{len(items):02}</small><button class="related" data-inspire="{key}">本主题的点子 ↗</button></h3>{"".join(items)}</section>')
-    css='\n'.join((ART/x).read_text() for x in ['garden.css','beds.css','screen.css','island.css'])
+    css='\n'.join((ART/x).read_text() for x in ['garden.css','beds.css','screen.css','island.css','beach.css'])
     for variant in ('','-small'):
         image=ART/('still'+variant+'.webp')
         if image.exists():
@@ -54,7 +57,7 @@ def render_site(fields,links=None,library='',*,local_garden=None):
     out=(ROOT/'site/index.html').read_text()
     data=dict(fields,BASE='../../dist/' if local else '',DATE=garden['date'],YEAR=garden['date'][:4],
               SCOPE=' · 本机' if local else '',LABEL='本机创作库' if local else '视频创作',
-              IDEAS=seeds,CAST=gallery,SCREEN=cinema.render(),APP='\n'.join((ART/x).read_text() for x in ['world.js','beds.js','app.js','ideas.js','screen.js','save.js','reef.js','water.js']),SCENE=(ART/'scene.min.js').read_text(),LICENSE=(ART/'three-LICENSE.txt').read_text(),
+              IDEAS=seeds,CAST=gallery,BEACH=render_beach(),SCREEN=cinema.render(),APP='\n'.join((ART/x).read_text() for x in ['world.js','beds.js','app.js','ideas.js','screen.js','save.js','beach.js','reef.js','water.js']),SCENE=(ART/'scene.min.js').read_text(),LICENSE=(ART/'three-LICENSE.txt').read_text(),
               DIRECTORY=''.join(shelves),TABS=''.join(tabs),PLOTS=''.join(plots),
               NAV='<a href="#files">文件树</a>' if local else '',PRIVATE=library,GARDEN_CSS=css,
               TOTAL=str(sum(len(b['items']) for b in catalog['beds'])))

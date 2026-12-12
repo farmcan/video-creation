@@ -1,0 +1,42 @@
+body[data-room=wang]:before{background-image:var(--sea-art)}
+#wang{--ocean:#075866;--coral:#d64c23;background:#fffdf4;color:#073b47}
+#wang h2{margin:12px 0 22px}
+.tide-top,#wang figcaption,#tide-zoom>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tide-top{color:var(--ocean);font-weight:600;font-size:14px}
+.tide-top span{color:#925025;font-size:13px;letter-spacing:.08em}
+.tide-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(12px,2.1vw,28px)}
+#wang figure{min-width:0;margin:0;overflow:hidden;background:#fffcf4;border:1px solid #e4e2d5;border-radius:20px}
+#wang .tide-view{display:block;width:100%;cursor:zoom-in;background:linear-gradient(#b2e1e9,#ebf8ed 74%,#fee5b6 74%);height:auto}
+#wang .tide-view img{height:100%;width:100%;object-fit:contain;display:block;padding:3%}
+#wang .tide-interview img{height:auto;padding:0}
+#wang .tide-xiang-yu{display:flex;flex-direction:column}
+#wang .tide-xiang-yu button{flex:1;position:relative}
+#wang .tide-xiang-yu img{position:absolute;inset:0}
+#wang .tide-lineup{grid-column:1/-1}
+#wang .tide-lineup button{height:auto;background:linear-gradient(#99ddee,#d6f4ed 73%,#ffe6ad 73%)}
+#wang .tide-lineup img{height:auto}
+#wang figcaption{padding:14px 18px;flex-wrap:wrap}
+#wang figcaption b{font-size:18px}
+#wang figcaption small{display:block;font:13px/1.7 system-ui;color:#526b6e}
+#wang figure a,#tide-zoom a,#tide-zoom button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:24px;padding:7px 16px;background:var(--ocean);color:#fff;font-weight:600;font-size:14px}
+#wang figure a:hover,#tide-zoom a:hover{background:#993713}
+#wang .tide-names{margin:14px 0 0;text-align:center;font-size:14px}
+#tide-zoom{width:94vw;max-width:1600px;padding:0;overflow:hidden;border:none;border-radius:18px;background:#fffdf4;color:inherit}
+#tide-zoom::backdrop{background:#022434eb}
+#tide-zoom>div:first-child{justify-content:flex-end;padding:10px}
+#tide-zoom b{margin-right:auto}
+#tide-zoom button{color:var(--ocean);background:#e3f3ee}
+#tide-zoom button:last-child{font-size:25px;line-height:1;padding:4px;width:40px}
+.tide-scroll{overflow:auto;height:calc(90dvh - 70px);background:#ecf6f4;overscroll-behavior:contain}
+#tide-zoom img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;-webkit-touch-callout:default}
+#tide-zoom img.actual{width:auto;height:auto;max-width:none;max-height:none;margin:auto;cursor:zoom-out}
+@media(max-width:680px){
+ .tide-grid{grid-template-columns:1fr}
+ #wang .tide-xiang-yu button{flex:none;aspect-ratio:4/5}
+ #wang figcaption{padding:12px}
+ #wang figcaption b{font-size:16px}
+ #wang figure a{font-size:13px;padding:7px 12px}
+ #wang .tide-names{font-size:12px;text-align:left}
+ #tide-zoom b{display:none}
+ #tide-zoom button,#tide-zoom a{font-size:13px;padding:7px 11px}
+}

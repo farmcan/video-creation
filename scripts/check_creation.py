@@ -4,6 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse,unquote
 from stickers import render_stickers
+from beach import render_beach
 out=Path(__file__).resolve().parents[1]/'dist'
 expected={'index.html','ai-music/index.html','style.css','favicon.svg'}
 manifest=json.loads((out/'build-manifest.json').read_text())
@@ -28,6 +29,10 @@ class Check(HTMLParser):
 approved=Check()
 approved.feed(render_stickers(out.parent/'ip/crabro/stickers'))
 assert len(set(approved.pngs))==len(approved.pngs)==100
+beach=Check()
+beach.feed(render_beach())
+assert len(set(beach.pngs))==len(beach.pngs)==3
+approved.pngs.extend(beach.pngs)
 for item in expected:
     f=out/item
     assert not f.is_symlink() and hashlib.sha256(f.read_bytes()).hexdigest()==manifest['files'][item]
@@ -39,7 +44,8 @@ for item in expected:
         assert parser.pngs==(approved.pngs if item=='index.html' else []), 'Unexpected embedded sticker data'
         if item=='index.html':
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26
-            assert {'island','catalog','aquarium','screen','seeds','cast','stickers'} <= parser.ids
+            assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang'} <= parser.ids
+            assert '#wang' in parser.urls
             assert not {'entry-costume','entry-rig','files'}.intersection(parser.ids)
             assert t.count('class="actor"')>=18 and t.count('class="startFrom"')>=20
         for url in parser.urls:
