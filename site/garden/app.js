@@ -4,7 +4,16 @@ function filter(){
  const terms=$('#q').value.trim().toLowerCase().split(/\s+/);
  all('.item').forEach(el=>el.hidden=!terms.every(t=>(el.textContent+el.dataset.key).toLowerCase().includes(t)));
  all('.shelf').forEach(el=>el.hidden=(category!=='all'&&el.id!==category)||!el.querySelector('.item:not([hidden])'));
- $('#empty').hidden=!!$('.shelf:not([hidden])');
+ const source=$('#matches');source.replaceChildren();
+ if(terms[0])for(const card of all('#bank article,.actor')){
+   if(category!=='all'&&(card.dataset.bed||'ip')!==category)continue;
+   if(!terms.every(t=>card.textContent.toLowerCase().includes(t)))continue;
+   const b=document.createElement('button'); b.className='pill';const actor=card.classList.contains('actor');
+   b.textContent=(actor?'角色 · ':'灵感 · ')+card.querySelector(actor?'b':'h3').textContent;
+   b.onclick=()=>{if(actor){$('#cast button').click();card.open=true}else{$('#commonIdeas').click();card.querySelector('details').open=true}
+     card.scrollIntoView({block:'center'});card.querySelector('summary').focus({preventScroll:true})};source.append(b);
+ }
+ $('#empty').hidden=!!$('.shelf:not([hidden])')||source.children.length>0;
  all('#tabs button').forEach(b=>b.setAttribute('aria-pressed',category===b.dataset.id))
 }
 function selectBed(id){category=id;$('#q').value='';filter()}
@@ -23,4 +32,5 @@ window.addEventListener('keydown',e=>{
 });
 function headerMode(){$('header').classList.toggle('scrolled',scrollY>35)}
 window.addEventListener('scroll',headerMode,{passive:true});headerMode();
+$('.searchBtn').onclick=()=>{selectBed('all');location.hash='catalog';$('#q').focus()};
 all('a[href="#catalog"]').forEach(a=>a.addEventListener('click',()=>selectBed('all')));

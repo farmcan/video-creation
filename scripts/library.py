@@ -28,12 +28,12 @@ routes={
 'archive':['local/ip-design-status','docs/archive','docs/storage','scripts/media','scripts/library','site/library','scripts/garden','site/index','projects/garden'],
 'make':['docs/','scripts/','ip-design/README','site/'],
 'publish':['docs/video-release','research/publishing'],
-'ideas':['projects/catalog']}
+'ideas':['projects/catalog','projects/idea-bank']}
 AT='local/crab-atlas/'
 NJ='local/vault/76ers-fast-break-meme/source/2026-12-08/sixers-runners/'
 quick={
 'crabro':[('螃蟹主页',AT+'crabro/index.html'),('静态图册','ip/crabro/index.html'),('情侣合照','ip/crabro/characters/duo.svg')],
-'family':[('原型与角色',AT+'family/index.html'),('合照',AT+'family/lineup.png'),('扩展规则','ip/crabro/family/README.md')],
+'family':[('原型与角色',AT+'family/index.html'),('新朋友',AT+'family/reef.png'),('合照',AT+'family/lineup.png'),('扩展规则','ip/crabro/family/README.md')],
 'holiday':[('表情与方案',AT+'holiday/index.html')],'sports':[('梗与参考',AT+'sport/index.html')],
 'mouse':[('八张一览','ip-design/side-eye-mouse/stickers-v1/preview.png')],'cat':[('看造型','ip-design/fringe-cat/art/fringe-cat-compact-v3.png')],
 'cook':[('v7 成片','local/jensen-community-v7/delivery/Let-Him-Cook-community-v7.mp4'),('项目记录','projects/jensen-song-2026-11-17/README.md')],

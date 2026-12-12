@@ -4,21 +4,26 @@
 <link rel="icon" href="{{BASE}}favicon.svg">
 <style>{{GARDEN_CSS}}</style></head><body>
 <header><a class="brand" href="#top"><svg viewBox="0 0 40 40" width="34" fill="currentColor"><path fill-rule="evenodd" d="M20 8C12-4 2 6 9 15C-5 14-1 29 10 25C4 39 19 43 20 30C27 43 40 33 30 24C45 25 42 9 29 14C36 1 22 0 20 8M16 14L27 20L16 26Z"/></svg> VC <i>/</i> {{LABEL}}</a>
-<nav><a href="#top">花园</a><a href="#catalog">目录</a>{{NAV}}<a href="#columns">选题</a></nav>
-<button class="searchBtn" onclick="location.hash='catalog';document.querySelector('#q').focus()">搜索 <kbd>/</kbd></button></header>
+<nav><a href="#top">花园</a><a href="#catalog">主题</a><a href="#seeds">灵感本</a><a href="#cast">角色</a>{{NAV}}</nav>
+<button class="searchBtn">搜索 <kbd>/</kbd></button></header>
 <main id="top">
-<section class="sky"><div class="intro"><div class="mono">✳　M O T I O N　 G A R D E N　/　{{YEAR}}</div><h1>Video <em>Creation</em></h1><p>影 像 花 园　 ·　选一片花圃，打开创作目录</p></div>
+<section class="sky">
+<svg class="clouds" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true"><defs><path id="cloud" d="M0 71Q-14 42 35 41C38 11 67 4 85 18C102-24 172-11 172 30Q207 17 214 46Q246 42 250 71Z" fill="#fffefa"/></defs>
+<use href="#cloud" transform="translate(-62 176) scale(1.36)"/><use href="#cloud" transform="translate(1245 246) scale(1.17)"/><use href="#cloud" transform="translate(965 360) scale(.38)"/><use href="#cloud" transform="translate(246 374) scale(.46)"/>
+<g fill="none" stroke="#507d78" stroke-width="3" stroke-linecap="round"><path d="M260 135q15-4 23 9q6-18 27-17M320 98q8-3 16 6q3-10 13-10M1099 306q9-5 16 4q6-11 16-10"/></g></svg><div class="intro"><div class="mono">✳　M O T I O N　 G A R D E N　/　{{YEAR}}</div><h1>Video <em>Creation</em></h1><p>影 像 花 园　 ·　从一句灵感，到一部作品</p></div>
 <div id="meadow"><canvas></canvas>{{PLOTS}}</div>
-<div class="dock"><span>06　花圃　/　{{TOTAL}}　条目</span><a href="#catalog">全部目录　↓</a><button id="wind">暂停微风</button></div>
+<div class="dock"><span>6 个主题　·　{{TOTAL}} 条创作</span><a href="#catalog">逛逛花园　↓</a><button id="wind">暂停微风</button></div>
 </section>
 <section class="page" id="catalog">
 <div class="overline">01　/　DIRECTORY</div>
-<div class="head"><h2>创作目录</h2><input type="search" id="q" placeholder="搜作品、类型或关键词" aria-label="搜索作品"></div>
+<div class="head"><h2>创作目录</h2><input type="search" id="q" placeholder="搜主题、角色、作品和点子" aria-label="搜索作品"></div>
 <div id="tabs" class="tabs"><button data-id="all" aria-pressed="true">全部</button>{{TABS}}</div>
-<div id="cards">{{DIRECTORY}}</div><p id="empty" hidden>没有匹配的条目。试试更短的关键词。</p>
+<div id="matches"></div><div id="cards">{{DIRECTORY}}</div><p id="empty" hidden>没有匹配的条目。试试更短的关键词。</p>
 </section>
+{{IDEAS}}
+{{CAST}}
 {{PRIVATE}}
-<section class="page" id="columns"><div class="overline">02　/　IDEA BANK</div><h2>早期选题</h2><p class="note">{{COLUMN_COUNT}} 个方向　·　{{IDEA_COUNT}} 个选题　·　原记录 {{UPDATED}}</p><div class="legacy">{{COLUMNS}}</div></section>
+<section class="page" id="columns"><div class="overline">04　/　ARCHIVE</div><h2>早期选题</h2><p class="note">{{COLUMN_COUNT}} 个方向　·　{{IDEA_COUNT}} 个选题　·　原记录 {{UPDATED}}</p><div class="legacy">{{COLUMNS}}</div></section>
 <footer><span>✳　VIDEO CREATION　 /　 {{DATE}}</span><a href="#top">回到花园 ↑</a></footer>
 </main>
 <script>{{APP}}</script>

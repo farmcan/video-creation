@@ -28,6 +28,9 @@ for item in expected:
         assert marker not in t,(f,marker)
     if item.endswith('html'):
         parser=Check();parser.feed(t)
+        if item=='index.html':
+            assert t.count('class="plot"')==6 and t.count('class="item"')>=24
+            assert t.count('class="actor"')>=18 and t.count('class="startFrom"')>=20
         for url in parser.urls:
             u=urlparse(url)
             if url.startswith('data:image/svg+xml;base64,'):

@@ -13,7 +13,8 @@
     "shape": "回看主角造型，弧边招潮蟹雄蟹的橙色大螯最像他那把抢镜的钳。画面右边是大钳，半睁的黑眼睛也向右瞄。",
     "persona": "爱吃、爱显摆。轮到女朋友挑最后一口时，他总说自己饱了。",
     "joke": "我真吃不下了",
-    "scene": "大钳把最后一根薯条推给 Bro 2，眼睛跟着薯条一起走。她慢慢把薯条往回移，两颗眼珠也跟着折返。"
+    "scene": "大钳把最后一根薯条推给 Bro 2，眼睛跟着薯条一起走。她慢慢把薯条往回移，两颗眼珠也跟着折返。",
+    "group": "crab"
   },
   {
     "id": "bro2",
@@ -29,7 +30,8 @@
     "shape": "回看主角造型，环纹南方招潮蟹大钳上方探出的眼柄很像她。照片里是雄蟹，雌蟹的两螯都小。她画面左边的巨钳特意做了夸张，好和男友碰钳。",
     "persona": "嘴上说不想听，眼柄却先拐过街角。黄结和上翘的眼尾一动，男友就知道她有了主意。",
     "joke": "我也就随口问问",
-    "scene": "Bro 1 刚说完「我有个秘密」，她转身走开。两根眼柄留在原地，听见后半句，连黄色蝴蝶结也跟着竖了起来。"
+    "scene": "Bro 1 刚说完「我有个秘密」，她转身走开。两根眼柄留在原地，听见后半句，连黄色蝴蝶结也跟着竖了起来。",
+    "group": "crab"
   },
   {
     "id": "sponge",
@@ -45,7 +47,8 @@
     "shape": "后脚能把海绵举上背。给它一块比身子大两圈的蜂蜜色海绵，下面只够露两条眼缝和几条短腿。",
     "persona": "全家最积极的出游派，前提是能带床。",
     "joke": "我连床一起到了",
-    "scene": "双蟹刚铺好野餐垫，一块海绵从画外挪进来。六只脚依次收起，两把钳子把海绵往下一扯，口水先落到垫子上。"
+    "scene": "双蟹刚铺好野餐垫，一块海绵从画外挪进来。六只脚依次收起，两把钳子把海绵往下一扯，口水先落到垫子上。",
+    "group": "crab"
   },
   {
     "id": "box",
@@ -61,7 +64,8 @@
     "shape": "宽扁的双钳能挡住脸。壳画成一颗奶黄包，两把波浪边大钳合起来，正好盖住嘴。",
     "persona": "特别怕看恐怖片，又总想第一个知道结局。",
     "joke": "过去了叫我",
-    "scene": "电影刚响一声，双钳就合上了。等旁边两只蟹都捂住眼，捂捂才发现自己从头到尾捂的都是嘴。"
+    "scene": "电影刚响一声，双钳就合上了。等旁边两只蟹都捂住眼，捂捂才发现自己从头到尾捂的都是嘴。",
+    "group": "crab"
   },
   {
     "id": "arrow",
@@ -77,7 +81,8 @@
     "shape": "尖长的额角接上小三角壳，折线腿比身子长几倍。把腿涂成钴蓝，抬起一边，重心全落在另一侧的脚尖。",
     "persona": "拍合照时最忙的那个，总怕挡住后排。",
     "joke": "这回都入镜了吧",
-    "scene": "听到倒数，高跷赶紧把腿往两边折，身子降到朋友中间。快门一响，照片左右边缘又各冒出一截膝盖。"
+    "scene": "听到倒数，高跷赶紧把腿往两边折，身子降到朋友中间。快门一响，照片左右边缘又各冒出一截膝盖。",
+    "group": "crab"
   },
   {
     "id": "pom",
@@ -93,7 +98,8 @@
     "shape": "拳击蟹的小钳能抓住海葵。两团薄荷绿触手一高一低，比粉色小身板还抢眼，连脚尖也跟着翘起来。",
     "persona": "家族气氛担当，两边都是朋友时就两边都喊。",
     "joke": "反正咱家赢",
-    "scene": "Bro 1 和 Bro 2 猜拳，花花左右各举一团海葵。两人又同时出剪刀，花花照样往中间一拍，两团花把自己的脸埋住了。"
+    "scene": "Bro 1 和 Bro 2 猜拳，花花左右各举一团海葵。两人又同时出剪刀，花花照样往中间一拍，两团花把自己的脸埋住了。",
+    "group": "crab"
   },
   {
     "id": "vamp",
@@ -109,7 +115,8 @@
     "shape": "紫壳配亮黄眼睛，双钳收在胸前，像一小截斗篷。露出的两颗小尖牙是给角色加的玩笑。",
     "persona": "越晚越精神，最爱蹲在冰箱前拆夜宵。",
     "joke": "谁开灯了",
-    "scene": "全家摸黑找吃的，只见两点黄光晃来晃去。Bro 2 顺着光挑口味，夜灯一眨眼，她就拿错一包。"
+    "scene": "全家摸黑找吃的，只见两点黄光晃来晃去。Bro 2 顺着光挑口味，夜灯一眨眼，她就拿错一包。",
+    "group": "crab"
   },
   {
     "id": "ghost",
@@ -125,7 +132,8 @@
     "shape": "保留眼柄顶端的小角，把两根眼柄拉成一高一低。青绿色身子藏在沙里，眼睛却比谁都显眼。",
     "persona": "玩捉迷藏特别有耐心，就是忍不住想看大家找到哪儿了。",
     "joke": "你当没看见",
-    "scene": "整只蟹倒退着钻进沙里，只剩两根眼柄。脚步声过去，眼柄跟着转了一整圈，末了正好对上折回来的 Bro 2。"
+    "scene": "整只蟹倒退着钻进沙里，只剩两根眼柄。脚步声过去，眼柄跟着转了一整圈，末了正好对上折回来的 Bro 2。",
+    "group": "crab"
   },
   {
     "id": "fuzz",
@@ -141,6 +149,160 @@
     "shape": "把原型的长毛归成焦糖色大毛束。额头三撮往上翘，两边的钳子也跟着举起来，像一颗受惊的小栗子。",
     "persona": "爱漂亮，跟 Bro 2 出门前总要互相检查发型。",
     "joke": "刚刚还顺的",
-    "scene": "两把钳子轮流压住翘毛。左边按平，右边立起来。好不容易两边都按住，中间那撮慢慢顶了出来。"
+    "scene": "两把钳子轮流压住翘毛。左边按平，右边立起来。好不容易两边都按住，中间那撮慢慢顶了出来。",
+    "group": "crab"
+  },
+  {
+    "id": "marble",
+    "name": "丸仔",
+    "group": "crab",
+    "silhouette": "一大一小两颗球，壳蓝沙黄，紫色关节朝两边支开。",
+    "gesture": "两钳相对往里搓，双眼一起往下盯住沙球。",
+    "shape": "蓝色圆壳架在奶油色长腿上，腿弯处一排紫色关节。把觅食时留下的小沙丸，夸张成和脸一样大。",
+    "persona": "只要手里有东西，就想搓圆。",
+    "joke": "这个也要圆的",
+    "source": "https://australian.museum/learn/animals/crustaceans/soldier-crab/",
+    "status": "候选",
+    "species": "长腕和尚蟹",
+    "scientific": "Mictyris longicarpus",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=444980",
+    "art": "art/marble.svg",
+    "scene": "两把小钳把沙搓成一颗球。放下球，丸仔往旁边一蹲，朋友顺手把他也捡进桶里。"
+  },
+  {
+    "id": "paddle",
+    "name": "双桨",
+    "group": "crab",
+    "silhouette": "横向飞翼壳，两个圆桨脚，举起的蓝钳带红尖。",
+    "gesture": "一只脚蹼划到底，另一只才碰水，整只蟹歪着冲出去。",
+    "shape": "把宽扁蟹壳的两个侧尖拉长，蓝色桨形后足一高一低。双螯翘起，钳尖留一截橘红。",
+    "persona": "自封全家领航员，只认准一个方向。",
+    "joke": "我抄近路",
+    "source": "https://dnr.maryland.gov/fisheries/Pages/fish-facts.aspx?fishname=shellfish+-+blue+crab",
+    "status": "候选",
+    "species": "大西洋蓝蟹",
+    "scientific": "Callinectes sapidus",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=107379",
+    "art": "art/paddle.svg",
+    "scene": "两只脚蹼一起发力，右边划得格外卖力。岸上那只蟹连手都没放下，双桨已经绕了一圈回来，又跟它打了一次招呼。"
+  },
+  {
+    "id": "leafy",
+    "name": "叶叶",
+    "group": "crab",
+    "silhouette": "叶片叠成波浪边轮廓，头顶一深一浅两枚藻片。",
+    "gesture": "一只钳子竖在嘴前，一只眼偷偷睁开看筷子。",
+    "shape": "把拟态海藻的扁壳画成一圈青绿叶瓣，顶上两片藻叶翘起来。钳子也扁成小叶子。",
+    "persona": "擅长假扮一盘菜，最怕吃饭的人当真。",
+    "joke": "这片别涮",
+    "source": "https://www.lembehresort.com/critter-log/critter/huenia-heraldica",
+    "status": "候选",
+    "species": "叶形蟹",
+    "scientific": "Huenia heraldica",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=441457",
+    "art": "art/leafy.svg",
+    "scene": "大家围着火锅挑青菜。一片绿叶悄悄举钳，让邻座保密。筷子刚伸过来，它就自己从菜盘里爬走了。"
+  },
+  {
+    "id": "purple",
+    "name": "门闩",
+    "group": "hermit",
+    "silhouette": "一大圈金色螺壳，门口横着半月形紫钳。",
+    "gesture": "紫钳横拦，门缝上方露出一对偷看的圆眼睛。",
+    "shape": "把大紫钳画成圆头门板，正好挡住螺壳入口。两根棕色细须在门外值班。",
+    "persona": "躲人很有经验，听见有好吃的就破功。",
+    "joke": "家里没人",
+    "source": "https://en.wikipedia.org/wiki/Coenobita_clypeatus",
+    "status": "候选",
+    "species": "紫钳陆寄居蟹",
+    "scientific": "Coenobita clypeatus",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=368191",
+    "art": "art/purple.svg",
+    "scene": "朋友敲壳，大紫钳把门堵死。朋友说虾片要分完了，两根须先从门缝伸出来，悄悄夹走一片。"
+  },
+  {
+    "id": "garden",
+    "name": "花房",
+    "group": "hermit",
+    "silhouette": "上宽下窄，三簇海葵像一排会走的盆栽。",
+    "gesture": "两只小钳在胸前比画，壳上的花跟着东倒西歪。",
+    "shape": "原型会把海葵背在壳上。三团触手做成高低错落的粉色花冠，下方用薄荷绿压住大轮廓。",
+    "persona": "每次搬家都舍不得落下阳台上的花。",
+    "joke": "等我搬个家",
+    "source": "https://en.wikipedia.org/wiki/Dardanus_pedunculatus",
+    "status": "候选",
+    "species": "海葵寄居蟹",
+    "scientific": "Dardanus pedunculatus",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=208702",
+    "art": "art/garden.svg",
+    "scene": "花房钻进新壳，刚走两步又倒回来。把旧壳上的海葵逐个挪过去，最后一朵太大，整只蟹被压得往旁边一歪。"
+  },
+  {
+    "id": "electric",
+    "name": "闪闪",
+    "group": "hermit",
+    "silhouette": "像一颗往前冲的蓝色彗星，后腿平平甩在身后。",
+    "gesture": "前钳伸向左边，后腿蹬直，两根触须同时竖起。",
+    "shape": "深蓝壳口衬亮蓝环纹腿，金色触须折成闪电。壳上的闪电是角色花纹。",
+    "persona": "约人出门时最着急，偏偏自己最容易忘东西。",
+    "joke": "我到楼下了",
+    "source": "https://en.wikipedia.org/wiki/Calcinus_elegans",
+    "status": "候选",
+    "species": "电蓝寄居蟹",
+    "scientific": "Calcinus elegans",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=208679",
+    "art": "art/electric.svg",
+    "scene": "闪闪冲出画面又折回来，急得把壳顶掀了一下找钥匙。愣了两秒，才想起家就在背上。"
+  },
+  {
+    "id": "cleaner",
+    "name": "亮晶晶",
+    "group": "shrimp",
+    "silhouette": "尾巴在左下角，白线沿弓背爬向右上，长须画满半圈。",
+    "gesture": "两把细钳在嘴边飞快交替，长须最后再扫一遍。",
+    "shape": "顺着弓起的红背留一条白线，腹部一整片亮黄。长白须画成三道大弧线，细钳伸到脸前。",
+    "persona": "看见朋友嘴边沾了点东西，就忍不住伸手。",
+    "joke": "先别动",
+    "source": "https://en.wikipedia.org/wiki/Lysmata_amboinensis",
+    "status": "候选",
+    "species": "白线清洁虾",
+    "scientific": "Lysmata amboinensis",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=241289",
+    "art": "art/cleaner.svg",
+    "scene": "Bro 1 偷吃完蛋糕，亮晶晶立刻游过来。长须一拨，把嘴边的奶油抹干净了，也给自己粘了一对八字胡。"
+  },
+  {
+    "id": "harlequin",
+    "name": "扇贝儿",
+    "group": "shrimp",
+    "silhouette": "叶片朝上，双螯朝外，像一只折到一半的蝴蝶。",
+    "gesture": "双螯由外向内合拢，先露一只眼，再露另一只。",
+    "shape": "把原型的宽大双螯画成两把白团扇，点上蓝边蜜桃斑。头顶两片叶形触角往外张开。",
+    "persona": "害羞时想藏住脸，听见别人夸她又想多露一点。",
+    "joke": "别夸了再夸点",
+    "source": "https://en.wikipedia.org/wiki/Hymenocera_picta",
+    "status": "候选",
+    "species": "小丑虾",
+    "scientific": "Hymenocera picta",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=210554",
+    "art": "art/harlequin.svg",
+    "scene": "有人夸她漂亮，两把团扇往中间一合。夸奖一停，扇子就悄悄分开，露出一双等下文的大眼睛。"
+  },
+  {
+    "id": "dancer",
+    "name": "翘翘",
+    "group": "shrimp",
+    "silhouette": "身体是一枚横着的逗号，最上头的尾扇分成两瓣。",
+    "gesture": "前半身尽量不动，只让高翘的尾巴左右打拍子。",
+    "shape": "短短的橘褐色身体上留一串白斑，尾巴高高翻起，尾扇夸张成爱心形。",
+    "persona": "平时最爱装稳重，一听见节拍就藏不住。",
+    "joke": "我没在跳",
+    "source": "https://en.wikipedia.org/wiki/Thor_amboinensis",
+    "status": "候选",
+    "species": "翘臀虾",
+    "scientific": "Thor amboinensis",
+    "taxonomy": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=107534",
+    "art": "art/dancer.svg",
+    "scene": "音乐响了，翘翘抱紧小钳，一本正经地站住。身后那截尾巴却越摇越快，最后把自己拍了个跟头。"
   }
 ]

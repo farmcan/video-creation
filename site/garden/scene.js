@@ -16,7 +16,7 @@ const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughn
 const garden=new T.Group();scene.add(garden);
 const sun=new T.DirectionalLight(0xfff1da,2.25);sun.position.set(-4,7,4);
 const rim=new T.DirectionalLight(0xb2e6ff,2.5);rim.position.set(4,3,-4);
-scene.add(sun,rim,new T.HemisphereLight(0xe1edff,0x684878,1.48));
+scene.add(sun,rim,new T.HemisphereLight(0xe1edff,0xafd499,1.63));
 const beds=[],spots=[],dots=[];
 let parts=[];
 function add(g,paint,matrix){
@@ -77,10 +77,10 @@ function blossom(pos,r,id,tilt){
 function stem(x,y,z,r,id){
  const end=V(x,y,z),start=V(x*.21,-.45,z*.6),ctrl=V(x*.8+between(-.67,.67),y*.55,z+.15);
  const curve=new T.QuadraticBezierCurve3(start,ctrl,end);
- add(new T.TubeGeometry(curve,12,.017+r*.023,5,false),(x,y)=>col(0x06282b,0x9abc58,Math.max(0,y/5)));
+ add(new T.TubeGeometry(curve,12,.017+r*.023,5,false),(x,y)=>col(0x215237,0x9abc58,Math.max(0,y/5)));
  for(let j=0;j<5;j++){
    const p=curve.getPoint(.2+j*.116),s=(j%2?-1:1),len=between(.51,1.05)*(1-j*.06);
-   petal(compose(p,between(-.7,.72),between(-.6,.5),s*between(.45,1.47)),len,len*between(.12,.26),.17,0x063233,j>=3?0x9dd757:0x329562,2,true);
+   petal(compose(p,between(-.7,.72),between(-.6,.5),s*between(.45,1.47)),len,len*between(.12,.26),.17,0x185637,j>=3?0x9dd757:0x329562,2,true);
  }
  blossom(end,r,id,between(-.45,.45)+x*.26);
 }
@@ -94,8 +94,8 @@ for(let i=0;i<6;i++){
    const x=between(-1.66,1.66),z=between(-1.8,2),y=between(-.88,.16);
    const len=between(.54,2.35)*(1.06-Math.abs(x)*.13-z*.083);
    const m=compose(V(x,y,z),between(-.6,.6),between(-1,1),-x*.32+between(-.71,.71));
-   const tint=[0x027164,0x116c54,0x8cad34,0x153e3c,0x30897e,0x66b869][j%6];
-   petal(m,len,len*between(.022,.15),between(-.32,.36),0x042127,col(0x032122,tint,between(.25,1)),2,true);
+   const tint=[0x39ae6b,0x258a58,0xb3d83d,0x568539,0x3eaf99,0x9bd04e][j%6];
+   petal(m,len,len*between(.022,.15),between(-.32,.36),0x346439,col(0x436b40,tint,between(.25,1)),2,true);
    if(j%9===1){
     const p=V(0,len,0).applyMatrix4(m);
     for(let q=0;q<5;q++)ball(p.x+.056*Math.cos(q*tau/5),p.y+.056*Math.sin(q*tau/5),p.z,.041,.048,.04,strains[i][1]);

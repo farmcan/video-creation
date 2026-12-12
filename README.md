@@ -5,8 +5,8 @@
 ## 影像花园 · 2026-12-12
 
 - 本机打开 `local/library/index.html`。六片花圃分别进入角色表情、音乐影像、篮球短片、游戏创意、参考素材和制作手册。文件树可按作品、目录、格式、版本和相同内容找原件与只读快照。
-- Crabro 专属入口在 `local/crab-atlas/crabro/index.html`，可对照九个角色的真实物种。原型图库、外部媒体与授权记录留在本机。
-- [现有网站](https://farmcan.pages.dev/creation/)使用 farmcan 既有入口。新版预览在 `dist/index.html`，本机构建和线上发布分开验收，文件树不参与网站导出。
+- Crabro 专属入口在 `local/crab-atlas/crabro/index.html`，可对照十八个角色的真实物种。原型图库、外部媒体与授权记录留在本机。
+- [现有网站](https://farmcan.pages.dev/creation/)使用 farmcan 既有入口。[灵感本](https://farmcan.pages.dev/creation/#seeds) 与 [Crabro 角色区](https://farmcan.pages.dev/creation/#cast) 同属影像花园。新版预览在 `dist/index.html`，本机构建和线上发布分开验收，文件树不参与网站导出。
 
 ## 后续 Agent 从这里开始
 

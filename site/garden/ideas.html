@@ -1,0 +1,21 @@
+<section id="seeds" class="page">
+<div class="overline">02　/　IDEA NOTEBOOK</div>
+<div class="head"><h2>灵感本</h2><div class="choices"><button id="commonIdeas" aria-pressed="true">公开选题</button><button id="personal">我的灵感</button></div></div>
+<div class="controls"><select id="topic" aria-label="灵感主题"><option value="">全部主题</option>@OPTIONS@</select>
+<select id="phase" aria-label="阶段"><option value="">全部阶段</option><option>灵感</option><option>试稿</option><option>作品</option><option>研究</option><option>已归档</option></select>
+<input id="ideaSearch" type="search" aria-label="搜索灵感" placeholder="搜点子、情境、下一步…"><button class="green" id="createNote">＋ 记灵感</button></div>
+<div id="ideasMessage" role="status" class="note"></div>
+<div id="bank" class="bank">@BANK@</div>
+<div id="locked" hidden><h3>我的灵感</h3><p id="why"></p><a id="login" class="green" href="https://farmcan.pages.dev/creation/#mine">打开云端灵感本 ↗</a></div>
+<div id="saved" class="bank" hidden></div>
+<dialog id="editor"><form id="editForm">
+<div class="head"><h3>我的灵感</h3><button type="button" id="closeEditor" aria-label="关闭">关闭 ×</button></div>
+<label>名字<input name="title" maxlength="96" required placeholder="给点子取个名字"></label>
+<div class="controls"><label>主题<select name="bed">@OPTIONS@</select></label>
+<label>阶段<select name="stage"><option>灵感</option><option>试稿</option><option>作品</option><option>研究</option><option>已归档</option></select></label></div>
+<label>想拍什么<textarea rows="5" maxlength="3000" name="hook"></textarea></label>
+<label>下一步<input name="next" maxlength="400" placeholder="例如先画两张小样"></label>
+<p class="note" id="feedback" role="status">保存后仅登录本站的人可查看，公开目录保持不变。</p>
+<div class="head"><button id="removeNote" type="button">删除</button><button id="saveNote" class="green" type="submit">保存到云端</button></div>
+</form></dialog>
+</section>

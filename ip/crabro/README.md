@@ -6,7 +6,7 @@
 
 ## 家族扩展
 
-[九只角色和物种对照](family/README.md) · [可复用角色档案](family/registry.json)。两位主角的物种为回溯灵感，七位亲友仍是候选。专属主页在本机 `local/crab-atlas/crabro/index.html`。
+[十八位角色和物种对照](family/README.md) · [可复用角色档案](family/registry.json)。两位主角的物种为回溯灵感，十六位亲友仍是候选。专属主页在本机 `local/crab-atlas/crabro/index.html`。
 
 ## 角色设定
 
