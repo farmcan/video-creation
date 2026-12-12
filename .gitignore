@@ -13,3 +13,6 @@ __pycache__/
 *.aac
 *.private.json
 local/
+
+# 王者头像原图本机留存。
+/ip/wang/avatars/

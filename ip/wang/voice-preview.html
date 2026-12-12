@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>王者名梗原声库</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101720;
+      --panel: #192431;
+      --line: #384656;
+      --text: #f0f3f7;
+      --muted: #bac6d4;
+      --accent: #ffdaa0;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1130px, 100%); margin: auto; padding: clamp(20px, 5vw, 56px); }
+    header { border-bottom: 1px solid var(--line); margin-bottom: 24px; padding-bottom: 22px; }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 750; }
+    h2 { margin: 0; font-size: 1.23rem; }
+    p { margin: 0; }
+    form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    input, button { font: inherit; }
+    input {
+      width: min(360px, 100%);
+      padding: 10px 12px;
+      background: #121b26;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    #result-count { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .hero, .variant { display: flex; align-items: center; gap: 12px; }
+    .hero { padding: 15px; }
+    .hero img, .variant img { display: block; object-fit: cover; background: #26384a; }
+    .hero img { width: 58px; height: 58px; border-radius: 9px; }
+    .variant img { width: 24px; height: 24px; border-radius: 4px; }
+    .variant { color: var(--muted); font-size: .875rem; min-height: 24px; margin-bottom: 6px; }
+    .group, .community { border-top: 1px solid var(--line); padding: 12px 15px; }
+    .clip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; align-items: start; }
+    .clip + .clip { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+    .clip p { line-height: 1.5; padding-top: 4px; overflow-wrap: anywhere; }
+    .clip button {
+      cursor: pointer; padding: 6px 10px; min-width: 66px;
+      border: 1px solid #7f6d52; border-radius: 7px;
+      background: #252c32; color: var(--accent);
+    }
+    .clip button:hover, .clip button[aria-pressed="true"] { background: var(--accent); color: #24180e; }
+    .clip-links, .community { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+    .clip-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3px 10px; }
+    .hero-source { font-size: .8rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+  <script src="voice-catalog.js" defer></script>
+  <script src="voice-preview.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>王者名梗原声库</h1>
+      <form role="search" id="search-form">
+        <label class="sr-only" for="search">搜索英雄、皮肤或台词</label>
+        <input id="search" type="search" placeholder="搜索英雄、皮肤或台词" autocomplete="off">
+        <a class="hero-source" href="https://pvp.qq.com/ip/voice.html" target="_blank" rel="noopener noreferrer">腾讯语音鉴赏</a>
+      </form>
+      <p id="result-count" role="status"></p>
+    </header>
+    <div class="cards" id="cards"></div>
+    <p class="sr-only" id="playback-status" role="status"></p>
+    <noscript>请启用 JavaScript 以搜索和播放原声。</noscript>
+  </main>
+</body>
+</html>
