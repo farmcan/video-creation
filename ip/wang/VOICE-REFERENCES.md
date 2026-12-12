@@ -1,5 +1,9 @@
 # 王者荣耀名梗语音素材
 
+[头像与声音预览](voice-preview.html) · [结构化素材数据](voice-catalog.js)
+
+预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。已保存 19 位英雄头像和 6 张对应皮肤头像。孙策可通过头像找到二创出处。
+
 观察日期 2026-12-11。先收一开口能被玩家认出、已经有人接梗的短句。表内数据为公开页面或搜索快照的单条作品累计值，视频观看、弹幕、点赞和评论保留各自口径。
 
 | 短句 | 对应版本与可听来源 | 传播证据 |
@@ -11,7 +15,7 @@
 
 ## 本地原声文件
 
-两批共 16 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
+三批共 24 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
 
 ### 第一批 · 2026-12-11
 
@@ -42,6 +46,25 @@
 | 澜 · 鲨之猎刃 | 小鬼别怕，我在这儿。 | `audio/lan-dont-be-afraid.mp3` · 1.66 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500168444661.mp3) | 本句是澜遇见蔡文姬的局内彩蛋，有同名角色混剪。角色 CG 预告页面约 78.4 万播放、1730 条评论。 [同名混剪](https://www.bilibili.com/video/BV1Yr4y1y7zd/) · [角色官宣预告](https://www.bilibili.com/video/BV1qv41167ST/) |
 | 孙悟空 · 至尊宝 | 爱一个人需要理由吗？不需要吗？需要吗？ | `audio/sun-wukong-joker-need-a-reason.wav` · 4.93 秒 · [游戏原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497472306251.wav) | 《大话西游》经典对白，游戏皮肤自带版本。 [电影台词二创](https://www.bilibili.com/video/BV1Pz4y1d76s/) · [游戏皮肤语音合辑](https://www.bilibili.com/video/av15584861/) |
 | 吕布 · 天魔缭乱 | 从此刻开始，战场，由我一人主宰 | `audio/lu-bu-soul-slayer-rule-the-battlefield.mp3` · 7.71 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497731981441.mp3) | 同皮肤 B 站语音合集约 4.2 万播放，单句互动量未核到。 [同皮肤语音合集](https://www.bilibili.com/video/BV1WE411P7ST/) |
+
+### 第三批 · 2026-12-12
+
+杨戬「开！」同时存在于根源之目和永曜之星的游戏语音库，「将大局逆转吧！」是根源之目的另一条录音。千年的主播喊法是传播参考，猫 meme 代表作的评论区能看到多位观众复读「开」。[主播梗报道](https://xueqiu.com/1130561924/321673073) · [抖音跟喊案例](https://www.douyin.com/video/7461607578259279131)
+
+韩信的两句查到了更高的抖音评论量。喊魂二创有 **1703 条评论**，另一条引用「不做无法实现的梦」的跨游戏二创有 **1733 条**。引用「到达胜利之前，无法回头」的街访评论区也有接梗，整条视频 **1934 条评论**。这些数字来自单条作品的公开累计快照。[喊魂二创](https://www.douyin.com/video/7402772475198639398) · [跨游戏二创](https://www.douyin.com/video/7317569587619351858) · [街访接梗](https://www.douyin.com/video/7449319159214656809)
+
+吕布和狂铁都能找到抖音评论区复读。夏侯惇在 12 月的「双帝之战」内容中被多位作者写入标题，公开快照未核到可比的评论总数。[吕布接梗](https://www.douyin.com/video/7704590552523680169) · [狂铁复读](https://www.douyin.com/video/7711955157441913043) · [夏侯惇二创](https://www.douyin.com/video/7714728159548326490)
+
+| 英雄与版本 | 台词 | 本地文件 | 时长与来源 |
+| --- | --- | --- | --- |
+| 杨戬 · 根源之目 | 开！ | `audio/yang-jian-open.mp3` | 0.89 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250826/17561955621265.mp3) |
+| 杨戬 · 根源之目 | 将大局逆转吧！ | `audio/yang-jian-turn-the-tide.wav` | 2.79 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497559665738.wav) |
+| 杨戬 · 永曜之星 | 开！ | `audio/yang-jian-eternal-star-open.mp3` | 0.88 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250826/17561963679262.mp3) |
+| 韩信 · 国士无双 | 不做无法实现的梦。 | `audio/han-xin-dreams.wav` | 2.63 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220407/16493306585673.wav) |
+| 韩信 · 国士无双 | 到达胜利之前，无法回头。 | `audio/han-xin-no-turning-back.wav` | 3.68 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220407/16493306288094.wav) |
+| 吕布 · 无双之魔 | 我的貂蝉在哪里？ | `audio/lu-bu-where-is-diao-chan.wav` | 3.03 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497680039709.wav) |
+| 狂铁 · 战车意志 | 迄今所有人生都大写着失败，但不妨碍我继续向前 | `audio/kuang-tie-keep-going.wav` | 6.02 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220409/16494884807533.wav) |
+| 夏侯惇 · 不羁之风 | 独眼是男人的浪漫！ | `audio/xiahou-dun-one-eye-romance.wav` | 2.82 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220413/16498156614280.wav) |
 
 ## 已做三款角色的语音备选
 

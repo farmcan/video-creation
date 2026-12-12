@@ -1,0 +1,782 @@
+globalThis.wangVoiceCatalog = {
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-12",
+  "officialCatalogUrl": "https://pvp.qq.com/ip/voice.html",
+  "heroes": [
+    {
+      "id": 178,
+      "name": "杨戬",
+      "avatar": {
+        "path": "avatars/178.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/178.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "根源之目",
+          "clips": [
+            {
+              "id": "yang-jian-open",
+              "text": "开！",
+              "trigger": "技能",
+              "path": "audio/yang-jian-open.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250826/17561955621265.mp3",
+              "durationSeconds": 0.89,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7461607578259279131",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 21,
+                  "likes": 172,
+                  "note": "猫 meme 的评论区有多位观众单独回复「开！」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7452878476178230588",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "「牢九门」二创，评论区复读「开」。"
+                },
+                {
+                  "url": "https://m.hupu.com/score-item/common_second/2735482",
+                  "platform": "虎扑",
+                  "observedOn": "2026-12-12",
+                  "note": "「开！」单独收入 2024 王者热梗合集，玩家讨论主播千年的传播。"
+                }
+              ]
+            },
+            {
+              "id": "yang-jian-turn-the-tide",
+              "text": "将大局逆转吧！",
+              "trigger": "移动语音4",
+              "path": "audio/yang-jian-turn-the-tide.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497559665738.wav",
+              "durationSeconds": 2.79,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7461607578259279131",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 21,
+                  "likes": 172,
+                  "note": "猫 meme 的评论区有多位观众单独回复「开！」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7452878476178230588",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "「牢九门」二创，评论区复读「开」。"
+                },
+                {
+                  "url": "https://m.hupu.com/score-item/common_second/2735482",
+                  "platform": "虎扑",
+                  "observedOn": "2026-12-12",
+                  "note": "「开！」单独收入 2024 王者热梗合集，玩家讨论主播千年的传播。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "永曜之星",
+          "clips": [
+            {
+              "id": "yang-jian-eternal-star-open",
+              "text": "开！",
+              "trigger": "技能语音",
+              "path": "audio/yang-jian-eternal-star-open.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250826/17561963679262.mp3",
+              "durationSeconds": 0.88,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7461607578259279131",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 21,
+                  "likes": 172,
+                  "note": "猫 meme 的评论区有多位观众单独回复「开！」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7452878476178230588",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "「牢九门」二创，评论区复读「开」。"
+                },
+                {
+                  "url": "https://m.hupu.com/score-item/common_second/2735482",
+                  "platform": "虎扑",
+                  "observedOn": "2026-12-12",
+                  "note": "「开！」单独收入 2024 王者热梗合集，玩家讨论主播千年的传播。"
+                }
+              ]
+            }
+          ],
+          "avatar": {
+            "path": "avatars/178-eternal-star.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20240116/17053755103656.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ],
+      "aliases": [
+        "牢戬",
+        "牢九门",
+        "韧性大王"
+      ]
+    },
+    {
+      "id": 150,
+      "name": "韩信",
+      "avatar": {
+        "path": "avatars/150.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/150.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "国士无双",
+          "clips": [
+            {
+              "id": "han-xin-dreams",
+              "text": "不做无法实现的梦。",
+              "trigger": "大厅语音",
+              "path": "audio/han-xin-dreams.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220407/16493306585673.wav",
+              "durationSeconds": 2.63,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7317569587619351858",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 1733,
+                  "likes": 33000,
+                  "approximateLikes": true,
+                  "note": "跨游戏二创使用整句，作者置于评论区复读。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7402772475198639398",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 1703,
+                  "likes": 10000,
+                  "approximateLikes": true,
+                  "note": "喊魂二创并列两句韩信台词，评论有人要其他英雄版本。"
+                }
+              ]
+            },
+            {
+              "id": "han-xin-no-turning-back",
+              "text": "到达胜利之前，无法回头。",
+              "trigger": "大厅语音",
+              "path": "audio/han-xin-no-turning-back.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220407/16493306288094.wav",
+              "durationSeconds": 3.68,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7449319159214656809",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 1934,
+                  "likes": 28000,
+                  "approximateLikes": true,
+                  "note": "街访评论区有人用整句接韩信梗。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7453419594200452409",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 331,
+                  "likes": 11000,
+                  "approximateLikes": true,
+                  "note": "国服韩信相关视频，复读台词的评论截面获赞约 94。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7402772475198639398",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 1703,
+                  "likes": 10000,
+                  "approximateLikes": true,
+                  "note": "喊魂二创并列两句韩信台词，评论有人要其他英雄版本。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name": "吕布",
+      "avatar": {
+        "path": "avatars/123.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/123.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "无双之魔",
+          "clips": [
+            {
+              "id": "lu-bu-where-is-diao-chan",
+              "text": "我的貂蝉在哪里？",
+              "trigger": "移动语音4",
+              "path": "audio/lu-bu-where-is-diao-chan.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497680039709.wav",
+              "durationSeconds": 3.03,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7704590552523680169",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "不同观众复读本句，另有人反向接「我的吕布在哪里」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7706108666185467043",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "王者实战二创直接用这句做标题。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "天魔缭乱",
+          "clips": [
+            {
+              "id": "lu-bu-soul-slayer-rule-the-battlefield",
+              "text": "从此刻开始，战场，由我一人主宰",
+              "trigger": "移动语音5",
+              "path": "audio/lu-bu-soul-slayer-rule-the-battlefield.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497731981441.mp3",
+              "durationSeconds": 7.71,
+              "savedOn": "2026-12-12"
+            }
+          ],
+          "avatar": {
+            "path": "avatars/123-soul-slayer.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498333022776.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": 503,
+      "name": "狂铁",
+      "avatar": {
+        "path": "avatars/503.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/503.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "战车意志",
+          "clips": [
+            {
+              "id": "kuang-tie-keep-going",
+              "text": "迄今所有人生都大写着失败，但不妨碍我继续向前",
+              "trigger": "移动语音3",
+              "path": "audio/kuang-tie-keep-going.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220409/16494884807533.wav",
+              "durationSeconds": 6.02,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7711955157441913043",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "游戏情感剪辑评论区复读完整台词。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7713287190352290282",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "另一作者用整句作标题，用在游戏以外的语境。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "name": "夏侯惇",
+      "avatar": {
+        "path": "avatars/126.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/126.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "不羁之风",
+          "clips": [
+            {
+              "id": "xiahou-dun-one-eye-romance",
+              "text": "独眼是男人的浪漫！",
+              "trigger": "大厅语音1",
+              "path": "audio/xiahou-dun-one-eye-romance.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220413/16498156614280.wav",
+              "durationSeconds": 2.82,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7714728159548326490",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "12 月初「双帝之战」用这句作标题，搜索快照未显示评论总数。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7716299253581307603",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "另一位作者在同话题用同一句作标题。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "name": "马可波罗",
+      "avatar": {
+        "path": "avatars/132.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/132.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "远游之枪",
+          "clips": [
+            {
+              "id": "marco-polo-show-time",
+              "text": "Show time!",
+              "trigger": "技能语音1",
+              "path": "audio/marco-polo-show-time.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220409/16494934233863.wav",
+              "durationSeconds": 2.0,
+              "savedOn": "2026-12-11",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7648631525907900913",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-11",
+                  "comments": 543,
+                  "note": "实战视频评论有人接梗。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 537,
+      "name": "司空震",
+      "avatar": {
+        "path": "avatars/537.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/537.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "雷霆之王",
+          "clips": [
+            {
+              "id": "sikong-zhen-shatter-the-darkness",
+              "text": "用雷霆，击碎黑暗",
+              "trigger": "技能语音3_02",
+              "path": "audio/sikong-zhen-shatter-the-darkness.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497653317268.wav",
+              "durationSeconds": 3.25,
+              "savedOn": "2026-12-11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 507,
+      "name": "李信",
+      "avatar": {
+        "path": "avatars/507.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/507/507.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "一念神魔",
+          "clips": [
+            {
+              "id": "li-xin-light-sun",
+              "text": "我，就是太阳。",
+              "trigger": "技能语音",
+              "path": "audio/li-xin-light-sun.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496617437838.mp3",
+              "durationSeconds": 3.98,
+              "savedOn": "2026-12-11",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/6994687448592813319",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-11",
+                  "comments": 8867,
+                  "note": "对照光暗两个版本。"
+                }
+              ]
+            },
+            {
+              "id": "li-xin-dark-night",
+              "text": "我，即是黑夜。",
+              "trigger": "技能语音",
+              "path": "audio/li-xin-dark-night.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496632486808.mp3",
+              "durationSeconds": 4.91,
+              "savedOn": "2026-12-11",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/6994687448592813319",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-11",
+                  "comments": 8867,
+                  "note": "对照光暗两个版本。"
+                }
+              ]
+            }
+          ],
+          "avatar": {
+            "path": "avatars/507-light-and-dark.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498344685438.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "妲己",
+      "avatar": {
+        "path": "avatars/109.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/109.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "魅力之狐",
+          "clips": [
+            {
+              "id": "daji-please-command-me",
+              "text": "请尽情吩咐妲己，主人。",
+              "trigger": "大厅语音1",
+              "path": "audio/daji-please-command-me.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497297006650.wav",
+              "durationSeconds": 4.1,
+              "savedOn": "2026-12-11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "name": "安琪拉",
+      "avatar": {
+        "path": "avatars/142.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/142.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "心灵骇客",
+          "clips": [
+            {
+              "id": "angela-mind-hacker-color",
+              "text": "给你点颜色看看~",
+              "trigger": "技能语音",
+              "path": "audio/angela-mind-hacker-color.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497575609427.wav",
+              "durationSeconds": 3.27,
+              "savedOn": "2026-12-11"
+            }
+          ],
+          "avatar": {
+            "path": "avatars/142-mind-hacker.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498476624704.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "name": "百里玄策",
+      "avatar": {
+        "path": "avatars/195.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/195.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "白虎志",
+          "clips": [
+            {
+              "id": "xuance-white-tiger-awaits-orders",
+              "text": "白虎听命！",
+              "trigger": "大厅语音2",
+              "path": "audio/xuance-white-tiger-awaits-orders.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497583518306.wav",
+              "durationSeconds": 2.22,
+              "savedOn": "2026-12-11"
+            }
+          ],
+          "avatar": {
+            "path": "avatars/195-white-tiger.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498412405764.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "孙尚香",
+      "avatar": {
+        "path": "avatars/111.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/111.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "千金重弩",
+          "clips": [
+            {
+              "id": "sun-shangxiang-make-way",
+              "text": "大小姐驾到！统统闪开！",
+              "trigger": "大厅语音1",
+              "path": "audio/sun-shangxiang-make-way.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497736119448.wav",
+              "durationSeconds": 2.91,
+              "savedOn": "2026-12-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "鲁班七号",
+      "avatar": {
+        "path": "avatars/112.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/112.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "机关造物",
+          "clips": [
+            {
+              "id": "luban-no7-iq-250",
+              "text": "鲁班大师，智商250，膜拜。记得膜拜！",
+              "trigger": "大厅语音1",
+              "path": "audio/luban-no7-iq-250.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220408/16493986652491.wav",
+              "durationSeconds": 5.53,
+              "savedOn": "2026-12-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "name": "李白",
+      "avatar": {
+        "path": "avatars/131.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/131.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "青莲剑仙",
+          "clips": [
+            {
+              "id": "li-bai-sword-from-heaven",
+              "text": "大河之剑天上来！",
+              "trigger": "大厅语音",
+              "path": "audio/li-bai-sword-from-heaven.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496561406679.wav",
+              "durationSeconds": 2.31,
+              "savedOn": "2026-12-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "name": "宫本武藏",
+      "avatar": {
+        "path": "avatars/130.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/130.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "剑圣",
+          "clips": [
+            {
+              "id": "miyamoto-lost-again",
+              "text": "无敌的我，又迷路了！",
+              "trigger": "移动语音3",
+              "path": "audio/miyamoto-lost-again.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220609/16547765865395.mp3",
+              "durationSeconds": 3.03,
+              "savedOn": "2026-12-12"
+            },
+            {
+              "id": "miyamoto-unrivaled",
+              "text": "天下无双！",
+              "trigger": "大厅语音1",
+              "path": "audio/miyamoto-unrivaled.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220609/16547758929927.mp3",
+              "durationSeconds": 3.3,
+              "savedOn": "2026-12-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "name": "钟馗",
+      "avatar": {
+        "path": "avatars/175.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/175.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "虚灵城判",
+          "clips": [
+            {
+              "id": "zhong-kui-trash-can",
+              "text": "垃圾，就该呆在垃圾桶里。",
+              "trigger": "移动语音",
+              "path": "audio/zhong-kui-trash-can.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250826/17561981351840.mp3",
+              "durationSeconds": 3.96,
+              "savedOn": "2026-12-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 528,
+      "name": "澜",
+      "avatar": {
+        "path": "avatars/528.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/528.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "鲨之猎刃",
+          "clips": [
+            {
+              "id": "lan-dont-be-afraid",
+              "text": "小鬼别怕，我在这儿。",
+              "trigger": "相遇（蔡文姬）",
+              "path": "audio/lan-dont-be-afraid.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500168444661.mp3",
+              "durationSeconds": 1.66,
+              "savedOn": "2026-12-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "name": "孙悟空",
+      "avatar": {
+        "path": "avatars/167.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/167.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "至尊宝",
+          "clips": [
+            {
+              "id": "sun-wukong-joker-need-a-reason",
+              "text": "爱一个人需要理由吗？不需要吗？需要吗？",
+              "trigger": "大厅语音2",
+              "path": "audio/sun-wukong-joker-need-a-reason.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497472306251.wav",
+              "durationSeconds": 4.93,
+              "savedOn": "2026-12-12"
+            }
+          ],
+          "avatar": {
+            "path": "avatars/167-joker.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498358633170.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": 510,
+      "name": "孙策",
+      "avatar": {
+        "path": "avatars/510.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/510.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [],
+      "communityReferences": [
+        {
+          "text": "防守一波／放手一搏",
+          "url": "https://www.bilibili.com/list/405370021?bvid=BV16o4y1c7ZT&oid=400971248",
+          "note": "玩家二创，尚未核到独立官方原声。"
+        }
+      ]
+    }
+  ]
+};
