@@ -14,6 +14,7 @@
  #saveArtDialog p{font-size:13px;color:var(--dim);margin:12px 0;text-align:center}
  #saveArtDialog .saveLinks{display:flex;gap:8px}
  #saveArtDialog a{display:grid;place-items:center;flex:1;min-height:44px;border-radius:24px;background:#e8f6ec;color:var(--accent);font-weight:600;font-size:14px}
+ #saveArtDialog a[hidden]{display:none}
  #saveArtDialog .png{background:var(--accent);color:white}
  #saveArtDialog a:hover,#saveArtDialog button:hover{filter:brightness(.93)}
  `;
@@ -43,11 +44,20 @@
    const src=image.getAttribute('src'),name=image.alt;
    clearPreview();
    dialog.querySelector('b').textContent=preview.alt=name;
-   svg.href=src;
+   const readyPNG=src.startsWith('data:image/png;base64,');
+   svg.hidden=readyPNG;
+   if(readyPNG)svg.removeAttribute('href');
+   else svg.href=src;
    svg.download='Crabro-'+name+'.svg';
    png.download='Crabro-'+name+'.png';
    status.textContent='正在生成透明图…';
    dialog.showModal();
+   if(readyPNG){
+     preview.src=png.href=src;
+     preview.hidden=png.hidden=false;
+     status.textContent='透明 PNG · 240 × 240。长按图片保存到相册，方格不会存进图片。';
+     return;
+   }
    try{
      // A lazy thumbnail may not be decoded yet. Keep the SVG download byte-for-byte intact.
      const original=new Image();
