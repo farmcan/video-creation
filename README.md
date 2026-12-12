@@ -1,6 +1,12 @@
 # 视频创作 / Video Creation
 
-维护视频 ideas、原创研究、制作方法与可验证进展。页面入口为 [视频创作](https://farmcan.pages.dev/creation/)，使用既有 farmcan 站点；普通创作资料免登录，原媒体与账号资料不发布。
+[作品与项目](projects/README.md) · [角色家族](ip/crabro/family/README.md) · [研究](research/README.md) · [制作手册](docs/README.md) · [素材存取规范](docs/storage.md)
+
+## 影像花园 · 2026-12-12
+
+- 本机打开 `local/library/index.html`。六片花圃分别进入角色表情、音乐影像、篮球短片、游戏创意、参考素材和制作手册。文件树可按作品、目录、格式、版本和相同内容找原件与只读快照。
+- Crabro 专属入口在 `local/crab-atlas/crabro/index.html`，可对照九个角色的真实物种。原型图库、外部媒体与授权记录留在本机。
+- [现有网站](https://farmcan.pages.dev/creation/)使用 farmcan 既有入口。新版预览在 `dist/index.html`，本机构建和线上发布分开验收，文件树不参与网站导出。
 
 ## 后续 Agent 从这里开始
 
@@ -10,7 +16,7 @@
 
 完整索引见 [docs/README.md](docs/README.md)。先读通用方法，再读目标项目；别把某次平台参数、热点事实或旧完成记录当成长期规则。
 
-## 当前进展 · 2026-11-19
+## Let Him Cook 历史记录 · 2026-11-19
 
 **v7《Let Him Cook》** 的双语版已在 [B 站](https://www.bilibili.com/video/BV1Tjsh6FE4r/)公开，英文版已在 [X](https://x.com/LEVI_Tempest/status/2123382314571047353)发布。抖音内容管理显示「不适宜公开」。[投稿回执](projects/jensen-song-2026-11-17/PUBLISH-v7.md)记录版本和审核线索。
 
@@ -31,7 +37,10 @@
 | `docs/` | 跨题材工作流、录音与交接说明 |
 | `research/` | 原创方法研究、带日期的来源／许可快照 |
 | `projects/` | 栏目状态与单个作品的立意、词稿、输入、运行和验收 |
-| `scripts/` | Python 静态构建与显式导出 |
+| `ip/`、`ip-design/` | 角色母版、试稿、设计方法与决策 |
+| `assets/` | 跨作品贴图，逐项核对许可 |
+| `local/` | 本机素材、研究图鉴与可重新生成的私有文件树 |
+| `scripts/` | 静态构建、目录索引、快照校验与显式导出 |
 | `site/` | 页面模板、样式和原创图标 |
 | `dist/` | 忽略提交的生成页面 |
 
@@ -39,10 +48,11 @@
 
 ## 构建与发布
 
-需要 Python 3，无第三方构建依赖。
+使用 Python 3.10 以上。常规构建使用已打包的 Three.js。修改花园模型时另见[依赖与参考](research/garden-2026-12-12.md)。本机整理、备份、恢复见[存取规范](docs/storage.md)。
 
 ```sh
 python3 scripts/build.py
+python3 scripts/check_creation.py
 python3 scripts/export.py --target ../farmcan-websites
 ```
 

@@ -1,4 +1,6 @@
-# 后续 Agent 入口
+# 制作手册与接续入口
+
+先读[存取规范](storage.md)和[登记模板](archive-template.md)。按目标进入[项目目录](../projects/README.md)、[研究索引](../research/README.md)或[Crabro 家族选角册](../ip/crabro/family/README.md)。本机用 `local/library/index.html` 查素材与快照。
 
 - [IP 设计与表情包](../ip-design/README.md)记录从参考拆解、角色减笔到聊天缩略图检查的方法，以及实际案例和取舍。
 - [按既有旋律创作新词](creative-song-workflow.md)：跨题材的方法、来源、阅读顺序、乐句模板与验收边界。

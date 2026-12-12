@@ -4,6 +4,10 @@
 
 ![双蟹与女生造型 A 至 D 对照](characters/compare.png)
 
+## 家族扩展
+
+[九只角色和物种对照](family/README.md) · [可复用角色档案](family/registry.json)。两位主角的物种为回溯灵感，七位亲友仍是候选。专属主页在本机 `local/crab-atlas/crabro/index.html`。
+
 ## 角色设定
 
 - [Bro 1](characters/bro-1.svg) 是男生。橘红圆壳，黑色半睁眼向右看，正面大钳在画面右边。爱吃、爱显摆，常常先冲出去，遇到她会让步。

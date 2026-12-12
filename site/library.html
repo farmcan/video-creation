@@ -1,0 +1,66 @@
+<section class="page" id="files">
+<style>
+#files{--c:#d4ff88}#files select{max-width:100%;min-width:110px;flex:1}#files .tabs{margin:16px 0}#fileList{list-style:none;padding:0}#fileList li{display:grid;grid-template-columns:64px 1fr 105px 66px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+#fileList li a{overflow-wrap:anywhere}#fileList small,#fileList summary,.trace{display:block;overflow-wrap:anywhere;font-size:12px;color:var(--dim)}
+#fileList img{display:block;max-height:48px;max-width:60px;border-radius:6px}#fileList .tile{width:58px;min-height:38px;display:grid;place-items:center;color:var(--dim);background:#1d2d2b;font:12px monospace;border-radius:6px;overflow:hidden}
+#dirs{display:flex;gap:8px;flex-wrap:wrap;max-height:250px;overflow-y:auto}#dirs button,#crumbs button{overflow-wrap:anywhere}#crumbs{margin:12px 0;color:var(--accent)}#dirs button{padding:6px 12px;font-size:14px;border:1px solid var(--line);border-radius:8px;text-align:left}#dirs small{color:var(--dim)}#files a.backup{color:var(--accent);font-size:13px}#files .note a{color:var(--accent)}#files label{cursor:pointer;font-size:14px}#files input[type=checkbox]{width:auto;accent-color:#bdf48f}
+@media(max-width:740px){#fileList li{grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}#fileList img,#fileList .tile{max-width:44px}.bytes{display:none}#files select{min-width:43%;width:44%}#files input[type=search]{margin:8px 0}}
+</style>
+<div class="overline">LOCAL　/　PRIVATE</div><div class="head"><h2>文件树</h2><input type="search" id="fileq" placeholder="文件名、路径、版本或哈希" aria-label="查找文件"></div>
+<div class="note" id="overview"></div>
+<div class="tabs">
+<select id="project" aria-label="项目"></select><select id="filekind" aria-label="格式"></select>
+<select id="sort" aria-label="排序"><option value="path">按路径</option><option value="time">最近修改</option><option value="size">最大文件</option></select>
+<label><input type="checkbox" id="same"> 同内容多份</label><button id="reset">清空筛选</button></div>
+<div id="crumbs"></div><div id="dirs"></div>
+<p class="note" id="stats" aria-live="polite"></p><ul id="fileList"></ul>
+<button class="pill" id="next">查看更多</button>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const data=/*SNAPSHOT*/, {items,rows,home,backup}=data,fmt=n=>n>=1e9?(n/1e9).toFixed(2)+' GB':n>=1e6?(n/1e6).toFixed(1)+' MB':n>=1000?Math.ceil(n/1000)+' KB':n+' B';
+ const bytes=arr=>arr.reduce((s,r)=>s+r[3],0),enc=s=>s.split('/').map(encodeURIComponent).join('/');
+ const node=(tag,parent,value,style)=>{const e=document.createElement(tag);if(style)e.className=style;if(value)e.textContent=value;parent.append(e);return e};
+ const jump=(p,label,url,style)=>{const a=node('a',p,label,style);a.href=url;a.target='_blank';a.rel='noopener';return a};
+ const pr=$('#project'),type=$('#filekind'),q=$('#fileq'),same=$('#same'),sort=$('#sort');
+ const over=$('#overview');
+ over.textContent=data.snapshot+'　·　'+rows.length+' 个文件　·　'+fmt(bytes(rows))+'　·　按内容去重后 '+new Set(rows.map(r=>r[4])).size+' 份　·　';
+ jump(over,'校验清单 ↗',backup+'manifest.json');node('div',over,'文件名打开原件，右侧打开快照。外部原件在 external 下。切换目录后，可继续筛选该分支。');
+ pr.add(new Option('全部项目',''));Object.entries(items).forEach(([k,v])=>pr.add(new Option(v,k)));
+ type.add(new Option('所有格式',''));[...new Set(rows.map(r=>r[2]))].sort().forEach(x=>type.add(new Option(x,x)));
+ let path='',limit=48;
+ function show(reset=true){
+  if(reset)limit=48;
+  const terms=q.value.trim().toLowerCase().split(/\s+/);
+  const arr=rows.filter(([p,k,t,b,h,n])=>p.startsWith(path)&&(!pr.value||pr.value===k)&&(!type.value||t===type.value)&&(!same.checked||n>1)&&terms.every(v=>(p+' '+items[k]+' '+h).toLowerCase().includes(v)));
+  const nav=$('#crumbs'),dirs=$('#dirs'),list=$('#fileList');
+  [nav,dirs,list].forEach(e=>e.replaceChildren());
+  const folder=(p,name,target)=>{const b=node('button',p,name);b.onclick=()=>{path=target;show()};return b};
+  folder(nav,'全部文件','');let stack='';
+  for(const part of path.split('/').filter(Boolean)){nav.append('　/　');stack+=part+'/';folder(nav,part,stack)}
+  let folders=new Map();
+  arr.forEach(([p])=>{const rest=p.slice(path.length);if(rest.includes('/')){const d=rest.split('/')[0];folders.set(d,(folders.get(d)||0)+1)}});
+  for(const [d,n] of [...folders].sort((a,b)=>a[0].localeCompare(b[0]))){const b=folder(dirs,'▸ '+d+'　',path+d+'/');node('small',b,String(n))}
+  $('#stats').textContent=arr.length?'本分支含子目录共 '+arr.length+' 件　·　'+fmt(bytes(arr))+'　·　显示前 '+Math.min(limit,arr.length)+' 件':'没有符合条件的文件';
+  arr.sort((a,b)=>sort.value==='size'?b[3]-a[3]:sort.value==='time'?b[7]-a[7]:a[0].localeCompare(b[0]));
+  for(const [p,k,t,b,h,n,live,date] of arr.slice(0,limit)){
+   const row=node('li',list),ext=p.split('.').pop().slice(0,6),out=p.startsWith('external/');
+   const safe=backup+(out?'':'workspace/')+enc(p);
+   const url=live?(out?home+enc(p.slice(9)):'../../'+enc(p)):safe;
+   const tile=node('div',row,'','tile');
+   if(t==='图片'&&b<2500000&&!/heic/i.test(ext)){
+     const img=node('img',tile);img.loading='lazy';img.alt=ext;img.src=url
+   }else tile.textContent=ext.toUpperCase();
+   const main=node('div',row);jump(main,p.split('/').pop(),url);
+   node('small',main,items[k]+' · '+fmt(b)+(n>1?' · 同内容 × '+n:'')+' · '+p);
+   const info=node('details',main);node('summary',info,new Date(date).toLocaleDateString('zh-CN')+'　校验值');node('code',info,h,'trace');
+   node('span',row,fmt(b),'bytes');jump(row,'快照 ↗',safe,'backup')
+  }
+  $('#next').hidden=limit>=arr.length
+ }
+ function clear(){path='';pr.value=type.value=q.value='';same.checked=false;sort.value='path'}
+ $('#reset').onclick=()=>{clear();show()};
+ $('#next').onclick=()=>{limit+=48;show(false)};
+ all('[data-folder]').forEach(b=>b.onclick=()=>{clear();pr.value=b.dataset.folder;show();location.hash='files';$('#files').scrollIntoView()});
+ pr.onchange=()=>{path='';show()};[type,q,same,sort].forEach(e=>e.oninput=()=>show());show()
+})
+</script></section>

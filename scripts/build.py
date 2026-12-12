@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the public creation notebook from explicit original project records."""
 import hashlib
+from garden import garden, render_site
 import html
 import json
 import re
@@ -66,11 +67,15 @@ def render(template, replacements):
 
 out = ROOT / "dist"
 (out / "ai-music").mkdir(parents=True,exist_ok=True)
-(out / "index.html").write_text(render("index.html", index_fields))
+home=render_site(index_fields)
+for bad in ("/Users/", "/home/", "library/", "file://", "localhost", "127.0.0.1", "local/vault", "private.json"):
+    if bad in home:
+        raise ValueError(f"Private reference in garden: {bad}")
+(out / "index.html").write_text(home)
 (out / "ai-music/index.html").write_text(render("ai-music.html", fields))
 for name in ("style.css", "favicon.svg"):
     shutil.copyfile(ROOT / "site" / name, out / name)
 public_files = ("index.html", "ai-music/index.html", "style.css", "favicon.svg")
-manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"]),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
+manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"]),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
 (out / "build-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
-print(f"Built {len(cards)} columns, {index_fields['IDEA_COUNT']} ideas and separate AI music detail")
+print(f"Built {len(garden['beds'])} beds, {len(cards)} legacy columns, {index_fields['IDEA_COUNT']} ideas and separate AI music detail")

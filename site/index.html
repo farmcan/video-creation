@@ -1,7 +1,27 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="准备做的视频 ideas 与栏目。AI 音乐、职场小剧场和 AI 工具日常，一条一条做出来。"><title>视频创作 · 想法与栏目</title><link rel="canonical" href="https://farmcan.pages.dev/creation/"><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
-<body><header class="nav"><a class="brand" href="https://farmcan.pages.dev/">← 网站杂货铺</a><a href="https://github.com/farmcan/video-creation">GitHub ↗</a></header>
-<main><section class="hero catalog-hero"><p class="eyebrow">VIDEO CREATION / IDEAS</p><h1>想发的视频，<br><span>先放在这里。</span></h1><p class="lead">不同的想法，不同的栏目。先找到值得讲的故事，再一条一条做出来。</p><p class="muted">{{COLUMN_COUNT}} 个方向 · {{IDEA_COUNT}} 个 idea · 更新 {{UPDATED}}</p></section>
-<section id="columns" class="catalog-section"><div class="section-top"><div><p class="eyebrow">COLUMNS & IDEAS</p><h2>从一个小想法开始。</h2></div></div><div class="column-grid">{{COLUMNS}}</div></section>
-<aside class="catalog-note"><strong>先从 AI 音乐开始</strong><p>当前先解决同旋律换词的制作方法；研究、操作方案与技术记录放在栏目详情。其余是待发展的选题，不代表已经制作或验证了观众需求。</p><a href="ai-music/">打开 AI 音乐栏目 →</a></aside>
-<footer><strong>视频创作 / Video Creation</strong><p>公开记录 ideas、准备做什么和实际进展。普通页面免登录、免密码。</p><a href="https://github.com/farmcan/video-creation">源代码与研究记录 ↗</a><small>源版本 {{COMMIT}}</small></footer></main></body></html>
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Creation · 影像花园{{SCOPE}}</title>
+<link rel="icon" href="{{BASE}}favicon.svg">
+<style>{{GARDEN_CSS}}</style></head><body>
+<header><a class="brand" href="#top"><svg viewBox="0 0 40 40" width="34" fill="currentColor"><path fill-rule="evenodd" d="M20 8C12-4 2 6 9 15C-5 14-1 29 10 25C4 39 19 43 20 30C27 43 40 33 30 24C45 25 42 9 29 14C36 1 22 0 20 8M16 14L27 20L16 26Z"/></svg> VC <i>/</i> {{LABEL}}</a>
+<nav><a href="#top">花园</a><a href="#catalog">目录</a>{{NAV}}<a href="#columns">选题</a></nav>
+<button class="searchBtn" onclick="location.hash='catalog';document.querySelector('#q').focus()">搜索 <kbd>/</kbd></button></header>
+<main id="top">
+<section class="sky"><div class="intro"><div class="mono">✳　M O T I O N　 G A R D E N　/　{{YEAR}}</div><h1>Video <em>Creation</em></h1><p>影 像 花 园　 ·　选一片花圃，打开创作目录</p></div>
+<div id="meadow"><canvas></canvas>{{PLOTS}}</div>
+<div class="dock"><span>06　花圃　/　{{TOTAL}}　条目</span><a href="#catalog">全部目录　↓</a><button id="wind">暂停微风</button></div>
+</section>
+<section class="page" id="catalog">
+<div class="overline">01　/　DIRECTORY</div>
+<div class="head"><h2>创作目录</h2><input type="search" id="q" placeholder="搜作品、类型或关键词" aria-label="搜索作品"></div>
+<div id="tabs" class="tabs"><button data-id="all" aria-pressed="true">全部</button>{{TABS}}</div>
+<div id="cards">{{DIRECTORY}}</div><p id="empty" hidden>没有匹配的条目。试试更短的关键词。</p>
+</section>
+{{PRIVATE}}
+<section class="page" id="columns"><div class="overline">02　/　IDEA BANK</div><h2>早期选题</h2><p class="note">{{COLUMN_COUNT}} 个方向　·　{{IDEA_COUNT}} 个选题　·　原记录 {{UPDATED}}</p><div class="legacy">{{COLUMNS}}</div></section>
+<footer><span>✳　VIDEO CREATION　 /　 {{DATE}}</span><a href="#top">回到花园 ↑</a></footer>
+</main>
+<script>{{APP}}</script>
+<script>/*! {{LICENSE}} */
+{{SCENE}}</script>
+</body></html>
