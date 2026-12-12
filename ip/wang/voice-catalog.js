@@ -4,6 +4,230 @@ globalThis.wangVoiceCatalog = {
   "officialCatalogUrl": "https://pvp.qq.com/ip/voice.html",
   "heroes": [
     {
+      "id": 514,
+      "name": "亚连",
+      "avatar": {
+        "path": "avatars/514.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/514.jpg",
+        "width": 128,
+        "height": 128
+      },
+      "variants": [
+        {
+          "name": "追忆之刃",
+          "clips": [
+            {
+              "id": "allain-rise",
+              "text": "起",
+              "trigger": "技能语音3起飞满buff",
+              "path": "audio/allain-rise.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20230619/16871576212022.mp3",
+              "durationSeconds": 0.99,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7612655330207567147",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 208,
+                  "note": "倒计时起飞视频下有人单独回「起」。未见点名亚连。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7703933704921871183",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "另一条起势视频下有人回复「起！」。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "白起",
+      "avatar": {
+        "path": "avatars/120.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/120.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "最终兵器",
+          "clips": [
+            {
+              "id": "bai-qi-come",
+              "text": "来",
+              "trigger": "技能语音2",
+              "path": "audio/bai-qi-come.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496436391507.wav",
+              "durationSeconds": 1.6,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7681951220987369058",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 26,
+                  "note": "王者找搭子的帖子里至少两位观众单独回复「来」。属于组队用语。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7687853915207784180",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 32,
+                  "note": "另一条王者组队视频下有人回复「来」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7709717175775682918",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "第三条找搭子的作品中也有单字「来」。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "name": "干将莫邪",
+      "avatar": {
+        "path": "avatars/182.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/182.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "久胜战神",
+          "clips": [
+            {
+              "id": "ganjiang-sword",
+              "text": "剑来！",
+              "trigger": "技能语音",
+              "path": "audio/ganjiang-sword.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220408/16494012661991.wav",
+              "durationSeconds": 1.32,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7613434757976794852",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "特效教程下多位观众连续刷「剑来」，属于跨作品同词。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7709799840285734345",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "干将莫邪玩家也直接用「剑来！」作作品标题。"
+                }
+              ]
+            }
+          ],
+          "avatar": {
+            "path": "avatars/182-champion.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498497631006.jpg",
+            "width": 82,
+            "height": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "name": "苍",
+      "avatar": {
+        "path": "avatars/177.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/177.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "苍狼末裔",
+          "clips": [
+            {
+              "id": "cang-retreat",
+              "text": "撤退！",
+              "trigger": "残血回城",
+              "path": "audio/cang-retreat.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20241220/17346907914986.mp3",
+              "durationSeconds": 0.91,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7648624054476018931",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 829,
+                  "commentLikes": 4583,
+                  "note": "评论复读「开始撤退」并接「进攻」，该评论获赞 4,583 次。这条音频取自苍的回城语音。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7711034145586100138",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "另一条王者找搭子视频下有人单独接「撤退」。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 523,
+      "name": "西施",
+      "avatar": {
+        "path": "avatars/523.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/523.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "幻纱之灵",
+          "clips": [
+            {
+              "id": "xishi-copy",
+              "text": "收到",
+              "trigger": "沟通语音",
+              "path": "audio/xishi-copy.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496690925510.wav",
+              "durationSeconds": 1.06,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7711254049769305970",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "王者排位视频下有「收到收到」的回复。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7709381887765534291",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "辅助讨论下也有连续三个「收到」的回复，属于通用回话。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7629292797606310299",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 295,
+                  "note": "王者玩家把突然响起的「收到」当成接话笑点，未指明英雄。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 193,
       "name": "铠",
       "avatar": {
@@ -971,6 +1195,41 @@ globalThis.wangVoiceCatalog = {
               "savedOn": "2026-12-12"
             }
           ]
+        },
+        {
+          "name": "鬼剑武藏",
+          "clips": [
+            {
+              "id": "miyamoto-otsu",
+              "text": "阿通！！！！！！",
+              "trigger": "死亡语音",
+              "path": "audio/miyamoto-otsu.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497494232910.wav",
+              "durationSeconds": 4.18,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7106029307297828136",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "观众提议让阿通专克宫本，获赞约 2.4 万。属于角色梗，未核到集中复读单词。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7650078106241355059",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 871,
+                  "note": "宫本故事评论下有多位观众喊阿通，或接自己找不到阿通的梗。"
+                }
+              ]
+            }
+          ],
+          "avatar": {
+            "path": "avatars/130-oni.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20240220/17084142782827.jpeg",
+            "width": 82,
+            "height": 82
+          }
         }
       ]
     },
@@ -1100,13 +1359,37 @@ globalThis.wangVoiceCatalog = {
     }
   ],
   "latestClipIds": [
-    "kai-ao-guang-enough",
-    "kai-despair",
-    "chicha-getting-mad",
-    "dian-wei-madness",
-    "yao-cry-for-you",
-    "zhao-yun-thunder",
-    "lan-code-name",
-    "lan-shark"
+    "allain-rise",
+    "bai-qi-come",
+    "ganjiang-sword",
+    "cang-retreat",
+    "miyamoto-otsu",
+    "xishi-copy"
+  ],
+  "featured": [
+    {
+      "id": "ganjiang-sword",
+      "path": "avatars/cover-182-4.jpg",
+      "source": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/182/182-bigskin-4.jpg",
+      "position": "37%"
+    },
+    {
+      "id": "allain-rise",
+      "path": "avatars/cover-514-1.jpg",
+      "source": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/514/514-bigskin-1.jpg",
+      "position": "20%"
+    },
+    {
+      "id": "cang-retreat",
+      "path": "avatars/cover-177-1.jpg",
+      "source": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/177/177-bigskin-1.jpg",
+      "position": "24%"
+    },
+    {
+      "id": "miyamoto-otsu",
+      "path": "avatars/cover-130-2.jpg",
+      "source": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/130/130-bigskin-2.jpg",
+      "position": "18%"
+    }
   ]
 };
