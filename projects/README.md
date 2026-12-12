@@ -11,3 +11,5 @@
 [garden.json](garden.json) 是目录的跨项目分类，选题池仍在 [catalog.json](catalog.json)。[ai-music.json](ai-music.json) 与 [sources.json](sources.json) 维护音乐实验和引用。其他本机视频、游戏素材、阶段性小样通过本机文件树找回。
 
 [灵感本](idea-bank.json) 维护已整理的公开点子。每条记录给出主题、阶段、情境、来源性质和下一步。线上「我的灵感」由站点登录保护，私人草稿不进入这里。
+
+[放映厅](https://farmcan.pages.dev/creation/#screen) 收录小乔、这棵圣诞树会打快攻、严苛的快攻、小小詹与两版 Let Him Cook，按[存储说明](../docs/storage.md)维护。动画试稿「只带一个家属」在本机的音乐影像分类，四人跟拍版归篮球短片草稿。已发布文件与草稿分开保管。

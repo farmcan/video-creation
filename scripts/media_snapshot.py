@@ -30,25 +30,33 @@ ROOT = Path(__file__).resolve().parents[1]
 STORE = HOME / "Movies/Video-Creation-Archive"
 SEED = HOME / "wrksp/seed/library/research/ai-music-benchmark-2026-10-19"
 DRAFTS = HOME / "Movies/JianyingPro/User Data/Projects/com.lveditor.draft"
-EXTERNAL = (
-    HOME / "Movies/AI-Music/2026-11-18-jensen",
-    HOME / "Movies/Let-Him-Cook-community-v4.mov",
-    HOME / "Movies/Jensen-humor-v3.mov",
-    HOME / "Downloads/公孙离-换装参考",
-    DRAFTS / "Let-Him-Cook-community-v4",
-    DRAFTS / "Let-Him-Cook-sync-v2",
-    *(SEED / (name + ext)
-      for name in ("source_chinese_original_candidate", "reference_english_target")
-      for ext in (".m4a", ".source.json")),
-)
+DOORBELL = HOME / "Movies/seed-animation-check-20261212/doorbell"
+# Explicit project roots shared by the backup and local catalog.
+EXTERNAL_BY_PROJECT = {
+    "guest": (DOORBELL,),
+    "gongsun": (HOME / "Downloads/公孙离-换装参考",),
+    "cook": (
+        HOME / "Movies/AI-Music/2026-11-18-jensen",
+        HOME / "Movies/Let-Him-Cook-community-v4.mov",
+        HOME / "Movies/Jensen-humor-v3.mov",
+        DRAFTS / "Let-Him-Cook-community-v4",
+        DRAFTS / "Let-Him-Cook-sync-v2",
+    ),
+    "song": tuple(
+        SEED / (name + ext)
+        for name in ("source_chinese_original_candidate", "reference_english_target")
+        for ext in (".m4a", ".source.json")
+    ),
+}
+EXTERNAL = tuple(path for group in EXTERNAL_BY_PROJECT.values() for path in group)
 SKIP = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", ".cache",
     ".pytest_cache", ".mypy_cache", ".ruff_cache", "uv-cache", ".uv-cache", ".ds_store",
     ".ssh", ".aws", ".netrc", ".npmrc", ".pypirc", ".gnupg", ".env",
-    ".secrets", "credentials", "secrets", "logs", ".envrc", ".wrangler",
+    ".secrets", "credentials", "secrets", "logs", ".envrc", ".wrangler", "dist",
 }
 PRIVATE = re.compile(
-    r"(^|[-_.])(credentials?|secrets?|cookies?|oauth|access[-_]?token|passwords?|"
+    r"(^|[-_.])(credentials?|secrets?|cookies?|oauth|(?:access[-_]?|refresh[-_]?)?tokens?|passwords?|api[-_]?keys?|"
     r"session[-_]?(?:state|tokens?)|signed[-_]?urls?|stderr|stdout|id_rsa|id_ed25519)([-_.]|$)"
     r"|^\.env\.|\.(?:private\.json|log(?:\.\d+)?|jsonl|pyc|pem|key|p12|pfx|har)$"
 )
@@ -71,10 +79,16 @@ def sources(scope):
             yield item, Path("external") / item.relative_to(HOME)
 
 
+def excluded(rel):
+    """Also check ancestors when indexing a manifest from an earlier snapshot."""
+    parts = tuple(part.casefold() for part in rel.parts)
+    return (parts[:3] == ("workspace", "local", "library")
+            or any(name in SKIP or name.startswith("._") or PRIVATE.search(name)
+                   for name in parts))
+
+
 def walk(src, rel, skipped):
-    name = src.name.lower()
-    if (name in SKIP or name.startswith("._") or PRIVATE.search(name)
-            or rel.as_posix() in ("workspace/local/library", "workspace/dist")):
+    if excluded(rel):
         skipped["excluded"] += 1
         return
     kind = src.lstat().st_mode
@@ -170,6 +184,7 @@ def backup(scope, name):
                 scan = source.suffix.lower() in {
                     ".md", ".py", ".sh", ".txt", ".json", ".js", ".mjs",
                     ".ts", ".yaml", ".yml", ".toml", ".env", ".ini", ".conf",
+                    ".html", ".htm", ".svg", ".css", ".xml", ".csv", ".srt",
                 }
                 digest = fingerprint(source, scan=scan)
                 if digest is None:

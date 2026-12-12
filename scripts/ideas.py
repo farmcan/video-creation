@@ -13,7 +13,7 @@ def render(garden,cast,family):
     for r in IDEAS:
         k=r['bed']
         assert r['stage'] in ['灵感','试稿','作品','研究']
-        bank+=f"""<article data-bed="{k}" data-stage="{h(r['stage'])}" style="--petal:{palette[k]}"><small>{h(names[k])} · {h(r['stage'])}</small><h3>{h(r['title'])}</h3>
+        bank+=f"""<article id="seed-{r['id']}" data-bed="{k}" data-stage="{h(r['stage'])}" style="--petal:{palette[k]}"><small>{h(names[k])} · {h(r['stage'])}</small><h3>{h(r['title'])}</h3>
 <p>{h(r['hook'])}</p><details><summary>下一步</summary><p class="todo">{h(r['next'])}</p></details>
 <button class="startFrom">接着写 ↗</button></article>"""
     seeds=(ROOT/'site/garden/ideas.html').read_text().replace('@OPTIONS@',options).replace('@BANK@',bank)
@@ -23,7 +23,7 @@ def render(garden,cast,family):
         svg=(family/r['art']).resolve()
         assert svg.is_relative_to(family.parent) and svg.suffix=='.svg'
         art=base64.b64encode(svg.read_bytes()).decode()
-        bios+=f"""<details class="actor" data-group="{group}"><summary><img alt="{h(r['name'])}" width="180" height="150" src="data:image/svg+xml;base64,{art}">
+        bios+=f"""<details id="actor-{r['id']}" class="actor" data-group="{group}"><summary><img alt="{h(r['name'])}" width="180" height="150" src="data:image/svg+xml;base64,{art}">
 <b>{h(r['name'])}</b><small>{h(r['species'])}</small><span>「{h(r['joke'])}」</span></summary>
 <div><a href="{h(r['taxonomy'])}" target="_blank" rel="noopener"><i>{h(r['scientific'])} ↗</i></a>
 <p>{h(r['shape'])}</p><b>{h(r['persona'])}</b><p>{h(r['scene'])}</p><a href="{h(r['source'])}" target="_blank" rel="noopener">查看物种资料 ↗</a></div></details>"""
@@ -39,7 +39,7 @@ def render(garden,cast,family):
             src=family.parent/'stickers'/key/'source'/f'{idx:02}.svg'
             image=base64.b64encode(src.read_bytes()).decode()
             caption=h(next(labels))
-            cells+=f'<figure><img alt="{caption}" loading="lazy" src="data:image/svg+xml;base64,{image}"><figcaption>{caption}</figcaption></figure>'
+            cells+=f'<figure id="art-{key}-{idx:02}"><img alt="{caption}" loading="lazy" src="data:image/svg+xml;base64,{image}"><figcaption>{caption}</figcaption></figure>'
         stickers+=f'<details class="pack"><summary>{label} · {count} 张</summary><div>{cells}</div></details>'
     gallery=gallery.replace('</section>',f'<h3 id="stickers">静态表情 · 32 张</h3>{stickers}</section>')
     return seeds,gallery

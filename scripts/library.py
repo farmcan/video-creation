@@ -1,41 +1,55 @@
 """Build a file://-only catalog. Feed it a checked snapshot, never a public export."""
 from pathlib import Path
-import argparse, json, os, html
-from urllib.parse import quote
-from collections import Counter
+import argparse, json, os
+from html import escape
+from collections import Counter, defaultdict
 from garden import garden, ROOT, ART, render_site
-from media_snapshot import entries, selected, HOME
+from media_snapshot import entries, selected, HOME, EXTERNAL_BY_PROJECT, DOORBELL, excluded
 
 DEST=ROOT/'local/library'
 # Slug -> primary paths and legacy prefixes. Longest prefix wins.
 routes={
-'crabro':['ip/crabro','local/crab-atlas/','local/vault/crabro','ip-design/EXTENSION'],
-'family':['local/crab-atlas/family','ip/crabro/family','local/crab-atlas/crabro'],
+'crabro':['ip/crabro','local/crab-atlas/','local/vault/crabro','ip-design/EXTENSION','local/crab-atlas/crabro/','scripts/check_crabro.py'],
+'family':['local/crab-atlas/family','ip/crabro/family'],
 'holiday':['local/crab-atlas/holiday','ip/crabro/stickers/life','local/crab-atlas/work/life'],
 'sports':['local/crab-atlas/sport'],
 'mouse':['ip-design/side-eye','local/side-eye','local/pack-side-eye'],
 'cat':['ip-design/fringe-cat'],
-'cook':['local/jensen-','projects/jensen','let-him-cook','external/Movies','projects/ai-music','site/ai-music'],
+'cook':['local/jensen-','projects/jensen','let-him-cook','research/jensen-','projects/ai-music','site/ai-music'],
 'short':['local/jensen-checkout','local/jensen-kitchen'],
-'song':['docs/creative-song','research/melody','external/wrksp/'],
+'song':['docs/creative-song','research/melody','docs/audio-recording.md','research/ai-music-','research/music-methods-','research/suno-'],
 'sixers':['projects/76ers','local/vault/76ers'],
 'mini':['local/lebron-mini'],'tree':['local/james-christmas'],
 'yuan':['projects/hok-'],'wang':['ip/wang','local/ip/wang','xiaoying/wangzhe/README'],
-'xiaoqiao':['xiaoying/wangzhe/xiaoqiao'],'gongsun':['xiaoying/wangzhe/gongsunli','local/gongsunli','external/Downloads'],
-'atlas':['local/crab-atlas/work/'],'web':['site/garden','research/garden','local/legacy-dist'],
+'xiaoqiao':['xiaoying/wangzhe/xiaoqiao'],'gongsun':['xiaoying/wangzhe/gongsunli','local/gongsunli'],
+'atlas':['local/crab-atlas/index.html','local/crab-atlas/work/'],'web':['site/garden','research/garden','local/legacy-dist'],
 'sounds':['local/nba','assets/memes/','docs/nba'],
 'research':['research/','projects/sources','local/douyin-'],
-'archive':['local/ip-design-status','docs/archive','docs/storage','scripts/media','scripts/library','site/library','scripts/garden','site/index','projects/garden'],
+'archive':['README.md','AGENTS.md','LICENSE','.gitignore','local/README.md','projects/README.md','local/ip-design-status','docs/archive','docs/storage','scripts/media','scripts/library','site/library','scripts/garden','site/index','projects/garden'],
 'make':['docs/','scripts/','ip-design/README','site/'],
-'publish':['docs/video-release','research/publishing'],
-'ideas':['projects/catalog','projects/idea-bank']}
+'publish':['scripts/cinema.py','docs/video-release','research/publishing'],
+'guest':['projects/guest-animation-20261212/'],
+'ideas':['scripts/ideas.py','projects/catalog','projects/idea-bank']}
+EXTERNAL_ROUTES={Path('external')/src.relative_to(HOME):slug
+                 for slug,roots in EXTERNAL_BY_PROJECT.items() for src in roots}
+PREFIXES=sorted([(p,k) for k,v in routes.items() for p in v],key=lambda x:-len(x[0]))
+def project(path):
+    if path.startswith('external/'):
+        return next((v for k,v in EXTERNAL_ROUTES.items() if Path(path).is_relative_to(k)),None)
+    return next((k for p,k in PREFIXES if path.startswith(p)),None)
+
+def original(path):
+    return HOME/path[9:] if path.startswith('external/') else ROOT/path
+
 AT='local/crab-atlas/'
+GUEST='external/'+DOORBELL.relative_to(HOME).as_posix()+'/'
 NJ='local/vault/76ers-fast-break-meme/source/2026-12-08/sixers-runners/'
 quick={
 'crabro':[('螃蟹主页',AT+'crabro/index.html'),('静态图册','ip/crabro/index.html'),('情侣合照','ip/crabro/characters/duo.svg')],
 'family':[('原型与角色',AT+'family/index.html'),('新朋友',AT+'family/reef.png'),('合照',AT+'family/lineup.png'),('扩展规则','ip/crabro/family/README.md')],
 'holiday':[('表情与方案',AT+'holiday/index.html')],'sports':[('梗与参考',AT+'sport/index.html')],
 'mouse':[('八张一览','ip-design/side-eye-mouse/stickers-v1/preview.png')],'cat':[('看造型','ip-design/fringe-cat/art/fringe-cat-compact-v3.png')],
+'guest':[('成片',GUEST+'家属.mp4'),('工程包',GUEST+'只带一个家属-工程.zip'),('项目记录','projects/guest-animation-20261212/README.md')],
 'cook':[('v7 成片','local/jensen-community-v7/delivery/Let-Him-Cook-community-v7.mp4'),('项目记录','projects/jensen-song-2026-11-17/README.md')],
 'short':[('厨房','local/jensen-kitchen-short/NVIDIA-Bites-short.mp4'),('结账','local/jensen-checkout-short/RTX-5090-Checkout-short.mp4')],
 'song':[('创作手册','docs/creative-song-workflow.md')],
@@ -44,7 +58,7 @@ quick={
 'tree':[('演示','local/james-christmas-tree-2026-12-11/james-tree-douyin-demo.mp4')],
 'yuan':[('项目说明','projects/hok-yuanmeng-2026/README.md')],
 'wang':[('看造型','ip/wang/index.html'),('听台词','ip/wang/voice-preview.html')],
-'xiaoqiao':[('成片','xiaoying/wangzhe/xiaoqiao/source/xiaoqiao-final-20261211.mp4')],
+'xiaoqiao':[('发布版','xiaoying/wangzhe/xiaoqiao/source/xiaoqiao-final-20261211.mp4'),('制作与发布记录','xiaoying/wangzhe/xiaoqiao/README.md')],
 'gongsun':[('原帧索引','xiaoying/wangzhe/gongsunli/README.md')],
 'atlas':[('参考图鉴',AT+'index.html')],'web':[('参考清单','research/garden-2026-12-12.md')],
 'sounds':[('声音出处','docs/nba-assets.md')],'research':[('研究索引','research/README.md')],
@@ -57,37 +71,102 @@ def kind(path):
         if ext in extensions.split():return name
     return '工程与数据'
 
+def write_page(directory,title,parents,body,snapshot):
+    target=directory/'index.html'
+    if target.resolve()!=target:
+        raise ValueError(f'Catalog destination must not be symlinked: {target}')
+    directory.mkdir(parents=True,exist_ok=True)
+    crumbs='　/　'.join(f'<a href="{url}">{escape(label)}</a>' for label,url in parents)
+    target.write_text(f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} · 本机目录</title>
+<style>
+body{{margin:0 auto;max-width:980px;padding:32px 5%;font:16px/1.6 system-ui;color:#173c2a;background:#f6f8ee;overflow-wrap:anywhere}}
+a{{color:#176743;text-decoration:none}}a:hover,a:focus{{text-decoration:underline}}
+h1{{margin-bottom:4px}}p,small{{color:#526859}}small{{font-size:13px}}
+article,details{{padding:14px 18px;background:white;border-radius:14px;margin:10px 0}}
+article a,summary{{font-weight:bold;cursor:pointer}}
+li,article a{{display:flex;justify-content:space-between;align-items:baseline;gap:12px}}
+ul{{padding:0;margin-bottom:0}}li{{border-top:1px solid #e8eddf;padding:8px 0}}li small{{white-space:nowrap}}
+</style><nav>{crumbs}</nav><h1>{escape(title)}</h1><small>仅本机　·　{escape(snapshot)}</small>
+{body}</html>""")
+
+def catalog(index,folder,snapshot):
+    root=DEST/'catalog'
+    groups=defaultdict(lambda:defaultdict(list))
+    for path,slug,media,_,_,_,live,_ in sorted(index):
+        archived=folder/(path if path.startswith('external/') else 'workspace/'+path)
+        label=escape(Path(path).name)
+        link=f'<a href="{original(path).as_uri()}">{label}</a>' if live else f'<span>{label}（原件不在原位）</span>'
+        groups[slug][str(Path(path).parent)].append(
+            f'<li>{link}<small>{media}　<a href="{archived.as_uri()}">快照 ↗</a></small></li>')
+    def card(key,name,info):
+        return f'<article><a href="{key}/index.html">{escape(name)}<small>{info} →</small></a></article>'
+    home=('本机花园','../index.html')
+    cards=[]
+    for bed in garden['beds']:
+        key,name=bed['id'],bed['name']
+        projects=[]
+        total=0
+        for slug,title,*_ in bed['items']:
+            dirs=groups[slug]
+            count=sum(map(len,dirs.values()))
+            total+=count
+            projects.append(card(slug,title,f'{count} 件'))
+            body=f'<p>{count} 件，按原路径分组。点文件名打开原件，点快照核对存档。</p>'
+            for path,rows in dirs.items():
+                label='工作区根目录' if path=='.' else escape(path)
+                opened=' open' if len(dirs)==1 and count<60 else ''
+                body+=f'<details{opened}><summary>{label}　<small>{len(rows)} 件</small></summary><ul>{"".join(rows)}</ul></details>'
+            write_page(root/key/slug,title,[('本机花园','../../../index.html'),('分类目录','../../index.html'),(name,'../index.html')],body,snapshot)
+        write_page(root/key,name,[('本机花园','../../index.html'),('分类目录','../index.html')],''.join(projects),snapshot)
+        cards.append(card(key,name,f'{len(projects)} 个项目 · {total} 件'))
+    write_page(root,'分类目录',[home],''.join(cards),snapshot)
+
 def make(snapshot):
     # Build public first, in isolation. No file inventory goes to dist.
     import build
     folder=selected(snapshot)
-    records=entries(folder)
+    os.umask(0o077)
+    records=[rec for rec in entries(folder) if not excluded(Path(rec['path']))]
     items={r[0]:r[1] for b in garden['beds'] for r in b['items']}
     if set(items)!=set(routes) or set(items)!=set(quick):
         raise ValueError('Every garden entry needs roots and shortcuts')
-    prefixes=sorted([(p,k) for k,v in routes.items() for p in v],key=lambda x:-len(x[0]))
+    beds={r[0]:b['id'] for b in garden['beds'] for r in b['items']}
     seen=Counter(r['sha256'] for r in records)
     index,counts=[],Counter()
     for rec in records:
         path=rec['path'].removeprefix('workspace/')
-        slug=next((k for p,k in prefixes if path.startswith(p)),'archive')
-        live=HOME/path[9:] if path.startswith('external/') else ROOT/path
-        index.append([path,slug,kind(path),rec['size'],rec['sha256'],seen[rec['sha256']],live.is_file(),rec['mtime_ns']//1000000])
+        slug=project(path)
+        if slug not in items:
+            raise ValueError(f'Assign this path to a project in scripts/library.py: {path}')
+        live=original(path)
+        archived=folder/rec['path']
+        if archived.resolve()!=archived or not archived.is_file():
+            raise ValueError(f'Invalid archive path: {path}')
+        index.append([path,slug,kind(path),rec['size'],rec['sha256'],seen[rec['sha256']],live.is_file() and live.resolve()==live,rec['mtime_ns']//1000000])
         counts[slug]+=1
     links={}
     for slug,pairs in quick.items():
         links[slug]=''
         for label,path in pairs:
-            if not (ROOT/path).is_file():raise FileNotFoundError(path)
-            links[slug]+=f'<a href="../../{quote(path)}">{label} ↗</a>'
+            live=original(path)
+            if project(path)!=slug or excluded(Path(path if path.startswith('external/') else 'workspace/'+path)):
+                raise ValueError(f'Invalid shortcut: {path}')
+            if live.is_file() and live.resolve()==live:
+                links[slug]+=f'<a href="{live.as_uri()}">{escape(label)} ↗</a>'
+        links[slug]+=f'<a href="catalog/{beds[slug]}/{slug}/index.html">项目目录 ↗</a>'
         links[slug]+=f'<button data-folder="{slug}">查文件 · {counts[slug]}</button>'
     data=dict(items=items,rows=index,snapshot=snapshot,backup=folder.as_uri()+'/',home=HOME.as_uri()+'/')
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     template=(ROOT/'site/library.html').read_text().replace('/*SNAPSHOT*/',blob)
     fields=build.index_fields.copy()
     fields['COLUMNS']=fields['COLUMNS'].replace('href="ai-music/"','href="../../dist/ai-music/index.html"')
-    DEST.mkdir(exist_ok=True,parents=True)
-    (DEST/'index.html').write_text(render_site(fields,links,template))
+    main=DEST/'index.html'
+    if main.resolve()!=main:
+        raise ValueError('Local catalog must not be symlinked')
+    page=render_site(fields,links,template)
+    catalog(index,folder,snapshot)
+    main.write_text(page)
     print(snapshot,len(records),'paths',len(seen),'unique',sum(r[3] for r in index),'bytes',counts)
 if __name__=='__main__':
     cli=argparse.ArgumentParser()

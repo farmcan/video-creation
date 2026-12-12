@@ -5,7 +5,7 @@ import json,base64,re
 ROOT=Path(__file__).resolve().parents[1]
 ART=ROOT/'site/garden'
 garden=json.loads((ROOT/'projects/garden.json').read_text())
-import ideas
+import ideas, cinema
 def note(slug):
     return f'<details class="more"><summary>展开笔记</summary><div>{escape(notes[slug])}</div></details>'
 
@@ -28,15 +28,15 @@ def render_site(fields,links=None,library=''):
                 actions+='<a href="#cast">看角色与分镜 ↓</a>'
             if slug in ('crabro','holiday'):
                 actions+='<a href="#stickers">翻表情册 ↓</a>'
-            if slug=='cook':
-                actions+='<a href="https://www.bilibili.com/video/BV1Tjsh6FE4r/" rel="noopener" target="_blank">B 站正片 ↗</a>'
+            if slug in cinema.entries:
+                actions='<a class="watch" href="#play-'+cinema.entries[slug]+'">▶ 看成片</a>'+actions
             if cta:
                 url,label=cta
                 assert url in ('#columns','ai-music/index.html')
                 actions+=f'<a href="{("../../dist/" if local and url[0]!="#" else "")+url}">{escape(label)} ↗</a>'
-            items.append(f'<article class="item" data-key="{escape(slug)} {name}"><div><span class="kind">{escape(state)}</span><h4>{escape(title)}</h4></div><p>{escape(desc)}</p><div class="links">{actions}</div></article>')
+            items.append(f'<article id="entry-{slug}" class="item" data-key="{escape(slug)} {name}"><div><span class="kind">{escape(state)}</span><h4>{escape(title)}</h4></div><p>{escape(desc)}</p><div class="links">{actions}</div></article>')
         shelves.append(f'<section id="{key}" class="shelf" style="--petal:{tint}"><h3>{name}<small>{escape(bed["en"])}　/　{len(items):02}</small><button class="related" data-inspire="{key}">本主题的点子 ↗</button></h3>{"".join(items)}</section>')
-    css=(ART/'garden.css').read_text()
+    css='\n'.join((ART/x).read_text() for x in ['garden.css','beds.css','screen.css'])
     for variant in ('','-small'):
         image=ART/('still'+variant+'.webp')
         if image.exists():
@@ -46,7 +46,7 @@ def render_site(fields,links=None,library=''):
     out=(ROOT/'site/index.html').read_text()
     data=dict(fields,BASE='../../dist/' if local else '',DATE=garden['date'],YEAR=garden['date'][:4],
               SCOPE=' · 本机' if local else '',LABEL='本机创作库' if local else '视频创作',
-              IDEAS=seeds,CAST=gallery,APP=(ART/'app.js').read_text()+'\n'+(ART/'ideas.js').read_text(),SCENE=(ART/'scene.min.js').read_text(),LICENSE=(ART/'three-LICENSE.txt').read_text(),
+              IDEAS=seeds,CAST=gallery,SCREEN=cinema.render(),APP='\n'.join((ART/x).read_text() for x in ['beds.js','app.js','ideas.js','screen.js','save.js']),SCENE=(ART/'scene.min.js').read_text(),LICENSE=(ART/'three-LICENSE.txt').read_text(),
               DIRECTORY=''.join(shelves),TABS=''.join(tabs),PLOTS=''.join(plots),
               NAV='<a href="#files">文件树</a>' if local else '',PRIVATE=library,GARDEN_CSS=css,
               TOTAL=str(sum(len(b['items']) for b in garden['beds'])))
