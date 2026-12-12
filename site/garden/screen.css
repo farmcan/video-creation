@@ -1,5 +1,4 @@
 .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0}
-.ying-room{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:20px;padding:17px 21px;border-radius:16px;background:#efe7fa;color:#493569;text-decoration:none;line-height:1.6}.ying-room strong{font-size:18px}.ying-room span:last-child{font-size:14px}.ying-room:hover,.ying-room:focus-visible{background:#e7d6fa;text-decoration:underline}
 #play-lihenyan{--tint:#d1f6ef;--spot:#75cec6}
 @media(min-width:1100px){.reels.featured{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1099px){.reels.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured #play-lihenyan{grid-column:1/-1}.featured #play-lihenyan .ticket{aspect-ratio:2.6;max-height:215px}}

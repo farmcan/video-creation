@@ -43,7 +43,6 @@ def render():
 <h3>{escape(title)}</h3><p>{escape(caption)}</p><div class="byline">{links}</div></article>''')
     return '''<section id="screen" class="page"><div class="overline">SCREENING ROOM　/　2026</div><h2>放映厅</h2>
 <p class="note">点播放键看私有存档，登录一次即可连续选片。原帖链接按发布记录保留，平台可能要求登录。</p>
-<a class="ying-room" href="https://farmcan.pages.dev/creation/ying/"><span><strong>影 · 百相守梦</strong>　原片与成片同步对照</span><span>6 段视频 · 12 张设定与动作图　↗</span></a>
 <div class="reels featured">'''+''.join(featured)+'''</div>
 <details id="trials" class="previous"><summary>篮球试片　·　四人版草稿、横屏跟拍、赛前分析长短版</summary>
 <div class="reels">'''+''.join(trials)+'''</div></details>
