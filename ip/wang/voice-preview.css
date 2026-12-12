@@ -159,3 +159,32 @@ dialog::backdrop { background:#12132c80; backdrop-filter:blur(5px) }
   nav button { font-size:13px }
   .foot .bars { gap:1px }
 }
+
+#quote .phrase { white-space:nowrap }
+#quote.long { font-size:clamp(32px,4vw,54px); margin:20px 0 12px }
+#sound-panel:not([hidden]) { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:0 0 20px }
+#sound-panel p { font-size:13px; color:var(--muted) }
+#categories { display:flex; gap:6px; flex-wrap:wrap }
+#categories button { font-size:14px; padding:6px 12px; border-radius:10px; background:white; border:1px solid var(--line) }
+#categories button[aria-pressed=true] { color:white; background:var(--accent); border-color:var(--accent) }
+.badge { display:grid; place-items:center; color:white; width:56px; height:56px; border-radius:15px; background:linear-gradient(135deg,#fe9d49,#c64236); font-size:19px; font-weight:800; font-style:italic; letter-spacing:-.04em }
+.badge[data-category="英雄技能"] { background:linear-gradient(135deg,#41c5d4,#2454b6) }
+.badge[data-category="局内提示"] { background:linear-gradient(135deg,#a882ff,#4b36d1) }
+.badge[data-category="开场音"] { background:linear-gradient(135deg,#40536c,#171831) }
+#details .path { margin-top:14px; overflow-wrap:anywhere; font-size:12px }
+.download svg { width:17px; height:17px }
+.download { padding:5px; margin:-5px }
+.foot { gap:12px }
+@media (max-width:760px) {
+  #quote.long { text-wrap:balance; max-width:48%; font-size:clamp(24px,5.8vw,34px); margin:10px 0 6px }
+  .badge { width:50px; height:50px; font-size:17px }
+  #categories { gap:4px }
+  #categories button { font-size:13px; padding:6px 7px }
+  .foot { gap:9px }
+}
+@media (max-width:420px) {
+  .foot .bars { gap:1px }
+  #categories button { flex:1; white-space:nowrap; padding:7px 4px; font-size:12px }
+  #categories { width:100% }
+  nav small { display:none }
+}

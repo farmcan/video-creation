@@ -4,6 +4,91 @@ globalThis.wangVoiceCatalog = {
   "officialCatalogUrl": "https://pvp.qq.com/ip/voice.html",
   "heroes": [
     {
+      "id": 169,
+      "name": "后羿",
+      "avatar": {
+        "path": "avatars/169.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/169.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "半神之弓",
+          "clips": [
+            {
+              "id": "houyi-light",
+              "text": "光明，制造瞎子。",
+              "trigger": "移动语音5",
+              "path": "audio/houyi-light.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497413449457.wav",
+              "durationSeconds": 4.44,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7462885287149030691",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 138,
+                  "note": "至少五条评论围绕这句争论，三条直接打出「光明制造瞎子」，有人点名后羿说自己听过上千次。腾讯目录原文就是「瞎子」。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "小乔",
+      "avatar": {
+        "path": "avatars/106.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/106.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "恋之微风",
+          "clips": [
+            {
+              "id": "xiaoqiao-stronger",
+              "text": "小乔，要努力变强！",
+              "trigger": "大厅语音3",
+              "path": "audio/xiaoqiao-stronger.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497341017816.wav",
+              "durationSeconds": 2.92,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7418503501363383564",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 31,
+                  "commentLikes": 8,
+                  "note": "小乔教学下有人直接复读整句。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7363878176499436837",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 24,
+                  "commentLikes": 3,
+                  "note": "观众把小乔的「要努力变强」和兰陵王的「替你的生命倒数」接成对话。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7693207804219999921",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "小乔视频下有人把名字换成「小强」复读。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 514,
       "name": "亚连",
       "avatar": {
@@ -907,6 +992,49 @@ globalThis.wangVoiceCatalog = {
               ]
             }
           ]
+        },
+        {
+          "name": "暗影游猎",
+          "clips": [
+            {
+              "id": "marco-answer",
+              "text": "关于我是谁，双枪会给出答案",
+              "trigger": "大厅语音2",
+              "path": "audio/marco-answer.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16499876795358.mp3",
+              "durationSeconds": 4.31,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/6953397512405372195",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 537,
+                  "commentLikes": 1449,
+                  "note": "观众完整复读，单条评论获赞 1,449 次，另有人接了前半句。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7557731069798747430",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "马可波罗变装视频下有观众接「双枪会给出答案」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7626726356974836657",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 35,
+                  "note": "马可实战视频下有「双枪会给你答案」的变体。"
+                }
+              ]
+            }
+          ],
+          "avatar": {
+            "path": "avatars/132-shadow.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20220413/16498369919293.jpg",
+            "width": 82,
+            "height": 82
+          }
         }
       ]
     },
@@ -1016,6 +1144,32 @@ globalThis.wangVoiceCatalog = {
               "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497297006650.wav",
               "durationSeconds": 4.1,
               "savedOn": "2026-12-11"
+            },
+            {
+              "id": "daji-bond",
+              "text": "羁绊是什么意思？",
+              "trigger": "移动语音3",
+              "path": "audio/daji-bond.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497297816867.wav",
+              "durationSeconds": 3.41,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7462885287149030691",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 138,
+                  "note": "有人回应「羁绊很清楚」，另有人点名妲己追问这句的意思。这里看到的是接梗。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7531216351706598713",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 219,
+                  "commentLikes": 181,
+                  "note": "妲己吟诗视频下多人拿「羁绊」改词，其中一条评论获赞 181 次。"
+                }
+              ]
             }
           ]
         }
@@ -1359,14 +1513,18 @@ globalThis.wangVoiceCatalog = {
     }
   ],
   "latestClipIds": [
-    "allain-rise",
-    "bai-qi-come",
-    "ganjiang-sword",
-    "cang-retreat",
-    "miyamoto-otsu",
-    "xishi-copy"
+    "houyi-light",
+    "marco-answer",
+    "xiaoqiao-stronger",
+    "daji-bond"
   ],
   "featured": [
+    {
+      "id": "houyi-light",
+      "path": "avatars/cover-169-1.jpg",
+      "source": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/169/169-bigskin-1.jpg",
+      "position": "22%"
+    },
     {
       "id": "ganjiang-sword",
       "path": "avatars/cover-182-4.jpg",
@@ -1390,6 +1548,242 @@ globalThis.wangVoiceCatalog = {
       "path": "avatars/cover-130-2.jpg",
       "source": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/130/130-bigskin-2.jpg",
       "position": "18%"
+    }
+  ],
+  "effects": [
+    {
+      "id": "fx-first",
+      "category": "击杀播报",
+      "text": "第一滴血",
+      "detail": "First Blood",
+      "path": "audio/effects/first.wav",
+      "durationSeconds": 2.17,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "全网最全《王者荣耀》击杀播报！",
+        "author": "橘子猪OP",
+        "url": "https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=0",
+        "startSeconds": 0.02,
+        "endSeconds": 2.19,
+        "note": "作者发布的无背景音乐版，取前五段常规播报。"
+      }
+    },
+    {
+      "id": "fx-double",
+      "category": "击杀播报",
+      "text": "双杀",
+      "detail": "Double Kill",
+      "path": "audio/effects/double.wav",
+      "durationSeconds": 2.24,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "全网最全《王者荣耀》击杀播报！",
+        "author": "橘子猪OP",
+        "url": "https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=2",
+        "startSeconds": 2.23,
+        "endSeconds": 4.47,
+        "note": "作者发布的无背景音乐版，取前五段常规播报。"
+      }
+    },
+    {
+      "id": "fx-triple",
+      "category": "击杀播报",
+      "text": "三杀",
+      "detail": "Triple Kill",
+      "path": "audio/effects/triple.wav",
+      "durationSeconds": 2.11,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "全网最全《王者荣耀》击杀播报！",
+        "author": "橘子猪OP",
+        "url": "https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=4",
+        "startSeconds": 4.57,
+        "endSeconds": 6.68,
+        "note": "作者发布的无背景音乐版，取前五段常规播报。"
+      }
+    },
+    {
+      "id": "fx-quadra",
+      "category": "击杀播报",
+      "text": "四杀",
+      "detail": "Quadra Kill",
+      "path": "audio/effects/quadra.wav",
+      "durationSeconds": 2.27,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "全网最全《王者荣耀》击杀播报！",
+        "author": "橘子猪OP",
+        "url": "https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=6",
+        "startSeconds": 6.7,
+        "endSeconds": 8.97,
+        "note": "作者发布的无背景音乐版，取前五段常规播报。"
+      }
+    },
+    {
+      "id": "fx-penta",
+      "category": "击杀播报",
+      "text": "五杀",
+      "detail": "Penta Kill",
+      "path": "audio/effects/penta.wav",
+      "durationSeconds": 2.21,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "全网最全《王者荣耀》击杀播报！",
+        "author": "橘子猪OP",
+        "url": "https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=8",
+        "startSeconds": 8.99,
+        "endSeconds": 11.2,
+        "note": "作者发布的无背景音乐版，取前五段常规播报。"
+      }
+    },
+    {
+      "id": "fx-flash",
+      "category": "局内提示",
+      "text": "闪现",
+      "detail": "召唤师技能",
+      "path": "audio/effects/flash.wav",
+      "durationSeconds": 1.4,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "9个召唤师技能和装备音效重做！新版打击感很强！变得拟真清脆！",
+        "author": "包包入侵SSR",
+        "url": "https://www.bilibili.com/video/BV1Ci4y157KU/?p=1&t=166",
+        "startSeconds": 166.2,
+        "endSeconds": 167.6,
+        "note": "召唤师技能新旧对比视频，按画面字幕和停顿定位，保留录屏原有声音。"
+      }
+    },
+    {
+      "id": "fx-purify",
+      "category": "局内提示",
+      "text": "净化",
+      "detail": "召唤师技能",
+      "path": "audio/effects/purify.wav",
+      "durationSeconds": 1.59,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "9个召唤师技能和装备音效重做！新版打击感很强！变得拟真清脆！",
+        "author": "包包入侵SSR",
+        "url": "https://www.bilibili.com/video/BV1Ci4y157KU/?p=1&t=157",
+        "startSeconds": 157.74,
+        "endSeconds": 159.33,
+        "note": "召唤师技能新旧对比视频，按画面字幕和停顿定位，保留录屏原有声音。"
+      }
+    },
+    {
+      "id": "fx-execute",
+      "category": "局内提示",
+      "text": "终结",
+      "detail": "召唤师技能",
+      "path": "audio/effects/execute.wav",
+      "durationSeconds": 1.17,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "9个召唤师技能和装备音效重做！新版打击感很强！变得拟真清脆！",
+        "author": "包包入侵SSR",
+        "url": "https://www.bilibili.com/video/BV1Ci4y157KU/?p=1&t=181",
+        "startSeconds": 181.52,
+        "endSeconds": 182.69,
+        "note": "召唤师技能新旧对比视频，按画面字幕和停顿定位，保留录屏原有声音。"
+      }
+    },
+    {
+      "id": "fx-wan-01",
+      "category": "英雄技能",
+      "text": "上官婉儿 01",
+      "detail": "天狼绘梦者",
+      "path": "audio/effects/wan-01.wav",
+      "durationSeconds": 2.74,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "王者荣耀：上官婉儿KPL限定皮肤天狼绘梦者全语音背景音乐技能音效试听",
+        "author": "张鱼Cute",
+        "url": "https://www.bilibili.com/video/BV1eg4y1B7dy/?p=4&t=8",
+        "startSeconds": 8.1,
+        "endSeconds": 10.84,
+        "note": "上官婉儿「天狼绘梦者」技能音效分集。原视频没有逐项标招式，编号仅区分试听片段。"
+      }
+    },
+    {
+      "id": "fx-wan-02",
+      "category": "英雄技能",
+      "text": "上官婉儿 02",
+      "detail": "天狼绘梦者",
+      "path": "audio/effects/wan-02.wav",
+      "durationSeconds": 4.16,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "王者荣耀：上官婉儿KPL限定皮肤天狼绘梦者全语音背景音乐技能音效试听",
+        "author": "张鱼Cute",
+        "url": "https://www.bilibili.com/video/BV1eg4y1B7dy/?p=4&t=15",
+        "startSeconds": 15.62,
+        "endSeconds": 19.78,
+        "note": "上官婉儿「天狼绘梦者」技能音效分集。原视频没有逐项标招式，编号仅区分试听片段。"
+      }
+    },
+    {
+      "id": "fx-wan-03",
+      "category": "英雄技能",
+      "text": "上官婉儿 03",
+      "detail": "天狼绘梦者",
+      "path": "audio/effects/wan-03.wav",
+      "durationSeconds": 3.57,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "王者荣耀：上官婉儿KPL限定皮肤天狼绘梦者全语音背景音乐技能音效试听",
+        "author": "张鱼Cute",
+        "url": "https://www.bilibili.com/video/BV1eg4y1B7dy/?p=4&t=48",
+        "startSeconds": 48.25,
+        "endSeconds": 51.82,
+        "note": "上官婉儿「天狼绘梦者」技能音效分集。原视频没有逐项标招式，编号仅区分试听片段。"
+      }
+    },
+    {
+      "id": "fx-timi-01",
+      "category": "开场音",
+      "text": "TiMi 01",
+      "detail": "十周年",
+      "path": "audio/effects/timi-01.wav",
+      "durationSeconds": 3.92,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "王者荣耀十周年Timi声音全英雄版【收藏夹必备】",
+        "author": "猴大嘴游戏解说",
+        "url": "https://www.bilibili.com/video/BV1ucx2z8ETB/?p=1&t=5",
+        "startSeconds": 5.72,
+        "endSeconds": 9.64,
+        "note": "十周年 TiMi 合集的两个开场片段。按出现顺序区分，未核实配音角色。"
+      }
+    },
+    {
+      "id": "fx-timi-02",
+      "category": "开场音",
+      "text": "TiMi 02",
+      "detail": "十周年",
+      "path": "audio/effects/timi-02.wav",
+      "durationSeconds": 3.92,
+      "savedOn": "2026-12-12",
+      "origin": {
+        "platform": "哔哩哔哩",
+        "title": "王者荣耀十周年Timi声音全英雄版【收藏夹必备】",
+        "author": "猴大嘴游戏解说",
+        "url": "https://www.bilibili.com/video/BV1ucx2z8ETB/?p=1&t=9",
+        "startSeconds": 9.72,
+        "endSeconds": 13.64,
+        "note": "十周年 TiMi 合集的两个开场片段。按出现顺序区分，未核实配音角色。"
+      }
     }
   ]
 };

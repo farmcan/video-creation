@@ -33,5 +33,7 @@ if __name__ == "__main__":
         for variant in hero["variants"]
         for clip in variant["clips"]
     }
+    for clip in catalog["effects"]:
+        waves[clip["id"]] = peaks(ROOT / clip["path"])
     output = "globalThis.wangWaveforms = " + json.dumps(waves, indent=2) + ";\n"
     (ROOT / "voice-waveforms.js").write_text(output)

@@ -19,6 +19,7 @@
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8.5A5.45 5.45 0 0 1 12 5.6a5.45 5.45 0 0 1 10 2.9C22 14 15 18 12 21Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h17M3 12h8M3 19h8m4-8 7 5-7 5Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
     <symbol id="source" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1L6 12a4 4 0 0 0 6 6l2-2M10 8l2-2a4 4 0 0 1 6 6l-2 2"/></symbol>
   </svg>
@@ -27,7 +28,7 @@
       <h1><span class="mark"><svg><use href="#wave"/></svg></span>王者原声库</h1>
       <label class="search">
         <svg><use href="#magnify"/></svg>
-        <input id="search" type="search" aria-label="搜索英雄、皮肤或台词" placeholder="搜索英雄、皮肤或台词" autocomplete="off">
+        <input id="search" type="search" aria-label="搜索英雄、皮肤、台词或音效" placeholder="搜索英雄、皮肤、台词或音效" autocomplete="off">
       </label>
       <a href="https://pvp.qq.com/ip/voice.html" target="_blank" rel="noopener noreferrer">腾讯语音鉴赏 <svg><use href="#external"/></svg></a>
     </div>
@@ -49,13 +50,18 @@
     </section>
     <div class="toolbar">
       <nav aria-label="筛选原声">
-        <button data-mode="all" aria-pressed="true">全部原声 <small></small></button>
+        <button data-mode="all" aria-pressed="true">英雄原声 <small></small></button>
         <button data-mode="short">一两字 <small></small></button>
         <button data-mode="latest">最新收录 <small></small></button>
+        <button data-mode="effects">音效 <small></small></button>
         <button data-mode="saved"><svg><use href="#heart"/></svg>收藏 <small></small></button>
       </nav>
       <button id="queue" aria-pressed="false"><svg><use href="#list"/></svg><span>连续播放</span></button>
     </div>
+    <section id="sound-panel" aria-label="音效分类" hidden>
+      <div id="categories"></div>
+      <p>社区录制片段 · 本机可试听和保存 WAV</p>
+    </section>
     <p id="result-count" class="sr-only" role="status"></p>
     <section id="cards" aria-label="原声列表"></section>
     <p id="empty" hidden></p>

@@ -2,7 +2,7 @@
 
 [头像与声音预览](voice-preview.html) · [结构化素材数据](voice-catalog.js)
 
-预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 28 位英雄和 9 张对应皮肤头像。「一两字」按去掉标点后的汉字数筛选，「最新收录」只显示最近一批。可收藏、连续播放，点「来源」查看台词出处与评论现场。后续只收录有独立官方原声的台词，社区视频仅作传播参考。
+预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 30 位英雄和 10 张对应皮肤头像。「一两字」按去掉标点后的汉字数筛选，「最新收录」只显示最近一批。可收藏、连续播放，点「来源」查看台词出处与评论现场。英雄台词只用独立官方原声。「音效」另收 13 个社区录制片段，不计入英雄原声数。
 
 观察日期 2026-12-11 至 2026-12-12。先收一开口能被玩家认出、已经有人接梗的短句。表内数据为公开页面或搜索快照的单条作品累计值，视频观看、弹幕、点赞和评论保留各自口径。
 
@@ -14,7 +14,7 @@
 
 ## 本地原声文件
 
-五批共 38 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
+六批共 42 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
 
 ### 第一批 · 2026-12-11
 
@@ -91,7 +91,38 @@
 | 宫本武藏 · 鬼剑武藏 | 阿通！！！！！！ | `audio/miyamoto-otsu.wav` | 4.18 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497494232910.wav) | [观众提议让阿通专克宫本，获赞约 2.4 万。属于角色梗，未核到集中复读单词。](https://www.douyin.com/video/7106029307297828136) [宫本故事评论下有多位观众喊阿通，或接自己找不到阿通的梗。](https://www.douyin.com/video/7650078106241355059) |
 | 西施 · 幻纱之灵 | 收到 | `audio/xishi-copy.wav` | 1.06 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496690925510.wav) | [王者排位视频下有「收到收到」的回复。](https://www.douyin.com/video/7711254049769305970) [辅助讨论下也有连续三个「收到」的回复，属于通用回话。](https://www.douyin.com/video/7709381887765534291) [王者玩家把突然响起的「收到」当成接话笑点，未指明英雄。](https://www.douyin.com/video/7629292797606310299) |
 
-四张精选封面沿用腾讯对应皮肤原图，来源与本地路径在 `voice-catalog.js` 的 `featured` 中。封面和头像一起保存在本地，公开仓库保留索引和显示用的波形数据。更新原声后，在有本地音频和 FFmpeg 的环境中运行 `python3 ip/wang/voice-waveforms.py`，每条生成 64 个波形柱高度。
+精选封面沿用腾讯对应皮肤原图，来源与本地路径在 `voice-catalog.js` 的 `featured` 中。封面和头像一起保存在本地，公开仓库保留索引和显示用的波形数据。更新原声后，在有本地音频和 FFmpeg 的环境中运行 `python3 ip/wang/voice-waveforms.py`，每条生成 64 个波形柱高度。
+
+### 第六批 · 2026-12-12
+
+先看评论是否直接复读、明确点名英雄或用原句改梗。通用词与只有标题引用的候选不收。评论数和点赞数采用抖音公开搜索快照，记录的是观察样本，不能推算全站复读频率。
+
+| 英雄与版本 | 台词 | 本地文件 | 时长与腾讯来源 | 复读和接梗 |
+| --- | --- | --- | --- | --- |
+| 后羿 · 半神之弓 | 光明，制造瞎子。 | `audio/houyi-light.wav` | 4.44 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497413449457.wav) | [至少五条评论围绕这句争论，三条直接打出「光明制造瞎子」，有人点名后羿说自己听过上千次。腾讯目录原文就是「瞎子」。](https://www.douyin.com/video/7462885287149030691) |
+| 马可波罗 · 暗影游猎 | 关于我是谁，双枪会给出答案 | `audio/marco-answer.mp3` | 4.31 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16499876795358.mp3) | [观众完整复读，单条评论获赞 1,449 次，另有人接了前半句。](https://www.douyin.com/video/6953397512405372195) [马可波罗变装视频下有观众接「双枪会给出答案」。](https://www.douyin.com/video/7557731069798747430) [马可实战视频下有「双枪会给你答案」的变体。](https://www.douyin.com/video/7626726356974836657) |
+| 小乔 · 恋之微风 | 小乔，要努力变强！ | `audio/xiaoqiao-stronger.wav` | 2.92 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497341017816.wav) | [小乔教学下有人直接复读整句。](https://www.douyin.com/video/7418503501363383564) [观众把小乔的「要努力变强」和兰陵王的「替你的生命倒数」接成对话。](https://www.douyin.com/video/7363878176499436837) [小乔视频下有人把名字换成「小强」复读。](https://www.douyin.com/video/7693207804219999921) |
+| 妲己 · 魅力之狐 | 羁绊是什么意思？ | `audio/daji-bond.wav` | 3.41 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497297816867.wav) | [有人回应「羁绊很清楚」，另有人点名妲己追问这句的意思。这里看到的是接梗。](https://www.douyin.com/video/7462885287149030691) [妲己吟诗视频下多人拿「羁绊」改词，其中一条评论获赞 181 次。](https://www.douyin.com/video/7531216351706598713) |
+
+## [音效试听](voice-preview.html#effects) · 2026-12-12
+
+以下为社区视频中的录制片段，保存在本机 `audio/effects/`，没有作为官方独立文件或可商用授权素材发布。按画面、分集和静音间隙定位，录屏可能保留环境声。上官婉儿的三个片段按素材顺序编号，未对应具体技能。TiMi 两个版本未确认配音角色。预览里可按类别筛选、试听、收藏和保存 WAV。源视频、作者和起止秒数在 `voice-catalog.js` 的 `effects` 中。
+
+| 分类 | 片段 | 本地文件 | 时长 | 录制来源与截取区间 |
+| --- | --- | --- | --- | --- |
+| 击杀播报 | 第一滴血 · First Blood | `audio/effects/first.wav` | 2.17 秒 | [橘子猪OP · 0.02–2.19 秒](https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=0) |
+| 击杀播报 | 双杀 · Double Kill | `audio/effects/double.wav` | 2.24 秒 | [橘子猪OP · 2.23–4.47 秒](https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=2) |
+| 击杀播报 | 三杀 · Triple Kill | `audio/effects/triple.wav` | 2.11 秒 | [橘子猪OP · 4.57–6.68 秒](https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=4) |
+| 击杀播报 | 四杀 · Quadra Kill | `audio/effects/quadra.wav` | 2.27 秒 | [橘子猪OP · 6.70–8.97 秒](https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=6) |
+| 击杀播报 | 五杀 · Penta Kill | `audio/effects/penta.wav` | 2.21 秒 | [橘子猪OP · 8.99–11.20 秒](https://www.bilibili.com/video/BV14x4y147ij/?p=1&t=8) |
+| 局内提示 | 闪现 · 召唤师技能 | `audio/effects/flash.wav` | 1.40 秒 | [包包入侵SSR · 166.20–167.60 秒](https://www.bilibili.com/video/BV1Ci4y157KU/?p=1&t=166) |
+| 局内提示 | 净化 · 召唤师技能 | `audio/effects/purify.wav` | 1.59 秒 | [包包入侵SSR · 157.74–159.33 秒](https://www.bilibili.com/video/BV1Ci4y157KU/?p=1&t=157) |
+| 局内提示 | 终结 · 召唤师技能 | `audio/effects/execute.wav` | 1.17 秒 | [包包入侵SSR · 181.52–182.69 秒](https://www.bilibili.com/video/BV1Ci4y157KU/?p=1&t=181) |
+| 英雄技能 | 上官婉儿 01 · 天狼绘梦者 | `audio/effects/wan-01.wav` | 2.74 秒 | [张鱼Cute · 8.10–10.84 秒](https://www.bilibili.com/video/BV1eg4y1B7dy/?p=4&t=8) |
+| 英雄技能 | 上官婉儿 02 · 天狼绘梦者 | `audio/effects/wan-02.wav` | 4.16 秒 | [张鱼Cute · 15.62–19.78 秒](https://www.bilibili.com/video/BV1eg4y1B7dy/?p=4&t=15) |
+| 英雄技能 | 上官婉儿 03 · 天狼绘梦者 | `audio/effects/wan-03.wav` | 3.57 秒 | [张鱼Cute · 48.25–51.82 秒](https://www.bilibili.com/video/BV1eg4y1B7dy/?p=4&t=48) |
+| 开场音 | TiMi 01 · 十周年 | `audio/effects/timi-01.wav` | 3.92 秒 | [猴大嘴游戏解说 · 5.72–9.64 秒](https://www.bilibili.com/video/BV1ucx2z8ETB/?p=1&t=5) |
+| 开场音 | TiMi 02 · 十周年 | `audio/effects/timi-02.wav` | 3.92 秒 | [猴大嘴游戏解说 · 9.72–13.64 秒](https://www.bilibili.com/video/BV1ucx2z8ETB/?p=1&t=9) |
 
 ## 已做三款角色的语音备选
 

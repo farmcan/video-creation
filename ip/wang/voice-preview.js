@@ -1,6 +1,6 @@
 "use strict";
 
-const { heroes, latestClipIds, featured } = globalThis.wangVoiceCatalog;
+const { heroes, latestClipIds, featured, effects } = globalThis.wangVoiceCatalog;
 const $ = (selector) => document.querySelector(selector);
 const search = $("#search");
 const queue = $("#queue");
@@ -13,11 +13,15 @@ const library = heroes.flatMap(hero => hero.variants.flatMap(variant =>
 const byId = new Map(library.map(entry => [entry.id, entry]));
 const latest = latestClipIds.map(id => byId.get(id));
 const entries = [...latest, ...library.filter(entry => !latest.includes(entry))];
+const sounds = effects.map(clip => ({ clip, id:clip.id }));
+const collections = { all:entries, latest, short:entries, effects:sounds, saved:[...entries, ...sounds] };
+const categories = ["全部", ...new Set(effects.map(clip => clip.category))];
+let category = "全部";
 let saved = new Set();
 try {
   saved = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
 } catch { /* Local files can have storage disabled. Keep this session usable. */ }
-let mode = "all";
+let mode = currentMode();
 let slide = 0;
 let visible = [];
 let active = null;
@@ -146,6 +150,11 @@ async function play(entry, sequence = false) {
     await audio.play();
   } catch {
     if (active !== request) return;
+    if (entry.clip.origin) {
+      stop();
+      status("本机未能播放此片段，请在「来源」查看原视频。", true);
+      return;
+    }
     try {
       audio.src = entry.clip.source;
       await audio.play();
@@ -181,20 +190,48 @@ audio.onended = () => {
 };
 queue.onclick = () => continuous ? stop() : play(visible[0], true);
 
-function playButton(entry) {
-  const { hero, variant, clip } = entry;
-  return control("play", `试听 ${hero.name} · ${variant.name} · ${title(clip)}`, () => toggle(entry));
+function caption({ hero, variant, clip }) {
+  return clip.origin ? clip.category + " · " + clip.detail : hero.name + " · " + variant.name;
 }
 
-function details({ hero, variant, clip }) {
+function download(clip) {
+  const save = element("a", "download");
+  save.href = clip.path;
+  save.download = clip.path.split("/").pop();
+  save.title = "保存 " + title(clip);
+  save.setAttribute("aria-label", save.title);
+  save.append(icon("download"));
+  return save;
+}
+
+function effectBadge(clip) {
+  const badges = { "击杀播报":"K.O.", "局内提示":"CD", "英雄技能":"技", "开场音":"TiMi" };
+  const badge = element("span", "badge", badges[clip.category]);
+  badge.dataset.category = clip.category;
+  badge.setAttribute("aria-hidden", "true");
+  return badge;
+}
+
+function playButton(entry) {
+  return control("play", `试听 ${caption(entry)} · ${title(entry.clip)}`, () => toggle(entry));
+}
+
+function details(entry) {
+  const { hero, variant, clip } = entry;
   const box = $("#details");
   const heading = element("h2", "", title(clip));
   heading.id = "detail-title";
-  const info = [hero.name, variant.name, clip.trigger, clip.durationSeconds.toFixed(2) + " 秒"];
-  box.replaceChildren(portrait(variant.avatar || hero.avatar, hero.name), heading,
-    element("p", "", info.filter(Boolean).join(" · ")),
-    link("官方原声", clip.source), link("英雄头像", hero.avatar.source));
-  if (variant.avatar) box.append(link("皮肤头像", variant.avatar.source));
+  const info = [caption(entry), clip.trigger, clip.durationSeconds.toFixed(2) + " 秒"];
+  const cover = clip.origin ? effectBadge(clip) : portrait(variant.avatar || hero.avatar, hero.name);
+  box.replaceChildren(cover, heading, element("p", "", info.filter(Boolean).join(" · ")));
+  if (clip.origin) {
+    const { url, title, author, startSeconds, endSeconds, note } = clip.origin;
+    box.append(link(author + " · " + title, url),
+      element("p", "", `社区录制 · ${startSeconds}–${endSeconds} 秒`), element("p", "", note));
+  } else {
+    box.append(link("官方原声", clip.source), link("英雄头像", hero.avatar.source));
+    if (variant.avatar) box.append(link("皮肤头像", variant.avatar.source));
+  }
   for (const item of clip.evidence || []) {
     const section = element("section");
     const count = item.comments == null ? "" : " · 作品共 " + item.comments.toLocaleString("zh-CN") + " 条评论";
@@ -202,6 +239,7 @@ function details({ hero, variant, clip }) {
     box.append(section);
   }
   box.querySelectorAll("a").forEach(a => a.append(icon("external")));
+  box.append(element("p", "path", clip.path));
   $("dialog").showModal();
 }
 
@@ -211,7 +249,7 @@ function renderCard(entry) {
   card.dataset.clip = id;
   const line = element("div", "line");
   const copy = element("div");
-  copy.append(element("h3", "", title(clip)), element("p", "", hero.name + " · " + variant.name));
+  copy.append(element("h3", "", title(clip)), element("p", "", caption(entry)));
   const heart = control("heart", "收藏 " + title(clip), () => {
     if (saved.has(id)) saved.delete(id);
     else saved.add(id);
@@ -226,12 +264,12 @@ function renderCard(entry) {
   });
   heart.className = "save";
   heart.setAttribute("aria-pressed", String(saved.has(id)));
-  const avatar = portrait(variant.avatar || hero.avatar, (variant.avatar ? variant.name : hero.name) + "头像");
+  const avatar = clip.origin ? effectBadge(clip) : portrait(variant.avatar || hero.avatar, (variant.avatar ? variant.name : hero.name) + "头像");
   line.append(avatar, copy, heart, playButton(entry));
   const foot = element("div", "foot");
   const source = control("source", "来源 " + title(clip), () => details(entry));
   source.append("来源");
-  foot.append(track(clip), source);
+  foot.append(track(clip), download(clip), source);
   card.append(line, foot);
   return card;
 }
@@ -245,7 +283,14 @@ function feature(index) {
   if (cover.id === "ganjiang-sword") poster.className = "duo";
   poster.style.setProperty("--focus", cover.position);
   $("#art").replaceChildren(poster);
-  $("#quote").textContent = title(entry.clip);
+  const quote = title(entry.clip);
+  const split = quote.indexOf("，") + 1;
+  if (split && quote.length <= 9) {
+    $("#quote").replaceChildren(quote.slice(0, split), element("span", "phrase", quote.slice(split)));
+  } else {
+    $("#quote").textContent = quote;
+  }
+  $("#quote").classList.toggle("long", title(entry.clip).length > 5);
   $("#credit").textContent = entry.hero.name + "  ·  " + entry.variant.name;
   const player = $("#audition");
   player.dataset.clip = entry.id;
@@ -256,9 +301,13 @@ function feature(index) {
 
 function filtered(key) {
   const query = normalized(search.value);
-  return (key === "latest" ? latest : entries).filter(({ hero, variant, clip, id }) => {
+  return collections[key].filter(({ hero, variant, clip, id }) => {
     if (key === "short" && !/^\p{Script=Han}{1,2}$/u.test(normalized(clip.text))) return false;
     if (key === "saved" && !saved.has(id)) return false;
+    if (clip.origin) {
+      if (key === "effects" && category !== "全部" && clip.category !== category) return false;
+      return [clip.category, clip.detail, clip.text, clip.origin.title].some(field => normalized(field).includes(query));
+    }
     return [hero.name, variant.name, clip.text, ...(hero.aliases ?? []), ...(clip.aliases ?? [])]
       .some(field => normalized(field).includes(query));
   });
@@ -271,16 +320,31 @@ function counts() {
   }
 }
 
+function currentMode() {
+  const key = location.hash.slice(1);
+  return tabs.some(tab => tab.dataset.mode === key) ? key : "all";
+}
+
 function render() {
   stop();
   counts();
   visible = filtered(mode);
   cards.replaceChildren(...visible.map(renderCard));
-  const n = new Set(visible.map(entry => entry.hero.id)).size;
-  $("#result-count").textContent = `${n} 位英雄 · ${visible.length} 条官方原声`;
+  $(".feature").hidden = mode === "effects";
+  $("#sound-panel").hidden = mode !== "effects";
+  for (const button of $("#categories").children) {
+    button.setAttribute("aria-pressed", String(button.textContent === category));
+  }
+  const voices = visible.filter(entry => entry.hero);
+  const n = new Set(voices.map(entry => entry.hero.id)).size;
+  const soundCount = visible.length - voices.length;
+  $("#result-count").textContent = [
+    voices.length && `${n} 位英雄 · ${voices.length} 条官方原声`,
+    soundCount && `${soundCount} 条音效`,
+  ].filter(Boolean).join(" · ") || "没有匹配的声音";
   $("#empty").hidden = !!visible.length;
   $("#empty").textContent = mode === "saved" && !saved.size
-    ? "点台词旁的爱心，把常用原声放在这里。" : "没有找到匹配的原声，换个关键词试试。";
+    ? "点声音旁的爱心，把常用原声放在这里。" : "没有匹配的声音，试试切换分类或关键词。";
   queue.disabled = !visible.length;
   updatePlayers();
 }
@@ -291,10 +355,22 @@ $("#close").onclick = () => $("dialog").close();
 $("dialog").onclick = event => {
   if (event.target === $("dialog")) $("dialog").close();
 };
+for (const name of categories) {
+  const button = element("button", "", name);
+  button.onclick = () => {
+    category = name;
+    render();
+  };
+  $("#categories").append(button);
+}
 tabs.forEach(tab => tab.onclick = () => {
-  mode = tab.dataset.mode;
-  render();
+  if (tab.dataset.mode !== mode) location.hash = tab.dataset.mode;
 });
+window.onhashchange = () => {
+  mode = currentMode();
+  category = "全部";
+  render();
+};
 search.oninput = render;
 feature(0);
 render();
