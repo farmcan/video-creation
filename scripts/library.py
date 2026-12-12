@@ -5,7 +5,7 @@ from html import escape
 from collections import Counter, defaultdict
 from copy import deepcopy
 from garden import garden as public_garden, ROOT, ART, render_site
-from media_snapshot import entries, selected, HOME, EXTERNAL_BY_PROJECT, DOORBELL, excluded
+from media_snapshot import entries, selected, HOME, EXTERNAL_BY_PROJECT, excluded
 
 DEST=ROOT/'local/library'
 # Private drafts stay out of the public catalog, even when both pages are built in one process.
@@ -17,6 +17,8 @@ private_projects={
 for bed in garden['beds']:
     if bed['id'] in private_projects:
         bed['items'].append(private_projects[bed['id']])
+next(b for b in garden['beds'] if b['id']=='film')['items'].append(
+    ['guest','只带一个家属','停用存档','这版试稿已停用，现行短片和骨架在「小八与邻居」。'])
 # Slug -> primary paths and legacy prefixes. Longest prefix wins.
 routes={
 'crabro':['ip/crabro','local/crab-atlas/','local/vault/crabro','ip-design/EXTENSION','local/crab-atlas/crabro/','scripts/check_crabro.py'],
@@ -40,6 +42,8 @@ routes={
 'make':['docs/','scripts/','ip-design/README','site/'],
 'publish':['scripts/cinema.py','docs/video-release','research/publishing'],
 'guest':['projects/guest-animation-20261212/'],
+'hachiware':['projects/doorway-motion/'],
+'animethod':['docs/blender-animation.md','site/garden/animation.'],
 'ideas':['scripts/ideas.py','projects/catalog','projects/idea-bank']}
 EXTERNAL_ROUTES={Path('external')/src.relative_to(HOME):slug
                  for slug,roots in EXTERNAL_BY_PROJECT.items() for src in roots}
@@ -53,7 +57,7 @@ def original(path):
     return HOME/path[9:] if path.startswith('external/') else ROOT/path
 
 AT='local/crab-atlas/'
-GUEST='external/'+DOORBELL.relative_to(HOME).as_posix()+'/'
+HACHIWARE='external/'+EXTERNAL_BY_PROJECT['hachiware'][0].relative_to(HOME).as_posix()+'/'
 NJ='local/vault/76ers-fast-break-meme/source/2026-12-08/sixers-runners/'
 quick={
 'costume':[('第九版试片','local/vault/xhs-tail-20261212/work/v009/final.mp4'),('评审记录','local/vault/xhs-tail-20261212/work/v009/REVIEW.md')],
@@ -62,7 +66,9 @@ quick={
 'family':[('原型与角色',AT+'family/index.html'),('新朋友',AT+'family/reef.png'),('合照',AT+'family/lineup.png'),('扩展规则','ip/crabro/family/README.md')],
 'holiday':[('表情与方案',AT+'holiday/index.html')],'sports':[('梗与参考',AT+'sport/index.html')],
 'mouse':[('八张一览','ip-design/side-eye-mouse/stickers-v1/preview.png')],'cat':[('看造型','ip-design/fringe-cat/art/fringe-cat-compact-v3.png')],
-'guest':[('成片',GUEST+'家属.mp4'),('工程包',GUEST+'只带一个家属-工程.zip'),('项目记录','projects/guest-animation-20261212/README.md')],
+'guest':[('停用记录','projects/guest-animation-20261212/README.md')],
+'hachiware':[('动作优化版',HACHIWARE+'小八与邻居·动作版.mp4'),('换景对比',HACHIWARE+'换景对比.mp4'),('完整工程',HACHIWARE+'小八动作与换景.zip'),('制作记录','projects/doorway-motion/README.md')],
+'animethod':[('复用手册','docs/blender-animation.md')],
 'cook':[('v7 成片','local/jensen-community-v7/delivery/Let-Him-Cook-community-v7.mp4'),('项目记录','projects/jensen-song-2026-11-17/README.md')],
 'short':[('厨房','local/jensen-kitchen-short/NVIDIA-Bites-short.mp4'),('结账','local/jensen-checkout-short/RTX-5090-Checkout-short.mp4')],
 'song':[('创作手册','docs/creative-song-workflow.md')],

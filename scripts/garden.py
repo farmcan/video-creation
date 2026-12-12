@@ -39,12 +39,12 @@ def render_site(fields,links=None,library='',*,local_garden=None):
                 actions+='<a href="#trials">对照试片 ↓</a>'
             if cta:
                 url,label=cta
-                assert url in ('#columns','ai-music/index.html')
+                assert url in ('#columns','#animation','#anim-reuse','ai-music/index.html')
                 actions+=f'<a href="{("../../dist/" if local and url[0]!="#" else "")+url}">{escape(label)} ↗</a>'
             scope=' data-local' if local and slug not in notes else ''
             items.append(f'<article id="entry-{slug}" class="item"{scope} data-key="{escape(slug)} {name}"><div><span class="kind">{escape(state)}</span><h4>{escape(title)}</h4></div><p>{escape(desc)}</p><div class="links">{actions}</div></article>')
         shelves.append(f'<section id="{key}" class="shelf" style="--petal:{tint}"><h3>{name}<small>{escape(bed["en"])}　/　{len(items):02}</small><button class="related" data-inspire="{key}">本主题的点子 ↗</button></h3>{"".join(items)}</section>')
-    css='\n'.join((ART/x).read_text() for x in ['garden.css','beds.css','screen.css','island.css','beach.css'])
+    css='\n'.join((ART/x).read_text() for x in ['garden.css','beds.css','screen.css','island.css','beach.css','animation.css'])
     for variant in ('','-small'):
         image=ART/('still'+variant+'.webp')
         if image.exists():
@@ -57,7 +57,7 @@ def render_site(fields,links=None,library='',*,local_garden=None):
     out=(ROOT/'site/index.html').read_text()
     data=dict(fields,BASE='../../dist/' if local else '',DATE=garden['date'],YEAR=garden['date'][:4],
               SCOPE=' · 本机' if local else '',LABEL='本机创作库' if local else '视频创作',
-              IDEAS=seeds,CAST=gallery,BEACH=render_beach(),SCREEN=cinema.render(),APP='\n'.join((ART/x).read_text() for x in ['world.js','beds.js','app.js','ideas.js','screen.js','save.js','beach.js','reef.js','water.js']),SCENE=(ART/'scene.min.js').read_text(),LICENSE=(ART/'three-LICENSE.txt').read_text(),
+              ANIMATION=(ART/'animation.html').read_text(),IDEAS=seeds,CAST=gallery,BEACH=render_beach(),SCREEN=cinema.render(),APP='\n'.join((ART/x).read_text() for x in ['world.js','beds.js','app.js','ideas.js','screen.js','save.js','beach.js','animation.js','reef.js','water.js']),SCENE=(ART/'scene.min.js').read_text(),LICENSE=(ART/'three-LICENSE.txt').read_text(),
               DIRECTORY=''.join(shelves),TABS=''.join(tabs),PLOTS=''.join(plots),
               NAV='<a href="#files">文件树</a>' if local else '',PRIVATE=library,GARDEN_CSS=css,
               TOTAL=str(sum(len(b['items']) for b in catalog['beds'])))

@@ -1,0 +1,71 @@
+/* Animation notebook shares the garden's paper, sea green and navigation. */
+#animation{max-width:1110px;--sea:#08655e;--rust:#ac4a23;--leaf:#dceee2;line-height:1.75}
+#animation :is(p,figure,h3){margin:0}
+#animation h3{font:700 clamp(21px,2.1vw,31px)/1.4 'Songti SC',serif}
+#animation :is(.am-head,.am-kicker,.am-foot,.am-shell>div){display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#animation .am-kicker{color:var(--sea);font-size:14px;font-weight:600}
+#animation .am-kicker span{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em}
+.am-cover,.am-recipe{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(17px,4vw,65px)}
+.am-cover{margin:24px 0 34px}
+#animation .am-cover h2{margin:0 0 10px;letter-spacing:.04em;font-size:clamp(32px,3.5vw,54px)}
+#animation p{color:#365d54}
+.am-cover p{font-size:clamp(15px,1.23vw,18px)}
+.am-jump{display:inline-flex;align-items:center;background:var(--sea);color:#fffdf4;padding:10px 20px;border-radius:50px;font-weight:600;margin-top:20px}
+.am-jump:hover{color:#fff;background:#0d504e}
+#animation figure{color:#37675c;font-size:12px;text-align:center}
+#animation figure svg{display:block;width:100%;background:#e8f3e8;border-radius:15px;margin-bottom:7px}
+#animation .am-sheet{padding:24px clamp(16px,3vw,36px);background:#f4efda;border-radius:20px}
+#animation .am-head span{font-size:13px;color:var(--rust);font-variant-numeric:tabular-nums}
+#animation .am-head+p,#anim-reuse>p{margin:7px 0 19px}
+#am-beats{display:grid;grid-template-columns:28fr 24fr 14fr 74fr;gap:4px}
+#am-beats button,.am-choice button{font-weight:600;background:#fffdf5;color:#265548;transition:background .16s}
+#am-beats button{display:grid;text-align:left;padding:10px 15px 9px;border-radius:7px;border-bottom:3px solid #d6d8c4}
+#am-beats button small{font:12px/1.6 ui-monospace,monospace}
+#am-beats button[aria-pressed=true],.am-choice button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+#animation button:hover:not([aria-pressed=true]){background:#e1f1df;color:#074d41}
+.am-track{display:flex;gap:20px;align-items:center;font-size:14px;margin:9px 0;font-variant-numeric:tabular-nums}
+#am-frame{cursor:ew-resize;height:34px;padding:0;margin:0;flex:1;min-width:0;accent-color:#ba532e;width:100%}
+.am-track output{font-size:13px;min-width:141px;text-align:right;color:#7b3e20}
+.am-direction{display:flex;align-items:baseline;gap:20px;min-height:3.5em}
+.am-direction b{white-space:nowrap;color:var(--rust)}
+#anim-reuse{margin-top:44px;scroll-margin-top:103px}
+#anim-reuse h3{margin-top:10px}
+.am-choice{display:flex;gap:8px;flex-wrap:wrap}
+.am-choice button{border-radius:35px;padding:7px 16px;border:1px solid #b7cfc2;font-size:14px}
+.am-recipe{margin:20px 0 30px}
+#am-steps p{display:grid;grid-template-columns:30px 1fr;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+#am-steps p+p{margin-top:12px}
+#am-steps b{color:var(--rust);font:600 14px monospace}
+.am-shell{min-width:0;background:#123e41;color:#d2e8df;border-radius:16px;padding:18px 22px;font-size:13px}
+.am-shell code{display:block;color:#fff0a1;line-height:1.7;overflow-wrap:anywhere;font-size:14px;margin:14px 0}
+#animation .am-shell p{color:#c9e4dc}
+#am-copy{color:white;border:1px solid #649e93;padding:3px 12px;border-radius:20px}
+#animation details{border-top:1px solid #c7dccd;padding:14px 0}
+#animation summary{cursor:pointer;color:#135a52;font-weight:650}
+#animation details p{padding-top:10px;max-width:51em}
+#animation .am-foot{border-top:1px solid #c7dccd;margin-top:5px;padding-top:22px;font-size:13px;color:#536b5f}
+#animation .am-foot a,#animation .am-kicker a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1050px){header nav a{padding-inline:10px}}
+@media(max-width:760px){
+ header nav a{padding-inline:6px}
+ .am-cover,.am-recipe{grid-template-columns:1fr}
+ #animation figure{max-width:380px;margin:auto;font-size:11px}
+ #am-beats{grid-template-columns:repeat(4,1fr)}
+ #am-beats button{padding:8px 2px;text-align:center;font-size:14px}
+ #am-beats button small{font-size:10px}
+ .am-cover{margin:16px 0 23px}
+ .am-direction{display:block;font-size:14px;min-height:7em}
+ .am-direction b{display:block}
+ .am-choice{gap:6px}
+ .am-choice button{font-size:13px;padding:7px 11px}
+ #animation .am-sheet{padding:16px 12px}
+ #animation .am-head{gap:3px}
+ #animation .am-sheet p{font-size:13px}
+ .am-track{gap:6px}
+ .am-track output{min-width:auto;font-size:12px}
+ #anim-reuse{margin-top:30px;scroll-margin-top:74px}
+ #animation .am-kicker span{font-size:11px;letter-spacing:.03em}
+}
+@media(max-width:530px){nav a[href="#animation"] span{display:none}header nav a{padding-inline:5px}header:has(a[href="#files"]) nav a{padding-inline:3px}}
+@media(max-width:395px){header,header.scrolled{grid-template-columns:auto 1fr auto}header nav{justify-content:space-around}header nav a{padding-inline:3px}}
+@media(max-width:357px){header .brand{display:none}header,header.scrolled{grid-template-columns:1fr auto}header:has(a[href="#files"]) nav a{padding-inline:2px}}

@@ -44,8 +44,10 @@ for item in expected:
         assert parser.pngs==(approved.pngs if item=='index.html' else []), 'Unexpected embedded sticker data'
         if item=='index.html':
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26
-            assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang'} <= parser.ids
+            assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang','animation','anim-reuse','entry-hachiware','entry-animethod'} <= parser.ids
             assert '#wang' in parser.urls
+            assert parser.urls.count('#animation')>=2 and '#anim-reuse' in parser.urls
+            assert '只带一个家属' not in t and 'entry-guest' not in parser.ids
             assert not {'entry-costume','entry-rig','files'}.intersection(parser.ids)
             assert t.count('class="actor"')>=18 and t.count('class="startFrom"')>=20
         for url in parser.urls:

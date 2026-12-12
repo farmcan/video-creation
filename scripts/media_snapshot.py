@@ -34,6 +34,7 @@ DOORBELL = HOME / "Movies/seed-animation-check-20261212/doorbell"
 # Explicit project roots shared by the backup and local catalog.
 EXTERNAL_BY_PROJECT = {
     "guest": (DOORBELL,),
+    "hachiware": (DOORBELL.parent / "小八与邻居",),
     "matchup": tuple(HOME / "wrksp/videos/out" / filename for filename in (
         "celtics-76ers-cooler.mp4",
         "celtics-76ers-preview.mp4",

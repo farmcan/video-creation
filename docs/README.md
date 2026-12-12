@@ -2,6 +2,7 @@
 
 先读[存取规范](storage.md)和[登记模板](archive-template.md)。按目标进入[项目目录](../projects/README.md)、[研究索引](../research/README.md)或[Crabro 家族选角册](../ip/crabro/family/README.md)。本机用 `local/library/index.html` 查素材与快照。
 
+- [小八三维动作与换景](blender-animation.md)记录近景、批量换景、修改表演和字幕的操作步骤。附[可交互的分镜手记](https://farmcan.pages.dev/creation/#animation)。
 - [IP 设计与表情包](../ip-design/README.md)记录从参考拆解、角色减笔到聊天缩略图检查的方法，以及实际案例和取舍。
 - [按既有旋律创作新词](creative-song-workflow.md)：跨题材的方法、来源、阅读顺序、乐句模板与验收边界。
 - [先看社区作品，再做视频](community-first-video-workflow.md)：先实看参考、拆铺垫与反转、做短开头，再独立看片返修；与根 [AGENTS 的七条视频开工规则](../AGENTS.md#视频内容开工规则)配套。

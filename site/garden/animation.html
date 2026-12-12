@@ -1,0 +1,80 @@
+<section class="page" id="animation" aria-labelledby="anim-title">
+  <div class="am-kicker"><a href="#film">← 音乐影像</a><span>BLENDER　/　镜头手记　01</span></div>
+  <div class="am-cover">
+    <div>
+      <h2 id="anim-title">小八与邻居</h2>
+      <p>吉伊上楼投诉，开口只求清静。乌萨奇听完就叫来小八，结果吉伊反倒忙着劝架。要让这个反转成立，先把小八答话后的半秒做好。</p>
+      <a class="am-jump" href="#anim-reuse">用这套动作换场景 ↓</a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 430 190" role="img" aria-label="抬手姿势的示意图。左侧手臂直伸，右侧肘部弯曲，手腕沿弧线抵达同一高度。">
+        <defs>
+          <pattern id="am-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#b3d9cb" stroke-opacity=".42"/></pattern>
+        </defs>
+        <rect x="1" y="1" width="428" height="188" rx="16" fill="url(#am-grid)"/>
+        <g fill="none" stroke="#45837c" stroke-width="1.3" stroke-dasharray="4 5"><path d="M215 17V171M32 54H184M245 54H403M47 133H181M248 133H403"/></g>
+        <g fill="none" stroke-linecap="round" stroke-width="19">
+          <path stroke="#95baad" d="M48 130 164 54"/>
+          <path stroke="#087871" stroke-linejoin="round" d="M258 130 342 119 374 54"/>
+        </g>
+        <path d="M278 48Q316 12 366 41M354 42 368 42 365 29" fill="none" stroke="#dd7641" stroke-width="2.7" stroke-linecap="round"/>
+        <g fill="#fffdf3" stroke-width="3" stroke="#087871">
+          <circle cx="48" cy="130" r="9"/><circle cx="164" cy="54" r="9"/>
+          <circle cx="258" cy="130" r="9"/><circle cx="342" cy="119" r="11" fill="#ffca61"/><circle cx="374" cy="54" r="9"/>
+        </g>
+        <g fill="#164c46" font-size="13" text-anchor="middle" font-weight="600"><text x="107" y="166">直线伸长</text><text x="323" y="166">屈肘带动手腕</text></g>
+      </svg>
+      <figcaption>肩、肘、腕的运动示意　·　实际动画在本机工程里</figcaption>
+    </figure>
+  </div>
+  <div class="am-sheet">
+    <div class="am-head"><h3>拆开这 4.67 秒</h3><span>近景 / 140 帧 / 30 fps</span></div>
+    <p>选一个节拍，查看这一刻谁在动，以及该去 Blender 的哪一帧改。</p>
+    <div id="am-beats" aria-label="选择表演节拍" role="group">
+      <button type="button" aria-pressed="false" data-mark="0"><small>17.43 s</small>发问</button>
+      <button type="button" aria-pressed="true" data-mark="28"><small>18.37 s</small>答话</button>
+      <button type="button" aria-pressed="false" data-mark="52"><small>19.17 s</small>转头</button>
+      <button type="button" aria-pressed="false" data-mark="66"><small>19.63 s</small>劝阻</button>
+    </div>
+    <div class="am-track"><input type="range" id="am-frame" min="0" max="139" value="28" aria-label="按帧检查近景"><output for="am-frame" id="am-time">18.37 s · 第 552 帧</output></div>
+    <div class="am-direction" aria-live="polite"><b id="am-note-name">小八抬头</b><span id="am-note">先定视线，再做嘴型。侧脸转得太多，远侧眼睛就会挤到脸的边缘。</span></div>
+  </div>
+  <section id="anim-reuse">
+    <div class="am-kicker"><span>02　/　制作手册</span><a href="#animation">回看分镜 ↑</a></div>
+    <h3>下一条，想改什么？</h3>
+    <p>在本机素材库搜「小八与邻居」，解压《小八动作与换景》工程包。在解压目录打开终端，按任务选择命令。也可以直接双击「重新出片.command」预览近景。</p>
+    <div class="am-choice" role="group" aria-label="选择复用方式">
+      <button type="button" data-mode="preview" aria-pressed="false">先试一段</button>
+      <button type="button" data-mode="batch" aria-pressed="true">换两个场景</button>
+      <button type="button" data-mode="custom" aria-pressed="false">换自己的背景</button>
+      <button type="button" data-mode="edit" aria-pressed="false">改角色动作</button>
+      <button type="button" data-mode="compose" aria-pressed="false">换字幕</button>
+      <button type="button" data-mode="story" aria-pressed="false">换台词和剧情</button>
+    </div>
+    <div class="am-recipe">
+      <div id="am-steps" aria-live="polite"></div>
+      <div class="am-shell">
+        <div><span>macOS · 终端</span><button type="button" id="am-copy">复制命令</button></div>
+        <code id="am-command">python3 batch.py</code>
+        <p id="am-result"></p>
+      </div>
+    </div>
+    <details><summary>直接交给助手做下一条，怎么说？</summary>
+      <p>给出要复用的表演、要换的部分和验收点。比如「沿用小八抬头答话这 4.67 秒，把门口改成车站。保留对白、人物比例和机位，给我原版和车站版并排看。脚底要落在站台上，不能留门框。」</p>
+      <p>如果要换台词，再补充谁先说、谁接话、笑点在哪一秒，以及可用的配音。先做近景再排全片。</p>
+    </details>
+    <details><summary>第一次用这套工程，先准备什么？</summary>
+      <p>本机用 Blender 5.2.3。只改造型和骨骼时，直接打开 output 里的《小八与邻居.blend》。脚本出片还要有 Python 3、FFmpeg、Xcode 命令行工具、pkg-config 和 libpng。完整缓存约占 3.6 GB，建议留出至少 5 GB。</p>
+      <p>打开工程默认停在小八的答话近景。Shift 加左方向键回到开头，空格播放，F12 渲染当前帧。Blender 从 1 开始数帧，脚本从 0 开始。比如第 552 帧在脚本里写 551。</p>
+    </details>
+    <details><summary>怎样换背景才不会穿过门框？</summary>
+      <p>先找脚底和地平线。保留门口机位时，替换 rooms 中同编号的 PNG，同时调整 story.py 里的门洞左右边界。换到开阔场景时，要解除原来的门框裁切，再看前后排会不会互相遮脸。</p>
+      <p>工程按十个机位分别搭景。要推镜头或改灯光，打开 rooms/blend 中对应的场景，重新渲染空景。改了主工程的相机或材质节点，直接用 Blender 渲染动画，快速脚本只读取约定的网格与外部图层。</p>
+    </details>
+    <details><summary>已经能复用什么，哪些还要重做？</summary>
+      <p>三位角色的骨架、表情贴图和演过的动作可以继续用。海边列车和夏夜集市共用同一段骨架动作。轮到新对白，需重新分配说话人、时间和反应镜头。现在嘴型跟随音量分三档，长短句不能直接互换。</p>
+      <p>收片前按正常速度看一遍，再慢放手腕接触、头部转向和脚底落点。最后检查第一句、片尾以及导出视频里的音画同步。当前还需要人工编排新故事。</p>
+    </details>
+    <div class="am-foot"><span>本机案例　·　63.65 秒，1909 帧。网页只展示制作方法。</span><a href="#guide">更多制作手册 ↗</a></div>
+  </section>
+</section>
