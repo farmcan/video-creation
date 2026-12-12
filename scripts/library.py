@@ -21,6 +21,7 @@ next(b for b in garden['beds'] if b['id']=='film')['items'].append(
     ['guest','只带一个家属','停用存档','这版试稿已停用，现行短片和骨架在「小八与邻居」。'])
 # Slug -> primary paths and legacy prefixes. Longest prefix wins.
 routes={
+'ying':['xiaoying/wangzhe/ying/'],
 'lihenyan':['projects/lihenyan/'],
 'crabro':['ip/crabro','local/crab-atlas/','local/vault/crabro','ip-design/EXTENSION','local/crab-atlas/crabro/','scripts/check_crabro.py'],
 'family':['local/crab-atlas/family','ip/crabro/family'],
@@ -62,6 +63,7 @@ HACHIWARE='external/'+EXTERNAL_BY_PROJECT['hachiware'][0].relative_to(HOME).as_p
 LIHENYAN='external/'+EXTERNAL_BY_PROJECT['lihenyan'][0].relative_to(HOME).as_posix()+'/'
 NJ='local/vault/76ers-fast-break-meme/source/2026-12-08/sixers-runners/'
 quick={
+'ying':[('看素材','xiaoying/wangzhe/ying/local/index.html'),('去角标成片','xiaoying/wangzhe/ying/local/final/ying-clean.mp4'),('实际提示词','xiaoying/wangzhe/ying/local/prompts/v016.txt')],
 'lihenyan':[('成片',LIHENYAN+'blue-lihen-720p.mp4'),('原片对照',LIHENYAN+'index.html'),
             ('提示词',LIHENYAN+'记录/happywan-prompt.txt'),('制作记录','projects/lihenyan/README.md')],
 'costume':[('第九版试片','local/vault/xhs-tail-20261212/work/v009/final.mp4'),('评审记录','local/vault/xhs-tail-20261212/work/v009/REVIEW.md')],

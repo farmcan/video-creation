@@ -33,6 +33,8 @@ def render_site(fields,links=None,library='',*,local_garden=None):
                 actions+='<a href="#aquarium">潜入水族馆</a><a href="#cast">角色与分镜</a>'
             if slug in ('crabro','holiday'):
                 actions+='<a href="#stickers">翻表情册 ↓</a>'
+            if slug == 'ying':
+                actions='<a class="watch" href="https://farmcan.pages.dev/creation/ying/">原片与成片对照 ↗</a>'+actions
             if slug in cinema.entries:
                 actions='<a class="watch" href="#play-'+cinema.entries[slug]+'">▶ 看成片</a>'+actions
             if slug in ('sixers','matchup'):

@@ -45,6 +45,8 @@ for item in expected:
         if item=='index.html':
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26
             assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang','animation','anim-reuse','entry-hachiware','entry-animethod'} <= parser.ids
+            assert 'entry-ying' in parser.ids and parser.urls.count('https://farmcan.pages.dev/creation/ying/') == 2
+            assert '/api/creation/play/ying' not in t
             assert '#wang' in parser.urls
             assert {'entry-lihenyan','play-lihenyan'} <= parser.ids and '#play-lihenyan' in parser.urls
             assert parser.urls.count('#animation')>=2 and '#anim-reuse' in parser.urls

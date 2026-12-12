@@ -16,4 +16,7 @@ out.mkdir(parents=True,exist_ok=True)
 for name in ("index.html","ai-music/index.html","style.css","favicon.svg","build-manifest.json"):
     (out / name).parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(ROOT / "dist" / name, out / name)
+# The comparison page is served only through the authenticated worker.
+if (target / "server/creation-screen.mjs").is_file():
+    shutil.copyfile(ROOT / "site/garden/ying.html", target / "server/ying.html")
 print("Exported the explicit public bundle into site/creation")
