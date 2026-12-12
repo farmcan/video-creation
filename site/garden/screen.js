@@ -32,6 +32,7 @@
  }
  function show(){
   const card=document.getElementById(location.hash.slice(1));
+  if(card?.matches('.previous'))card.open=true;
   if(card?.matches('.reel[id]'))play(card);
   else if(active)stop();
  }

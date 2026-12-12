@@ -30,6 +30,8 @@ def render_site(fields,links=None,library=''):
                 actions+='<a href="#stickers">翻表情册 ↓</a>'
             if slug in cinema.entries:
                 actions='<a class="watch" href="#play-'+cinema.entries[slug]+'">▶ 看成片</a>'+actions
+            if slug in ('sixers','matchup'):
+                actions+='<a href="#trials">对照试片 ↓</a>'
             if cta:
                 url,label=cta
                 assert url in ('#columns','ai-music/index.html')

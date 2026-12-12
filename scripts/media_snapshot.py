@@ -34,6 +34,23 @@ DOORBELL = HOME / "Movies/seed-animation-check-20261212/doorbell"
 # Explicit project roots shared by the backup and local catalog.
 EXTERNAL_BY_PROJECT = {
     "guest": (DOORBELL,),
+    "matchup": tuple(HOME / "wrksp/videos/out" / filename for filename in (
+        "celtics-76ers-cooler.mp4",
+        "celtics-76ers-preview.mp4",
+        "celtics-76ers-preview.raw.mp4",
+        "celtics-76ers-rich.mp4",
+        "celtics-76ers-social-preview-v2.mp4",
+        "celtics-76ers-social-preview-v3.mp4",
+        "celtics-76ers-social-preview.mp4",
+        "celtics-76ers-template-check.mp4",
+        "celtics-76ers-zh-tts-bottom-progress.mp4",
+        "celtics-76ers-zh-tts.mp4",
+        "celtics-sixers-preview-final-tts.mp4",
+        "celtics-sixers-preview-final.mp4",
+        "celtics-sixers-preview-upgraded.mp4",
+        "celtics-sixers-preview.mp4",
+        "nba-playoff-pulse.mp4",
+    )),
     "gongsun": (HOME / "Downloads/公孙离-换装参考",),
     "cook": (
         HOME / "Movies/AI-Music/2026-11-18-jensen",

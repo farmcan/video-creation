@@ -34,3 +34,8 @@ function headerMode(){$('header').classList.toggle('scrolled',scrollY>35)}
 window.addEventListener('scroll',headerMode,{passive:true});headerMode();
 $('.searchBtn').onclick=()=>{selectBed('all');history.replaceState(null,'','#catalog');$('#catalog').scrollIntoView();$('#q').focus({preventScroll:true})};
 all('a[href="#catalog"]').forEach(a=>a.addEventListener('click',()=>selectBed('all')));
+// The browser resolves a raw #basket link after parsing. Land on its flower bed.
+window.addEventListener('load',()=>{
+ if(all('.shelf').some(s=>'#'+s.id===location.hash))
+   requestAnimationFrame(()=>$('#catalog').scrollIntoView());
+},{once:true});

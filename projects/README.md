@@ -12,4 +12,4 @@
 
 [灵感本](idea-bank.json) 维护已整理的公开点子。每条记录给出主题、阶段、情境、来源性质和下一步。线上「我的灵感」由站点登录保护，私人草稿不进入这里。
 
-[放映厅](https://farmcan.pages.dev/creation/#screen) 收录小乔、这棵圣诞树会打快攻、严苛的快攻、小小詹与两版 Let Him Cook，按[存储说明](../docs/storage.md)维护。动画试稿「只带一个家属」在本机的音乐影像分类，四人跟拍版归篮球短片草稿。已发布文件与草稿分开保管。
+[放映厅](https://farmcan.pages.dev/creation/#screen) 收录小乔、这棵圣诞树会打快攻、严苛的快攻、小小詹与两版 Let Him Cook，按[存储说明](../docs/storage.md)维护。动画试稿「只带一个家属」在本机的音乐影像分类，四人跟拍版归篮球短片草稿。旧篮球项目的凯尔特人对 76 人预告已归入同主题的独立项目。[篮球试片](https://farmcan.pages.dev/creation/#trials)可对照四人快攻和赛前分析的两个版本。已发布文件与草稿分开保管。

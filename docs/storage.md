@@ -67,7 +67,7 @@ python3 scripts/media_snapshot.py restore "$name" workspace/README.md --to "$HOM
 
 ## 放映厅与复用
 
-[线上放映厅](https://farmcan.pages.dev/creation/#screen) 展示精选成片。标题、片长、发布渠道和可用的原帖入口来自 `scripts/cinema.py`。小乔与三部篮球短片在前，英文和双语的历史投稿折叠在后。只确认过发布记录的作品保留原帖，不能用近似文件冒充成片。发布过也可能因退回或可见性调整无法再看。跟拍草稿、工程和第三方原始参考不自动同步。
+[线上放映厅](https://farmcan.pages.dev/creation/#screen) 展示精选成片。标题、片长、发布渠道和可用的原帖入口来自 `scripts/cinema.py`。小乔与三部篮球短片在前，英文和双语的历史投稿折叠在后。只确认过发布记录的作品保留原帖，不能用近似文件冒充成片。发布过也可能因退回或可见性调整无法再看。篮球试片折叠区另存四人草稿、横屏跟拍和两条赛前分析，全部只允许登录后读取，没有提交至社交平台。本机另按项目收录旧篮球工作区 videos/out 顶层 MP4，保留各版原本的文件名。工程和第三方参考不自动同步。
 
 已核准的投稿 MP4 按内容摘要写入 Cloudflare 私有 KV 绑定 CREATION_SCREEN，键名为 `screen-v1-<完整 SHA-256>`。小乔另有一份私有 OSS 备份。取回时登录原站，在放映厅选片后点「保存 MP4」。静态 HTML 不含影片字节或临时签名。站点鉴权后按 `server/screen.json` 允许的标识读取，接口支持进度条和断点请求。使用同一站点登录的人可读，公开目录保持免登录。
 
