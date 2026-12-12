@@ -70,3 +70,9 @@
   .bf-sprout,.bf-sprout .bf-floret,.bf-arrived{animation:none}
   .bf-plot,.bf-pick,.bf-plot svg,.bf-pick svg{transition:none}
 }
+
+/* Keep a visible keyboard focus and the original card targets for feedback. */
+.pack figure > a{display:block;border-radius:10px;cursor:pointer}
+.pack figure > a:focus-visible,.pack figure:target{outline:3px solid #008272;outline-offset:2px}
+.pack figure > a:hover{background:#fff4df}
+.pack figure > a img{display:block}

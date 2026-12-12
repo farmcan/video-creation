@@ -31,15 +31,6 @@ def render(garden,cast,family):
 <p class="note">Bro 1 和 Bro 2 是主角，其余是选角试稿。点开角色，看看真实物种给它的招牌动作。</p>
 <div class="tabs"><button data-group="all" aria-pressed="true">全家 · {len(cast)}</button><button data-group="duo">双主角</button><button data-group="crab">蟹朋友</button><button data-group="hermit">寄居蟹</button><button data-group="shrimp">虾邻居</button></div>
 <div class="portraits">{bios}</div></section>"""
-    labels=iter(re.findall(r'alt="([^"]+)"',(family.parent/'index.html').read_text())[1:])
-    stickers=''
-    for key,label,count in [('couple','情侣',4),('life','生活换装',20),('office','早期试稿',8)]:
-        cells=''
-        for idx in range(1,count+1):
-            src=family.parent/'stickers'/key/'source'/f'{idx:02}.svg'
-            image=base64.b64encode(src.read_bytes()).decode()
-            caption=h(next(labels))
-            cells+=f'<figure id="art-{key}-{idx:02}"><img alt="{caption}" loading="lazy" src="data:image/svg+xml;base64,{image}"><figcaption>{caption}</figcaption></figure>'
-        stickers+=f'<details class="pack"><summary>{label} · {count} 张</summary><div>{cells}</div></details>'
-    gallery=gallery.replace('</section>',f'<h3 id="stickers">静态表情 · 32 张</h3>{stickers}</section>')
+    from stickers import render_stickers
+    gallery=gallery.replace('</section>',render_stickers(family.parent/'stickers')+'</section>')
     return seeds,gallery

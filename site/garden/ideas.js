@@ -108,6 +108,13 @@
   });
  });
  all('.actor,.pack figure,.item,.reel[id]').forEach(card=>{
+  if(card.matches('figure[data-number]')){
+   const img=card.querySelector('img'), save=document.createElement('a');
+   save.download='Crabro-'+card.dataset.number+'-'+img.alt+'.png';
+   save.href=img.src;
+   save.setAttribute('aria-label','保存表情 · '+img.alt);
+   img.replaceWith(save);save.append(img);
+  }
   const target=card.matches('.actor')?card.querySelector(':scope > div'):card.querySelector('.links,.byline')||card;
   const name=card.querySelector('h4,h3,figcaption,summary b').textContent;
   drafts.set(card.id,()=>({bed:card.closest('.shelf')?.id||card.dataset.theme||'ip',stage:'灵感',title:'修改建议 · '+name,hook:'https://farmcan.pages.dev/creation/#'+card.id+'\n',next:''}));

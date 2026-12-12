@@ -1,5 +1,7 @@
 # Crabro 双蟹｜角色与静态表情
 
+[影像花园 · 100 张表情](https://farmcan.pages.dev/creation/#stickers) 新增摇人、篮球、健身、零卡各 16 张及情侣 4 张。[百张版](stickers/edition-100/) 只新增 68 张和 3 张留边修正版，其余 29 张沿用首版 PNG。网页展示与平台投稿分别记录。
+
 2026-12-12 选定情侣设定。后续以[双蟹母版](characters/duo.svg)为准。[打开离线图册](index.html)可看 32 张静态表情，另有 20 张生活篇无字版。
 
 ![双蟹与女生造型 A 至 D 对照](characters/compare.png)
