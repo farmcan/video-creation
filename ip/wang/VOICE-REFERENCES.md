@@ -2,7 +2,7 @@
 
 [头像与声音预览](voice-preview.html) · [结构化素材数据](voice-catalog.js)
 
-预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 23 位英雄和 7 张对应皮肤头像。勾选「只看最新一批」可单独试听新增原声。后续只收录有独立官方原声的台词，社区视频仅作传播参考。
+预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 28 位英雄和 9 张对应皮肤头像。「一两字」按去掉标点后的汉字数筛选，「最新收录」只显示最近一批。可收藏、连续播放，点「来源」查看台词出处与评论现场。后续只收录有独立官方原声的台词，社区视频仅作传播参考。
 
 观察日期 2026-12-11 至 2026-12-12。先收一开口能被玩家认出、已经有人接梗的短句。表内数据为公开页面或搜索快照的单条作品累计值，视频观看、弹幕、点赞和评论保留各自口径。
 
@@ -14,7 +14,7 @@
 
 ## 本地原声文件
 
-四批共 32 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
+五批共 38 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
 
 ### 第一批 · 2026-12-11
 
@@ -77,6 +77,21 @@
 | 赵云 · 苍天翔龙 | 枪如惊雷，照一身肝胆! | `audio/zhao-yun-thunder.wav` | 3.30 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497656148340.wav) | [作品 7,570 条评论](https://www.douyin.com/video/7646420548872457124)。台球视频下有人拿这句接梗，单条评论获 26 赞。 [赵云二创](https://www.douyin.com/video/7709071409020701376) |
 | 澜 · 鲨之猎刃 | “澜”，只是个代号 | `audio/lan-code-name.wav` | 2.14 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497548394827.wav) | [作品 716 条评论](https://www.douyin.com/video/7379125466701057343)。同一游泳视频下，两位观众分别回复「只是个代号」和「只是一个代号」。 |
 | 澜 · 鲨之猎刃 | 鲨鱼无需同伴 | `audio/lan-shark.mp3` | 1.66 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500166832071.mp3) | [作品 716 条评论](https://www.douyin.com/video/7379125466701057343)。同一视频下另有人复读这句，单条评论获 177 赞。 |
+
+### 第五批 · 2026-12-12
+
+这一批只选腾讯单独发布的一两个字，保留原文件。字数与时长分开看，宫本喊「阿通」就有 4 秒多。评论来自公开搜索快照，以下记录实际看到的用法。多人刷同一个词，不能据此认定在模仿某个英雄，也没有全站复读次数排行。
+
+| 英雄与版本 | 台词 | 本地文件 | 时长与腾讯来源 | 抖音评论与用法 |
+| --- | --- | --- | --- | --- |
+| 亚连 · 追忆之刃 | 起 | `audio/allain-rise.mp3` | 0.99 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20230619/16871576212022.mp3) | [倒计时起飞视频下有人单独回「起」。未见点名亚连。](https://www.douyin.com/video/7612655330207567147) [另一条起势视频下有人回复「起！」。](https://www.douyin.com/video/7703933704921871183) |
+| 白起 · 最终兵器 | 来 | `audio/bai-qi-come.wav` | 1.60 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496436391507.wav) | [王者找搭子的帖子里至少两位观众单独回复「来」。属于组队用语。](https://www.douyin.com/video/7681951220987369058) [另一条王者组队视频下有人回复「来」。](https://www.douyin.com/video/7687853915207784180) [第三条找搭子的作品中也有单字「来」。](https://www.douyin.com/video/7709717175775682918) |
+| 干将莫邪 · 久胜战神 | 剑来！ | `audio/ganjiang-sword.wav` | 1.32 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220408/16494012661991.wav) | [特效教程下多位观众连续刷「剑来」，属于跨作品同词。](https://www.douyin.com/video/7613434757976794852) [干将莫邪玩家也直接用「剑来！」作作品标题。](https://www.douyin.com/video/7709799840285734345) |
+| 苍 · 苍狼末裔 | 撤退！ | `audio/cang-retreat.mp3` | 0.91 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20241220/17346907914986.mp3) | [评论复读「开始撤退」并接「进攻」，该评论获赞 4,583 次。这条音频取自苍的回城语音。](https://www.douyin.com/video/7648624054476018931) [另一条王者找搭子视频下有人单独接「撤退」。](https://www.douyin.com/video/7711034145586100138) |
+| 宫本武藏 · 鬼剑武藏 | 阿通！！！！！！ | `audio/miyamoto-otsu.wav` | 4.18 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497494232910.wav) | [观众提议让阿通专克宫本，获赞约 2.4 万。属于角色梗，未核到集中复读单词。](https://www.douyin.com/video/7106029307297828136) [宫本故事评论下有多位观众喊阿通，或接自己找不到阿通的梗。](https://www.douyin.com/video/7650078106241355059) |
+| 西施 · 幻纱之灵 | 收到 | `audio/xishi-copy.wav` | 1.06 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496690925510.wav) | [王者排位视频下有「收到收到」的回复。](https://www.douyin.com/video/7711254049769305970) [辅助讨论下也有连续三个「收到」的回复，属于通用回话。](https://www.douyin.com/video/7709381887765534291) [王者玩家把突然响起的「收到」当成接话笑点，未指明英雄。](https://www.douyin.com/video/7629292797606310299) |
+
+四张精选封面沿用腾讯对应皮肤原图，来源与本地路径在 `voice-catalog.js` 的 `featured` 中。封面和头像一起保存在本地，公开仓库保留索引和显示用的波形数据。更新原声后，在有本地音频和 FFmpeg 的环境中运行 `python3 ip/wang/voice-waveforms.py`，每条生成 64 个波形柱高度。
 
 ## 已做三款角色的语音备选
 
