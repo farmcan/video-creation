@@ -11,7 +11,9 @@
 
 ## 本地原声文件
 
-已于 2026-12-11 保存 7 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频，文件保留下载时的编码和内容。均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
+两批共 16 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
+
+### 第一批 · 2026-12-11
 
 | 英雄与版本 | 台词 | 本地文件 | 时长与来源 |
 | --- | --- | --- | --- |
@@ -24,6 +26,22 @@
 | 百里玄策 · 白虎志 | 白虎听命！ | `audio/xuance-white-tiger-awaits-orders.wav` | 2.22 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497583518306.wav) |
 
 孙策「防守一波／放手一搏」保留玩家二创链接。现有来源未核到独立原声文件。
+
+### 第二批 · 2026-12-12
+
+9 条、8 位英雄。作品互动是选句参考，数字为所链接作品的累计量。
+
+| 英雄与版本 | 台词 | 本地文件与原声 | 传播参考 |
+| --- | --- | --- | --- |
+| 孙尚香 · 千金重弩 | 大小姐驾到！统统闪开！ | `audio/sun-shangxiang-make-way.wav` · 2.91 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497736119448.wav) | 这句衍生出「大小姐」称呼。B 站标题引用这句的语音合集约 5.2 万播放，2026 年 11 月仍有人拿来做 COS。 [称呼来源](https://game.xiaomi.com/viewpoint/1359077112_1646898063408_9) · [语音视频](https://www.bilibili.com/video/av48520034/) · [近期 COS](https://www.douyin.com/video/7711320397635615336) |
+| 鲁班七号 · 机关造物 | 鲁班大师，智商250，膜拜。记得膜拜！ | `audio/luban-no7-iq-250.wav` · 5.53 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220408/16493986652491.wav) | 常被当成鲁班七号自报智商，早期同人也直接引用。 [梗的用法](https://www.sohu.com/a/404813906_120099900) · [同人例子](https://wap.jjwxc.net/book2/3141773/3) |
+| 李白 · 青莲剑仙 | 大河之剑天上来！ | `audio/li-bai-sword-from-heaven.wav` · 2.31 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220411/16496561406679.wav) | B 站以这句做副标题的李白同人曲，约 15.3 万播放、477 条评论。另一条抖音李白皮肤 CG 视频约 2.0 万赞、497 评论，评论区有人复读。 [同人曲](https://www.bilibili.com/video/BV1ou9NYSEhr/) · [接梗评论](https://www.douyin.com/video/7479626900067880255) |
+| 宫本武藏 · 剑圣 | 无敌的我，又迷路了！ | `audio/miyamoto-lost-again.mp3` · 3.03 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220609/16547765865395.mp3) | 早期流行语盘点已收录，2026 年 11 月抖音仍有人作话题标签。 [流行语盘点](https://www.sohu.com/a/117706346_115729) · [近期用梗](https://www.douyin.com/video/7709134719817153512) |
+| 宫本武藏 · 剑圣 | 天下无双！ | `audio/miyamoto-unrivaled.mp3` · 3.30 秒 · [大厅原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220609/16547758929927.mp3) | 玩家曾在小兵击杀英雄的镜头刷这句，调侃宫本的「超级兵」外号。官网另有同文案的超神音频，本地收的是大厅版。 [社区用法](https://moegirl.icu/王者荣耀/梗相关) |
+| 钟馗 · 虚灵城判 | 垃圾，就该呆在垃圾桶里。 | `audio/zhong-kui-trash-can.mp3` · 3.96 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250826/17561981351840.mp3) | 同名台词视频约 2.6 万播放。同角色的「勾了个爹」对局二创约 690 万播放、1441 条评论。 [台词视频](https://www.bilibili.com/video/BV1BU4y1P7hQ/) · [对局二创](https://www.bilibili.com/list/405370021?bvid=BV1fV4y167jc&oid=869004598) |
+| 澜 · 鲨之猎刃 | 小鬼别怕，我在这儿。 | `audio/lan-dont-be-afraid.mp3` · 1.66 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500168444661.mp3) | 本句是澜遇见蔡文姬的局内彩蛋，有同名角色混剪。角色 CG 预告页面约 78.4 万播放、1730 条评论。 [同名混剪](https://www.bilibili.com/video/BV1Yr4y1y7zd/) · [角色官宣预告](https://www.bilibili.com/video/BV1qv41167ST/) |
+| 孙悟空 · 至尊宝 | 爱一个人需要理由吗？不需要吗？需要吗？ | `audio/sun-wukong-joker-need-a-reason.wav` · 4.93 秒 · [游戏原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497472306251.wav) | 《大话西游》经典对白，游戏皮肤自带版本。 [电影台词二创](https://www.bilibili.com/video/BV1Pz4y1d76s/) · [游戏皮肤语音合辑](https://www.bilibili.com/video/av15584861/) |
+| 吕布 · 天魔缭乱 | 从此刻开始，战场，由我一人主宰 | `audio/lu-bu-soul-slayer-rule-the-battlefield.mp3` · 7.71 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497731981441.mp3) | 同皮肤 B 站语音合集约 4.2 万播放，单句互动量未核到。 [同皮肤语音合集](https://www.bilibili.com/video/BV1WE411P7ST/) |
 
 ## 已做三款角色的语音备选
 
