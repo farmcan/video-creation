@@ -2,7 +2,7 @@
 
 [头像与声音预览](voice-preview.html) · [结构化素材数据](voice-catalog.js)
 
-预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。已保存 19 位英雄头像和 6 张对应皮肤头像。孙策可通过头像找到二创出处。
+预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 18 位英雄和 6 张对应皮肤头像。后续只收录有独立官方原声的台词，社区视频仅作传播参考。
 
 观察日期 2026-12-11。先收一开口能被玩家认出、已经有人接梗的短句。表内数据为公开页面或搜索快照的单条作品累计值，视频观看、弹幕、点赞和评论保留各自口径。
 
@@ -11,7 +11,6 @@
 | **Show time!** | 马可波罗 → 远游之枪。语音鉴赏库找到同名单句，点击后看到播放高亮。 [单句试听库](https://tool.yule.best/hok-voices) · [抖音语音收录](https://www.douyin.com/video/6953397512405372195) | 一条马可配合达摩的抖音作品快照约 5.5 万点赞、543 评论，评论区有人直接接 Show time。互动量属于整条视频。 [接梗视频](https://www.douyin.com/video/7648631525907900913) |
 | **以雷霆击碎黑暗** | 司空震。配音演员高全胜本人演绎的标题是「以雷霆击碎黑暗」。试听库的「雷霆之王」卡片写「用雷霆，击碎黑暗」。 [配音演员原帖](https://www.bilibili.com/video/BV1Vr4y1r7hd/) · [游戏语音鉴赏](https://tool.yule.best/hok-voices) | 同标题 B 站二创快照 123.4 万播放、2542 弹幕、7.9 万赞。12 月上旬仍搜到以这句命名的抖音作品，近期评论量未核。 [高互动二创](https://www.bilibili.com/video/BV1Vv411J7c9/) · [近期用梗](https://www.douyin.com/video/7716748166301125030) |
 | **我，就是太阳／我，即是黑夜** | 李信 → 一念神魔。语音鉴赏库有两句各自独立的试听卡。 [单句试听库](https://tool.yule.best/hok-voices) | 抖音光暗对照剪辑快照约 12.4 万点赞、8867 评论。 [原声对照视频](https://www.douyin.com/video/6994687448592813319) |
-| **防守一波／放手一搏** | 孙策开船梗。试听参考选铁根的社区二创，适合看两个人怎样用同音接出反差。 [铁根代表作](https://www.bilibili.com/list/405370021?bvid=BV16o4y1c7ZT&oid=400971248) | B 站作者索引显示约 384.3 万累计播放。评论口径未核。 [带播放数的作者索引](https://www.bilibili.com/list/405370021?bvid=BV1RV4y1k7bi&oid=868298844) |
 
 ## 本地原声文件
 
@@ -28,8 +27,6 @@
 | 妲己 · 魅力之狐 | 请尽情吩咐妲己，主人。 | `audio/daji-please-command-me.wav` | 4.10 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497297006650.wav) |
 | 安琪拉 · 心灵骇客 | 给你点颜色看看~ | `audio/angela-mind-hacker-color.wav` | 3.27 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497575609427.wav) |
 | 百里玄策 · 白虎志 | 白虎听命！ | `audio/xuance-white-tiger-awaits-orders.wav` | 2.22 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497583518306.wav) |
-
-孙策「防守一波／放手一搏」保留玩家二创链接。现有来源未核到独立原声文件。
 
 ### 第二批 · 2026-12-12
 

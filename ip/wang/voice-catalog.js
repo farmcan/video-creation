@@ -759,24 +759,6 @@ globalThis.wangVoiceCatalog = {
           }
         }
       ]
-    },
-    {
-      "id": 510,
-      "name": "孙策",
-      "avatar": {
-        "path": "avatars/510.jpg",
-        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/510.jpg",
-        "width": 90,
-        "height": 90
-      },
-      "variants": [],
-      "communityReferences": [
-        {
-          "text": "防守一波／放手一搏",
-          "url": "https://www.bilibili.com/list/405370021?bvid=BV16o4y1c7ZT&oid=400971248",
-          "note": "玩家二创，尚未核到独立官方原声。"
-        }
-      ]
     }
   ]
 };

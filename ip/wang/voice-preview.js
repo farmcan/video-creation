@@ -110,7 +110,7 @@ function renderClip(hero, variant, clip) {
   return row;
 }
 
-function renderHero(hero, variants, references) {
+function renderHero(hero, variants) {
   const card = element("article", "card");
   const title = element("div", "hero");
   title.append(portrait(hero.avatar, `${hero.name}头像`), element("h2", "", hero.name));
@@ -125,11 +125,6 @@ function renderHero(hero, variants, references) {
     card.append(group);
   }
 
-  for (const reference of references) {
-    const context = element("p", "community");
-    context.append(link(reference.text, reference.url), document.createTextNode(` · ${reference.note}`));
-    card.append(context);
-  }
   return card;
 }
 
@@ -149,10 +144,8 @@ function render() {
       ...variant,
       clips: variant.clips.filter((clip) => nameMatches || matches(variant.name, clip.text)),
     })).filter((variant) => variant.clips.length);
-    const references = (hero.communityReferences ?? []).filter((reference) =>
-      nameMatches || matches(reference.text));
-    if (variants.length || references.length) {
-      visible.push(renderHero(hero, variants, references));
+    if (variants.length) {
+      visible.push(renderHero(hero, variants));
       visibleClips += variants.reduce((sum, variant) => sum + variant.clips.length, 0);
     }
   }
