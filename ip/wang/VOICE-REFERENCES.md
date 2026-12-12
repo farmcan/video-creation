@@ -2,9 +2,9 @@
 
 [头像与声音预览](voice-preview.html) · [结构化素材数据](voice-catalog.js)
 
-预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 18 位英雄和 6 张对应皮肤头像。后续只收录有独立官方原声的台词，社区视频仅作传播参考。
+预览可以直接打开本地 HTML，按英雄、皮肤、台词或别名搜索，点「试听」播放。素材按英雄 ID、皮肤与原声组织，数据保存本地路径和腾讯直链。预览收录 23 位英雄和 7 张对应皮肤头像。勾选「只看最新一批」可单独试听新增原声。后续只收录有独立官方原声的台词，社区视频仅作传播参考。
 
-观察日期 2026-12-11。先收一开口能被玩家认出、已经有人接梗的短句。表内数据为公开页面或搜索快照的单条作品累计值，视频观看、弹幕、点赞和评论保留各自口径。
+观察日期 2026-12-11 至 2026-12-12。先收一开口能被玩家认出、已经有人接梗的短句。表内数据为公开页面或搜索快照的单条作品累计值，视频观看、弹幕、点赞和评论保留各自口径。
 
 | 短句 | 对应版本与可听来源 | 传播证据 |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 
 ## 本地原声文件
 
-三批共 24 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
+四批共 32 条[腾讯官方语音鉴赏](https://pvp.qq.com/ip/voice.html)的独立音频。文件按原格式保存，均通过完整解码和非静音检查。路径相对本目录，音频保留在本机，Git 中保存文件索引和官方单句链接。
 
 ### 第一批 · 2026-12-11
 
@@ -62,6 +62,21 @@
 | 吕布 · 无双之魔 | 我的貂蝉在哪里？ | `audio/lu-bu-where-is-diao-chan.wav` | 3.03 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497680039709.wav) |
 | 狂铁 · 战车意志 | 迄今所有人生都大写着失败，但不妨碍我继续向前 | `audio/kuang-tie-keep-going.wav` | 6.02 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220409/16494884807533.wav) |
 | 夏侯惇 · 不羁之风 | 独眼是男人的浪漫！ | `audio/xiahou-dun-one-eye-romance.wav` | 2.82 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220413/16498156614280.wav) |
+
+### 第四批 · 2026-12-12
+
+新增 8 条，覆盖 6 位英雄。先听铠、蚩奼和典韦的短句。表中评论数取自抖音单条作品的公开快照，复读情况依据可见评论，跨作品引用同一句时保留不同来源。铠与蚩奼共用一条对局样本，澜的两句也来自同一条游泳视频的评论区。
+
+| 英雄与版本 | 台词 | 本地文件 | 时长与来源 | 抖音作品及可见复读 |
+| --- | --- | --- | --- | --- |
+| 铠 · 东海龙王·敖光 | 欺人太甚！ | `audio/kai-ao-guang-enough.mp3` | 2.56 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20260506/17780572448856.mp3) | [作品 3,136 条评论](https://www.douyin.com/video/7641806057790828864)。另一条皮肤视频下有两位观众跟喊，其中一位反问谁敢欺负他。 [皮肤视频评论](https://www.douyin.com/video/7633317520799255859) |
+| 铠 · 破灭刃锋 | 以绝望挥剑，着逝者为铠 | `audio/kai-despair.wav` | 4.65 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497694615001.wav) | [作品 7,907 条评论](https://www.douyin.com/video/7617645126282984101)。取技能版。另有观众在被包围的场景里接前半句。 [接梗现场](https://www.douyin.com/video/7704027451245216975) |
+| 蚩奼 · 五兵之主 | 我要生气了！ | `audio/chicha-getting-mad.mp3` | 2.44 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250922/17585349235514.mp3) | [作品 3,136 条评论](https://www.douyin.com/video/7641806057790828864)。网友常把它和铠的「欺人太甚」配成对话，也写作「我要生气啦」。 [标题变体](https://www.douyin.com/video/7642292366682572773) |
+| 典韦 · 狂战士 | 彻底疯狂！ | `audio/dian-wei-madness.wav` | 2.86 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497737403363.wav) | [作品 5,486 条评论](https://www.douyin.com/video/7172400355240660232)。在英雄盘点和典韦视频下都能见到四字回复。 [接梗现场](https://www.douyin.com/video/7486361965447712060) · [英雄盘点](https://www.douyin.com/video/7711257025518241481) · [四字回复](https://www.douyin.com/video/7681524968353600363) |
+| 瑶 · 鹿灵守心 | 阿瑶为你痛哭~ | `audio/yao-cry-for-you.wav` | 1.93 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220408/16494192671274.wav) | [作品 2,271 条评论](https://www.douyin.com/video/7384313751635266856)。复述台词的单条评论获 2,890 赞。 [同名二创](https://www.douyin.com/video/7238465064817200443) |
+| 赵云 · 苍天翔龙 | 枪如惊雷，照一身肝胆! | `audio/zhao-yun-thunder.wav` | 3.30 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497656148340.wav) | [作品 7,570 条评论](https://www.douyin.com/video/7646420548872457124)。台球视频下有人拿这句接梗，单条评论获 26 赞。 [赵云二创](https://www.douyin.com/video/7709071409020701376) |
+| 澜 · 鲨之猎刃 | “澜”，只是个代号 | `audio/lan-code-name.wav` | 2.14 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497548394827.wav) | [作品 716 条评论](https://www.douyin.com/video/7379125466701057343)。同一游泳视频下，两位观众分别回复「只是个代号」和「只是一个代号」。 |
+| 澜 · 鲨之猎刃 | 鲨鱼无需同伴 | `audio/lan-shark.mp3` | 1.66 秒 · [原声](https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500166832071.mp3) | [作品 716 条评论](https://www.douyin.com/video/7379125466701057343)。同一视频下另有人复读这句，单条评论获 177 赞。 |
 
 ## 已做三款角色的语音备选
 

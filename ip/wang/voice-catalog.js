@@ -4,6 +4,304 @@ globalThis.wangVoiceCatalog = {
   "officialCatalogUrl": "https://pvp.qq.com/ip/voice.html",
   "heroes": [
     {
+      "id": 193,
+      "name": "铠",
+      "avatar": {
+        "path": "avatars/193.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/193.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "东海龙王·敖光",
+          "clips": [
+            {
+              "id": "kai-ao-guang-enough",
+              "text": "欺人太甚！",
+              "trigger": "技能语音3-1-1",
+              "path": "audio/kai-ao-guang-enough.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20260506/17780572448856.mp3",
+              "durationSeconds": 2.56,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7641806057790828864",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 3136,
+                  "note": "观众把铠的「欺人太甚」和蚩奼的「我要生气了」接成一组，调侃两人都委屈。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7633317520799255859",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 46,
+                  "note": "至少两条评论复读「欺人太甚」，有人接「谁敢欺你啊」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7681568594464307691",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 135,
+                  "note": "观众用这句调侃变身后追着对手的反差。"
+                }
+              ]
+            }
+          ],
+          "avatar": {
+            "path": "avatars/193-ao-guang.jpg",
+            "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/images/image/20260506/17780546337314.jpg",
+            "width": 82,
+            "height": 82
+          }
+        },
+        {
+          "name": "破灭刃锋",
+          "clips": [
+            {
+              "id": "kai-despair",
+              "text": "以绝望挥剑，着逝者为铠",
+              "trigger": "技能语音",
+              "path": "audio/kai-despair.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497694615001.wav",
+              "durationSeconds": 4.65,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7617645126282984101",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 7907,
+                  "note": "作品标题引用「以绝望挥剑」，收录同句的技能版。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7641806057790828864",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 3136,
+                  "note": "评论用「以绝望挥剑」回敬蚩奼的「生气」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7704027451245216975",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "另一位观众也在被包围的情境引用前半句。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "凯",
+        "铠爹",
+        "凯爹"
+      ]
+    },
+    {
+      "id": 172,
+      "name": "蚩奼",
+      "avatar": {
+        "path": "avatars/172.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/172/172.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "五兵之主",
+          "clips": [
+            {
+              "id": "chicha-getting-mad",
+              "text": "我要生气了！",
+              "trigger": "附近某英雄死亡触发",
+              "path": "audio/chicha-getting-mad.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20250922/17585349235514.mp3",
+              "durationSeconds": 2.44,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7641806057790828864",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 3136,
+                  "note": "观众把铠的「欺人太甚」和蚩奼的「我要生气了」接成一组，调侃两人都委屈。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7642292366682572773",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 3253,
+                  "note": "二创标题常写「我要生气啦」，官方文字是「我要生气了」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7643376708775749513",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "有观众用「欺人太甚」接对面的「生气」。"
+                }
+              ],
+              "aliases": [
+                "我要生气啦"
+              ]
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "蚩姹",
+        "蚩咤"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "典韦",
+      "avatar": {
+        "path": "avatars/129.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/129.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "狂战士",
+          "clips": [
+            {
+              "id": "dian-wei-madness",
+              "text": "彻底疯狂！",
+              "trigger": "技能语音1",
+              "path": "audio/dian-wei-madness.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497737403363.wav",
+              "durationSeconds": 2.86,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7172400355240660232",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 5486,
+                  "note": "典韦二创在标题用了这句。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7486361965447712060",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 454,
+                  "note": "空空儿教学的评论区也有人拿典韦接这句。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7711257025518241481",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "观众在开大招盘点里直接回复「典韦，彻底疯狂」。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7681524968353600363",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 3,
+                  "note": "另一条典韦作品下有单独的四字回复。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 505,
+      "name": "瑶",
+      "avatar": {
+        "path": "avatars/505.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/505.jpg",
+        "width": 90,
+        "height": 90
+      },
+      "variants": [
+        {
+          "name": "鹿灵守心",
+          "clips": [
+            {
+              "id": "yao-cry-for-you",
+              "text": "阿瑶为你痛哭~",
+              "trigger": "功能语音",
+              "path": "audio/yao-cry-for-you.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220408/16494192671274.wav",
+              "durationSeconds": 1.93,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7384313751635266856",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 2271,
+                  "commentLikes": 2890,
+                  "note": "评论引用完整台词，该条评论的快照获赞 2890 次。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7238465064817200443",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 49,
+                  "note": "另一作者直接用这句做标题。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "瑶妹",
+        "瑶瑶公主"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "赵云",
+      "avatar": {
+        "path": "avatars/107.jpg",
+        "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/107.jpg",
+        "width": 100,
+        "height": 100
+      },
+      "variants": [
+        {
+          "name": "苍天翔龙",
+          "clips": [
+            {
+              "id": "zhao-yun-thunder",
+              "text": "枪如惊雷，照一身肝胆!",
+              "trigger": "大厅语音2",
+              "path": "audio/zhao-yun-thunder.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497656148340.wav",
+              "durationSeconds": 3.3,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7646420548872457124",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 7570,
+                  "commentLikes": 26,
+                  "note": "台球视频评论区有观众复读整句，该评论获赞 26 次。"
+                },
+                {
+                  "url": "https://www.douyin.com/video/7709071409020701376",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "note": "赵云二创直接以这句为标题。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "赵子龙"
+      ]
+    },
+    {
       "id": 178,
       "name": "杨戬",
       "avatar": {
@@ -723,6 +1021,46 @@ globalThis.wangVoiceCatalog = {
               "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500168444661.mp3",
               "durationSeconds": 1.66,
               "savedOn": "2026-12-12"
+            },
+            {
+              "id": "lan-code-name",
+              "text": "“澜”，只是个代号",
+              "trigger": "移动语音1",
+              "path": "audio/lan-code-name.wav",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220412/16497548394827.wav",
+              "durationSeconds": 2.14,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7379125466701057343",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 716,
+                  "note": "KPL 运动会游泳视频下有多位观众接「澜，只是个代号」及「只是一个代号」。"
+                }
+              ],
+              "aliases": [
+                "澜只是一个代号"
+              ]
+            },
+            {
+              "id": "lan-shark",
+              "text": "鲨鱼无需同伴",
+              "trigger": "大厅语音4",
+              "path": "audio/lan-shark.mp3",
+              "source": "https://game.gtimg.cn/images/yxzj/zlkdatasys/audios/audio/20220415/16500166832071.mp3",
+              "durationSeconds": 1.66,
+              "savedOn": "2026-12-12",
+              "evidence": [
+                {
+                  "url": "https://www.douyin.com/video/7379125466701057343",
+                  "platform": "抖音",
+                  "observedOn": "2026-12-12",
+                  "comments": 716,
+                  "commentLikes": 177,
+                  "note": "游泳视频下有独立的「鲨鱼无需同伴」回复，评论快照获赞 177 次。"
+                }
+              ]
             }
           ]
         }
@@ -760,5 +1098,15 @@ globalThis.wangVoiceCatalog = {
         }
       ]
     }
+  ],
+  "latestClipIds": [
+    "kai-ao-guang-enough",
+    "kai-despair",
+    "chicha-getting-mad",
+    "dian-wei-madness",
+    "yao-cry-for-you",
+    "zhao-yun-thunder",
+    "lan-code-name",
+    "lan-shark"
   ]
 };
