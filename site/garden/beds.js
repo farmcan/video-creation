@@ -3,7 +3,7 @@
   if (!root) return;
   const find = (q, node = document) => node.querySelector(q);
   const many = (q, node = document) => Array.from(node.querySelectorAll(q));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const paused = ()=>document.documentElement.classList.contains('paused');
   const stages = ['灵感', '试稿', '作品', '研究'];
   // Each variety has a shadow, middle, highlight and a contrasting pollen colour.
   const varieties = {
@@ -116,7 +116,7 @@
   }
   function openCard(entry) {
     const {card,seed} = entry;
-    if (seed) find('#commonIdeas')?.click();
+    if (seed) {location.hash=card.id;return}
     const details = find('details',card);
     if (details) details.open=true;
     card.tabIndex=-1;
@@ -176,8 +176,8 @@
       if (reveal) {
         const x = b.getBoundingClientRect().left - strip.getBoundingClientRect().left;
         const target = x + (b.clientWidth-strip.clientWidth)/2;
-        strip.scrollBy({left:target,behavior:reduced.matches?'instant':'smooth'});
-        if (!reduced.matches && b.animate) {
+        strip.scrollBy({left:target,behavior:paused()?'instant':'smooth'});
+        if (!paused() && b.animate) {
           find('.bf-floret',b).animate([
             {transform:'scale(.64,.93) rotate(-8deg)'},{transform:'scale(1.19) rotate(7deg)',offset:.58},{transform:'scale(1)'}
           ],{duration:510,easing:'ease-out'});

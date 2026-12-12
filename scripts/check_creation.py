@@ -3,6 +3,7 @@ import hashlib,json
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse,unquote
+from stickers import render_stickers
 out=Path(__file__).resolve().parents[1]/'dist'
 expected={'index.html','ai-music/index.html','style.css','favicon.svg'}
 manifest=json.loads((out/'build-manifest.json').read_text())
@@ -13,13 +14,20 @@ class Check(HTMLParser):
         super().__init__()
         self.ids=set()
         self.urls=[]
+        self.pngs=[]
     def handle_starttag(self,tag,attrs):
         for k,v in attrs:
             if k=='id':
                 assert v not in self.ids,v
                 self.ids.add(v)
             if k in ('src','href'):
+                if tag=='img' and k=='src' and v.startswith('data:image/png;base64,'):
+                    self.pngs.append(hashlib.sha256(v.encode()).digest())
+                    continue
                 self.urls.append(v)
+approved=Check()
+approved.feed(render_stickers(out.parent/'ip/crabro/stickers'))
+assert len(set(approved.pngs))==len(approved.pngs)==100
 for item in expected:
     f=out/item
     assert not f.is_symlink() and hashlib.sha256(f.read_bytes()).hexdigest()==manifest['files'][item]
@@ -28,8 +36,11 @@ for item in expected:
         assert marker not in t,(f,marker)
     if item.endswith('html'):
         parser=Check();parser.feed(t)
+        assert parser.pngs==(approved.pngs if item=='index.html' else []), 'Unexpected embedded sticker data'
         if item=='index.html':
-            assert t.count('class="plot"')==6 and t.count('class="item"')>=24
+            assert t.count('class="plot"')==6 and t.count('class="item"')>=26
+            assert {'island','catalog','aquarium','screen','seeds','cast','stickers'} <= parser.ids
+            assert not {'entry-costume','entry-rig','files'}.intersection(parser.ids)
             assert t.count('class="actor"')>=18 and t.count('class="startFrom"')>=20
         for url in parser.urls:
             u=urlparse(url)
@@ -39,7 +50,7 @@ for item in expected:
                 assert svg.startswith('<svg') and all(x not in svg.lower() for x in ('<script','href=','onload=','file://','/users/'))
                 continue
             if u.scheme:
-                assert u.scheme=='https',url
+                assert u.scheme=='https',url[:64]
                 continue
             if not u.path:
                 assert u.fragment in parser.ids,(f,url)

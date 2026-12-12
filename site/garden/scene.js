@@ -3,7 +3,7 @@ import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 
 // Botanical models in local XY, the camera looks down -Z.
 function garden(){
-const el=document.querySelector('#meadow'),canvas=el.querySelector('canvas');
+const el=document.querySelector('#bouquets'),canvas=el.querySelector('canvas');
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-9,9,4,-4,0.1,70);
 cam.position.z=24;
@@ -113,6 +113,7 @@ const controls=[...el.querySelectorAll('.plot')];
 let hover=-1,px=0,py=0,active=true,small=false,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let width,height,wx,wy;
 function resize(){
+ if(!el.clientWidth||!el.clientHeight)return;
  width=el.clientWidth;height=el.clientHeight;small=width<740;
  renderer.setPixelRatio(Math.min(1.8,window.devicePixelRatio||1));renderer.setSize(width,height,false);
  wx=small?9.3:18.6;wy=wx*height/width;
@@ -127,7 +128,7 @@ function resize(){
 }
 const obs=new ResizeObserver(resize);obs.observe(el);
 el.addEventListener('pointermove',e=>{
- const rect=el.getBoundingClientRect();px=(e.clientX-rect.left)/width-.5;py=(e.clientY-rect.top)/height-.5
+ const rect=el.getBoundingClientRect();if(still)return;px=(e.clientX-rect.left)/width-.5;py=(e.clientY-rect.top)/height-.5
 });
 el.onpointerleave=()=>{px=py=0};
 controls.forEach((b,i)=>{b.onpointerenter=b.onfocus=()=>hover=i;b.onpointerleave=b.onblur=()=>hover=-1});
@@ -144,12 +145,21 @@ function draw(t){
  renderer.render(scene,cam)
 }
 function animate(t){
- if(active&&!document.hidden&&t-last>32){last=t;draw(still?0:t)}
+ if(active&&!still&&!document.hidden&&t-last>32){last=t;draw(t)}
  requestAnimationFrame(animate)
 }
 new IntersectionObserver(entries=>active=entries[0].isIntersecting).observe(el);
 resize();el.classList.add('ready');requestAnimationFrame(animate);
-document.querySelector('#wind').onclick=e=>{still=!still; e.currentTarget.textContent=still?'开启微风':'暂停微风';if(still)px=py=0};
-if(still)document.querySelector('#wind').textContent='开启微风'
+const watch=()=>{still=document.documentElement.classList.contains('paused');if(still){px=py=0;if(active&&width)draw(0)}};
+new MutationObserver(watch).observe(document.documentElement,{attributes:true,attributeFilter:['class']});watch()
 }
-try {garden()}catch(e){document.querySelector('#wind').hidden=true;console.warn('Static view',e)}
+import {visitors} from './visitors.js';
+try{visitors(document.querySelector('#meadow'))}catch(e){console.warn('Static map',e)}
+let initialized=false;
+const gardens=new IntersectionObserver(entries=>{
+ if(!initialized&&entries[0].isIntersecting){
+   initialized=true;gardens.disconnect();
+   try{garden()}catch(e){console.warn('Static bouquet',e)}
+ }
+});
+gardens.observe(document.querySelector('#bouquets'));

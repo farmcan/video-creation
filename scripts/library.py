@@ -3,10 +3,20 @@ from pathlib import Path
 import argparse, json, os
 from html import escape
 from collections import Counter, defaultdict
-from garden import garden, ROOT, ART, render_site
+from copy import deepcopy
+from garden import garden as public_garden, ROOT, ART, render_site
 from media_snapshot import entries, selected, HOME, EXTERNAL_BY_PROJECT, DOORBELL, excluded
 
 DEST=ROOT/'local/library'
+# Private drafts stay out of the public catalog, even when both pages are built in one process.
+garden=deepcopy(public_garden)
+private_projects={
+    'film':['costume','变装短片','本机试稿','对照不同版本的镜头、服装细节和转场，打开试片再看评审记录。'],
+    'study':['rig','角色绑定与动作','本机研究','从表情、模型、贴图到行走和跳跃动作，按原始素材包查看。'],
+}
+for bed in garden['beds']:
+    if bed['id'] in private_projects:
+        bed['items'].append(private_projects[bed['id']])
 # Slug -> primary paths and legacy prefixes. Longest prefix wins.
 routes={
 'crabro':['ip/crabro','local/crab-atlas/','local/vault/crabro','ip-design/EXTENSION','local/crab-atlas/crabro/','scripts/check_crabro.py'],
@@ -21,10 +31,11 @@ routes={
 'sixers':['projects/76ers','local/vault/76ers'],
 'matchup':[],'mini':['local/lebron-mini'],'tree':['local/james-christmas'],
 'yuan':['projects/hok-'],'wang':['ip/wang','local/ip/wang','xiaoying/wangzhe/README'],
-'xiaoqiao':['xiaoying/wangzhe/xiaoqiao'],'gongsun':['xiaoying/wangzhe/gongsunli','local/gongsunli'],
-'atlas':['local/crab-atlas/index.html','local/crab-atlas/work/'],'web':['site/garden','research/garden','local/legacy-dist'],
+'xiaoqiao':['xiaoying/wangzhe/xiaoqiao'],'gongsun':['xiaoying/wangzhe/gongsunli','local/gongsunli','local/vault/gongsunli-eye/'],
+'atlas':['local/crab-atlas/index.html','local/crab-atlas/work/'],'web':['site/garden','local/vault/garden/','research/garden','local/legacy-dist'],
 'sounds':['local/nba','assets/memes/','docs/nba'],
 'research':['research/','projects/sources','local/douyin-'],
+'costume':['local/vault/xhs-tail-20261212/'],'rig':['local/rig-research/'],
 'archive':['README.md','AGENTS.md','LICENSE','.gitignore','local/README.md','projects/README.md','local/ip-design-status','docs/archive','docs/storage','scripts/media','scripts/library','site/library','scripts/garden','site/index','projects/garden'],
 'make':['docs/','scripts/','ip-design/README','site/'],
 'publish':['scripts/cinema.py','docs/video-release','research/publishing'],
@@ -45,6 +56,8 @@ AT='local/crab-atlas/'
 GUEST='external/'+DOORBELL.relative_to(HOME).as_posix()+'/'
 NJ='local/vault/76ers-fast-break-meme/source/2026-12-08/sixers-runners/'
 quick={
+'costume':[('第九版试片','local/vault/xhs-tail-20261212/work/v009/final.mp4'),('评审记录','local/vault/xhs-tail-20261212/work/v009/REVIEW.md')],
+'rig':[('许可说明','local/rig-research/LICENSE.txt')],
 'crabro':[('螃蟹主页',AT+'crabro/index.html'),('静态图册','ip/crabro/index.html'),('情侣合照','ip/crabro/characters/duo.svg')],
 'family':[('原型与角色',AT+'family/index.html'),('新朋友',AT+'family/reef.png'),('合照',AT+'family/lineup.png'),('扩展规则','ip/crabro/family/README.md')],
 'holiday':[('表情与方案',AT+'holiday/index.html')],'sports':[('梗与参考',AT+'sport/index.html')],
@@ -165,7 +178,7 @@ def make(snapshot):
     main=DEST/'index.html'
     if main.resolve()!=main:
         raise ValueError('Local catalog must not be symlinked')
-    page=render_site(fields,links,template)
+    page=render_site(fields,links,template,local_garden=garden)
     catalog(index,folder,snapshot)
     main.write_text(page)
     print(snapshot,len(records),'paths',len(seen),'unique',sum(r[3] for r in index),'bytes',counts)

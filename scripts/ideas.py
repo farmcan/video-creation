@@ -27,7 +27,7 @@ def render(garden,cast,family):
 <b>{h(r['name'])}</b><small>{h(r['species'])}</small><span>「{h(r['joke'])}」</span></summary>
 <div><a href="{h(r['taxonomy'])}" target="_blank" rel="noopener"><i>{h(r['scientific'])} ↗</i></a>
 <p>{h(r['shape'])}</p><b>{h(r['persona'])}</b><p>{h(r['scene'])}</p><a href="{h(r['source'])}" target="_blank" rel="noopener">查看物种资料 ↗</a></div></details>"""
-    gallery=f"""<section id="cast" class="page"><div class="overline">03　/　CRABRO</div><h2>潮池里的邻居</h2>
+    gallery=f"""<section id="cast" class="page"><div class="overline">03　/　CRABRO</div><h2>潮池里的邻居</h2><div class="links"><a href="#aquarium">← 潜入水族馆</a><a href="#stickers">看表情册 ↓</a></div>
 <p class="note">Bro 1 和 Bro 2 是主角，其余是选角试稿。点开角色，看看真实物种给它的招牌动作。</p>
 <div class="tabs"><button data-group="all" aria-pressed="true">全家 · {len(cast)}</button><button data-group="duo">双主角</button><button data-group="crab">蟹朋友</button><button data-group="hermit">寄居蟹</button><button data-group="shrimp">虾邻居</button></div>
 <div class="portraits">{bios}</div></section>"""

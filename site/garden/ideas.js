@@ -46,6 +46,9 @@
  }
  async function openMine(origin='mine'){
    if(typeof origin!=='string')origin='mine';
+   if(origin.startsWith('write-')&&!location.hash.startsWith('#write-')&&location.hash!=='#mine')
+    history.pushState(null,'','#mine');
+   switchRoom('seeds');
    clearPrivate();mine=true;bank.hidden=true;locked.hidden=true;reset();
    $('#personal').setAttribute('aria-pressed','true');$('#commonIdeas').setAttribute('aria-pressed','false');
    if(location.hash!=='#mine')history.replaceState(null,'','#mine');
@@ -107,7 +110,7 @@
    catch{prompt('复制这条灵感',v)}
   });
  });
- all('.actor,.pack figure,.item,.reel[id]').forEach(card=>{
+ all('.actor,.pack figure,.item:not([data-local]),.reel[id]').forEach(card=>{
   if(card.matches('figure[data-number]')){
    const img=card.querySelector('img'), save=document.createElement('a');
    save.download='Crabro-'+card.dataset.number+'-'+img.alt+'.png';
@@ -139,6 +142,7 @@
   if(id==='mine'){openMine();return}
   if(id.startsWith('write-')){start(id.slice(6));return}
   if(mine)common();
+  if(id==='stickers'){document.querySelector('.pack').open=true;requestAnimationFrame(()=>$('#stickers').scrollIntoView())}
   const card=document.getElementById(id);
   if(!card?.matches('.item,.actor,.pack figure,#bank article'))return;
   if(card.matches('.item'))selectBed(card.closest('.shelf').id);

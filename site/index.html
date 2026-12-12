@@ -3,20 +3,45 @@
 <title>Video Creation · 影像花园{{SCOPE}}</title>
 <link rel="icon" href="{{BASE}}favicon.svg">
 <style>{{GARDEN_CSS}}</style></head><body>
-<header><a class="brand" href="#top"><svg viewBox="0 0 40 40" width="34" fill="currentColor"><path fill-rule="evenodd" d="M20 8C12-4 2 6 9 15C-5 14-1 29 10 25C4 39 19 43 20 30C27 43 40 33 30 24C45 25 42 9 29 14C36 1 22 0 20 8M16 14L27 20L16 26Z"/></svg> VC <i>/</i> {{LABEL}}</a>
-<nav><a href="#top">花园</a><a href="#catalog">主题</a><a href="#screen">放映厅</a><a href="#seeds">灵感本</a><a href="#cast">角色</a>{{NAV}}</nav>
-<button class="searchBtn">搜索 <kbd>/</kbd></button></header>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="petals" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M20 8C12-4 2 6 9 15C-5 14-1 29 10 25C4 39 19 43 20 30C27 43 40 33 30 24C45 25 42 9 29 14C36 1 22 0 20 8M16 14L27 20L16 26Z"/></symbol>
+<symbol id="shell" viewBox="0 0 24 24"><path d="M8 19C6 17 1 14 2 10Q2 7 5 7Q5 4 8 5Q12 1 16 5Q19 4 19 7Q22 7 22 10Q23 14 16 19L15 21H9Z M6 8L10 17 M12 6V17 M18 8L14 17 M8 19H16"/></symbol>
+<symbol id="filmicon" viewBox="0 0 24 24"><path d="M3 9L21 5 20 2 2 6 3 9V21H21V9H3M6 5L9 8M12 4L15 6 M10 13L15 15.5 10 18Z"/></symbol>
+<symbol id="articon" viewBox="0 0 24 24"><path d="M14 3C6 1 1 8 2 14S13 24 14 20C15 18 12 16 15 15C25 14 24 5 14 3Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="15" r="1.5"/><circle cx="7" cy="10" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="9" r="1.5"/></g></symbol>
+<symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M5 5L19 19 M5 19L19 5 M2 12Q12 12 12 2 M12 22Q12 12 22 12"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></symbol>
+<symbol id="arrows" viewBox="0 0 24 24"><path d="M18 3L21 6L18 9 M18 15L21 18L18 21M3 6C12 6 11 18 20 18 M3 18Q7 18 10 14 M14 9Q16 6 20 6"/></symbol>
+</defs></svg>
+<header>
+<a class="brand" href="#top" aria-label="回到花园"><svg><use href="#petals"/></svg> <span>Video Creation</span></a>
+<nav><a href="#top">花园</a><a href="#catalog">花圃</a><a href="#aquarium">水族馆</a><a href="#screen">放映厅</a><a href="#seeds">灵感本</a>{{NAV}}</nav>
+<div class="roundTools"><button class="searchBtn" title="搜索作品和灵感  /" aria-label="搜索"><svg><use href="#magnify"/></svg></button><button id="wind" title="暂停动画" aria-label="暂停动画"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="3"/></svg></button></div></header>
 <main id="top">
-<section class="sky">
-<svg class="clouds" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true"><defs><path id="cloud" d="M0 71Q-14 42 35 41C38 11 67 4 85 18C102-24 172-11 172 30Q207 17 214 46Q246 42 250 71Z" fill="#fffefa"/></defs>
-<use href="#cloud" transform="translate(-62 176) scale(1.36)"/><use href="#cloud" transform="translate(1245 246) scale(1.17)"/><use href="#cloud" transform="translate(965 360) scale(.38)"/><use href="#cloud" transform="translate(246 374) scale(.46)"/>
-<g fill="none" stroke="#507d78" stroke-width="3" stroke-linecap="round"><path d="M260 135q15-4 23 9q6-18 27-17M320 98q8-3 16 6q3-10 13-10M1099 306q9-5 16 4q6-11 16-10"/></g></svg><div class="intro"><div class="mono">✳　M O T I O N　 G A R D E N　/　{{YEAR}}</div><h1>Video <em>Creation</em></h1><p>影 像 花 园　 ·　从一句灵感，到一部作品</p></div>
-<div id="meadow"><canvas></canvas>{{PLOTS}}</div>
-<div class="dock"><span>6 个主题　·　{{TOTAL}} 条创作</span><a href="#catalog">逛逛花园　↓</a><button id="wind">暂停微风</button></div>
+<section id="island" class="sky world" aria-label="影像花园地图">
+<div id="meadow">
+<div class="intro"><h1>Video <em>Creation</em></h1><div class="caption">影 像 花 园</div></div>
+<div class="landmarks">
+<a href="#aquarium" class="land reef"><span><svg><use href="#shell"/></svg>水族馆</span></a>
+<a href="#screen" class="land movies"><span><svg><use href="#filmicon"/></svg>放映厅</span></a>
+<a href="#catalog" class="land circle"><span><svg><use href="#petals"/></svg>创作花圃</span></a>
+<a href="#seeds" class="land paint"><span><svg><use href="#articon"/></svg>灵感画室</span></a>
+<a href="#basket" class="land court"><span><svg><use href="#ball"/></svg>篮球场</span></a>
+</div>
+<button id="wander"><svg><use href="#arrows"/></svg>随便逛逛</button>
+</div>
+</section>
+<section id="aquarium" class="world" aria-label="Crabro 水族馆">
+<canvas class="current" aria-hidden="true"></canvas>
+<div class="reefTitle"><h2>Crabro</h2><div class="caption">海 底 水 族 馆</div></div>
+<div id="habitat"></div>
+<div id="diveBar"><button id="shallower" aria-label="上一处海域">←</button><div><strong id="areaName" aria-live="polite"></strong><div id="depth"></div></div><button id="deeper" aria-label="下一处海域">→</button></div>
+<div class="reefTools"><a href="#cast">角色图鉴 ↗</a><a href="#stickers">表情册 ↗</a></div>
+<dialog id="specimen"><button class="closeReef" aria-label="关闭名片">×</button><div id="fieldNote"></div></dialog>
 </section>
 <section class="page" id="catalog">
 <div class="overline">01　/　DIRECTORY</div>
-<div class="head"><h2>创作目录</h2><input type="search" id="q" placeholder="搜主题、角色、作品和点子" aria-label="搜索作品"></div>
+<div class="head"><h2>创作花圃</h2><input type="search" id="q" placeholder="搜主题、角色、作品和点子" aria-label="搜索作品"></div>
+<div id="bouquets"><canvas></canvas>{{PLOTS}}</div>
 <div id="tabs" class="tabs"><button data-id="all" aria-pressed="true">全部</button>{{TABS}}</div>
 <section id="bedFlowers"></section>
 <div id="matches"></div><div id="cards">{{DIRECTORY}}</div><p id="empty" hidden>没有匹配的条目。试试更短的关键词。</p>
@@ -26,7 +51,7 @@
 {{CAST}}
 {{PRIVATE}}
 <section class="page" id="columns"><div class="overline">04　/　ARCHIVE</div><h2>早期选题</h2><p class="note">{{COLUMN_COUNT}} 个方向　·　{{IDEA_COUNT}} 个选题　·　原记录 {{UPDATED}}</p><div class="legacy">{{COLUMNS}}</div></section>
-<footer><span>✳　VIDEO CREATION　 /　 {{DATE}}</span><a href="#top">回到花园 ↑</a></footer>
+<footer><a href="#top">← 回到花园</a><a href="#columns">早期选题</a><a href="#cast">角色图鉴</a><a href="#stickers">表情册</a></footer>
 </main>
 <script>{{APP}}</script>
 <script>/*! {{LICENSE}} */
