@@ -24,7 +24,7 @@
     p { margin: 0; }
     form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     input, button { font: inherit; }
-    input {
+    input[type="search"] {
       width: min(360px, 100%);
       padding: 10px 12px;
       background: #121b26;
@@ -32,6 +32,8 @@
       border-radius: 8px;
       color: var(--text);
     }
+    .latest { display: flex; gap: 6px; align-items: center; cursor: pointer; font-size: .9rem; }
+    .latest input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
     a { color: var(--accent); text-underline-offset: 3px; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     #result-count { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
@@ -68,6 +70,7 @@
       <form role="search" id="search-form">
         <label class="sr-only" for="search">搜索英雄、皮肤或台词</label>
         <input id="search" type="search" placeholder="搜索英雄、皮肤或台词" autocomplete="off">
+        <label class="latest"><input id="latest" type="checkbox">只看最新一批</label>
         <a class="hero-source" href="https://pvp.qq.com/ip/voice.html" target="_blank" rel="noopener noreferrer">腾讯语音鉴赏</a>
       </form>
       <p id="result-count" role="status"></p>

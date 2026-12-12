@@ -1,6 +1,7 @@
 "use strict";
 
-const { heroes } = globalThis.wangVoiceCatalog;
+const { heroes, latestClipIds } = globalThis.wangVoiceCatalog;
+const latest = document.querySelector("#latest");
 const search = document.querySelector("#search");
 const cards = document.querySelector("#cards");
 const count = document.querySelector("#result-count");
@@ -142,7 +143,10 @@ function render() {
     const nameMatches = matches(hero.name, ...(hero.aliases ?? []));
     const variants = hero.variants.map((variant) => ({
       ...variant,
-      clips: variant.clips.filter((clip) => nameMatches || matches(variant.name, clip.text)),
+      clips: variant.clips.filter((clip) => {
+        if (latest.checked && !latestClipIds.includes(clip.id)) return false;
+        return nameMatches || matches(variant.name, clip.text, ...(clip.aliases ?? []));
+      }),
     })).filter((variant) => variant.clips.length);
     if (variants.length) {
       visible.push(renderHero(hero, variants));
@@ -157,4 +161,5 @@ function render() {
 
 document.querySelector("#search-form").addEventListener("submit", (event) => event.preventDefault());
 search.addEventListener("input", render);
+latest.addEventListener("change", render);
 render();
