@@ -33,6 +33,7 @@ DRAFTS = HOME / "Movies/JianyingPro/User Data/Projects/com.lveditor.draft"
 DOORBELL = HOME / "Movies/seed-animation-check-20261212/doorbell"
 # Explicit project roots shared by the backup and local catalog.
 EXTERNAL_BY_PROJECT = {
+    "lihenyan": (HOME / "Movies/Video-Creation-Private/bilibili/20261213/lihen/happywan-01",),
     "guest": (DOORBELL,),
     "hachiware": (DOORBELL.parent / "小八与邻居",),
     "matchup": tuple(HOME / "wrksp/videos/out" / filename for filename in (

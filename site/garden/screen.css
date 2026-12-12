@@ -1,4 +1,8 @@
 .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0}
+.ying-room{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:20px;padding:17px 21px;border-radius:16px;background:#efe7fa;color:#493569;text-decoration:none;line-height:1.6}.ying-room strong{font-size:18px}.ying-room span:last-child{font-size:14px}.ying-room:hover,.ying-room:focus-visible{background:#e7d6fa;text-decoration:underline}
+#play-lihenyan{--tint:#d1f6ef;--spot:#75cec6}
+@media(min-width:1100px){.reels.featured{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1099px){.reels.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured #play-lihenyan{grid-column:1/-1}.featured #play-lihenyan .ticket{aspect-ratio:2.6;max-height:215px}}
 .reel{--tint:#e9defe;--spot:#bea5ee;display:flex;flex-direction:column;scroll-margin-top:90px}
 .reel h3{font-size:18px;line-height:1.36;margin:14px 0 6px}.reel p{font-size:14px;color:var(--dim);margin:0 0 12px}
 .reel a,.reel button:not(.ticket),.suggest,.copyIdea{color:var(--accent);font-size:13px;font-weight:600}.byline{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;align-items:center}

@@ -2,6 +2,7 @@
 
 | 项目 | 接续位置 | 判断边界 |
 | --- | --- | --- |
+| [公孙离·离恨烟｜夜街手势舞](lihenyan/README.md) | [放映厅](https://farmcan.pages.dev/creation/#play-lihenyan) | 13.86 秒单人版，登录播放，保留完整原声 |
 | [小八与邻居](doorway-motion/README.md) | [三维动作复用手册](../docs/blender-animation.md) · [影像花园](https://farmcan.pages.dev/creation/#animation) | 制作流程和复用测试在线。原声、视频和工程留在本机 |
 | [Let Him Cook](jensen-song-2026-11-17/README.md) | [本地录音](jensen-song-2026-11-17/LOCAL-ASSETS.md) · [v7 回执](jensen-song-2026-11-17/PUBLISH-v7.md) | 旧版、失败与各平台结果分别留存 |
 | [76 人快攻](76ers-fast-break-meme/README.md) | [六帧合成工程](76ers-fast-break-meme/motion/README.md) | 12 月 8 日旧会话中的 GIF、跟拍和单人片另收入本机素材库，发表状态以对应平台回执为准 |

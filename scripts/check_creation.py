@@ -46,6 +46,7 @@ for item in expected:
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26
             assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang','animation','anim-reuse','entry-hachiware','entry-animethod'} <= parser.ids
             assert '#wang' in parser.urls
+            assert {'entry-lihenyan','play-lihenyan'} <= parser.ids and '#play-lihenyan' in parser.urls
             assert parser.urls.count('#animation')>=2 and '#anim-reuse' in parser.urls
             assert '只带一个家属' not in t and 'entry-guest' not in parser.ids
             assert not {'entry-costume','entry-rig','files'}.intersection(parser.ids)
