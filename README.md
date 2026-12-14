@@ -2,7 +2,9 @@
 
 [作品与项目](projects/README.md) · [角色家族](ip/crabro/family/README.md) · [研究](research/README.md) · [制作手册](docs/README.md) · [素材存取规范](docs/storage.md)
 
-## 影像花园 · 2026-12-12
+## 影像花园 · 2026-12-14
+
+- [云谷园区 · 地面漫游](https://farmcan.pages.dev/creation/yungu/#walk) · [全园 3D 地图](https://farmcan.pages.dev/creation/yungu/) · [操作与资料来源](projects/yungu/README.md)
 
 - [小八三维动画](https://farmcan.pages.dev/creation/#animation) · [动作复用与换景](docs/blender-animation.md) · [门口短片制作记录](projects/doorway-motion/README.md)
 

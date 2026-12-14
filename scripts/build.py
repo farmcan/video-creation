@@ -68,7 +68,7 @@ def render(template, replacements):
 out = ROOT / "dist"
 (out / "ai-music").mkdir(parents=True,exist_ok=True)
 home=render_site(index_fields)
-# Only the self-contained map belongs to this public bundle.
+# Export only the self-contained map. The host protects the map route.
 yungu = ROOT / "projects/yungu/index.html"
 if not yungu.is_file() or yungu.resolve() != yungu:
     raise ValueError("Expected a standalone projects/yungu/index.html")
@@ -85,6 +85,6 @@ shutil.copyfile(yungu, out / "yungu/index.html")
 for name in ("style.css", "favicon.svg"):
     shutil.copyfile(ROOT / "site" / name, out / name)
 public_files = ("index.html", "ai-music/index.html", "yungu/index.html", "style.css", "favicon.svg")
-manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"]),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
+manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-14"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
 (out / "build-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 print(f"Built {len(garden['beds'])} beds, {len(cards)} legacy columns, {index_fields['IDEA_COUNT']} ideas, AI music detail and Yungu map")
