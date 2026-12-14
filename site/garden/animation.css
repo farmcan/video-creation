@@ -45,6 +45,8 @@
 #animation details p{padding-top:10px;max-width:51em}
 #animation .am-foot{border-top:1px solid #c7dccd;margin-top:5px;padding-top:22px;font-size:13px;color:#536b5f}
 #animation .am-foot a,#animation .am-kicker a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+nav a.yungu{color:#893807;background:#ffe6c5}
+nav a.yungu:is(:hover,:focus-visible){background:#ffcf92}
 @media(max-width:1050px){header nav a{padding-inline:10px}}
 @media(max-width:760px){
  header nav a{padding-inline:6px}
@@ -67,5 +69,8 @@
  #animation .am-kicker span{font-size:11px;letter-spacing:.03em}
 }
 @media(max-width:530px){nav a[href="#animation"] span{display:none}header nav a{padding-inline:5px}header:has(a[href="#files"]) nav a{padding-inline:3px}}
-@media(max-width:395px){header,header.scrolled{grid-template-columns:auto 1fr auto}header nav{justify-content:space-around}header nav a{padding-inline:3px}}
-@media(max-width:357px){header .brand{display:none}header,header.scrolled{grid-template-columns:1fr auto}header:has(a[href="#files"]) nav a{padding-inline:2px}}
+@media(max-width:460px){header:has(a[href="#files"]) .brand{display:none}header:has(a[href="#files"]){grid-template-columns:1fr auto}}
+@media(max-width:435px){header,header.scrolled{grid-template-columns:auto 1fr auto}header nav{justify-content:space-around}header nav a{padding-inline:3px}}
+@media(max-width:399px){header .brand{display:none}header,header.scrolled{grid-template-columns:1fr auto}header:has(a[href="#files"]) nav a{padding-inline:2px}}
+@media(max-width:374px){header nav a{padding-inline:1.5px}}
+@media(max-width:359px){header:has(a[href="#files"]) nav{font-size:10px;letter-spacing:-.04em}header:has(a[href="#files"]) nav a{padding-inline:1px}}

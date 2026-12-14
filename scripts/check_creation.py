@@ -6,7 +6,7 @@ from urllib.parse import urlparse,unquote
 from stickers import render_stickers
 from beach import render_beach
 out=Path(__file__).resolve().parents[1]/'dist'
-expected={'index.html','ai-music/index.html','style.css','favicon.svg'}
+expected={'index.html','ai-music/index.html','yungu/index.html','style.css','favicon.svg'}
 manifest=json.loads((out/'build-manifest.json').read_text())
 assert set(manifest['files'])==expected
 assert {str(f.relative_to(out)) for f in out.rglob('*') if f.is_file()}==expected|{'build-manifest.json'}
@@ -42,7 +42,11 @@ for item in expected:
     if item.endswith('html'):
         parser=Check();parser.feed(t)
         assert parser.pngs==(approved.pngs if item=='index.html' else []), 'Unexpected embedded sticker data'
+        if item=='yungu/index.html':
+            assert f.read_bytes()==(out.parent/'projects/yungu/index.html').read_bytes()
+            assert '云谷园区' in t
         if item=='index.html':
+            assert parser.urls.count('https://farmcan.pages.dev/creation/yungu/#walk')==1
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26
             assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang','animation','anim-reuse','entry-hachiware','entry-animethod'} <= parser.ids
             assert 'entry-ying' in parser.ids and parser.urls.count('https://farmcan.pages.dev/creation/ying/') == 2
