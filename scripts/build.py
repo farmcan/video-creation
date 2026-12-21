@@ -85,6 +85,11 @@ shutil.copyfile(yungu, out / "yungu/index.html")
 for name in ("style.css", "favicon.svg"):
     shutil.copyfile(ROOT / "site" / name, out / name)
 public_files = ("index.html", "ai-music/index.html", "yungu/index.html", "style.css", "favicon.svg")
-manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-14"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
+album = ['after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg']
+(out / "after-dark").mkdir(exist_ok=True)
+for name in album:
+    shutil.copyfile(ROOT / "projects" / name, out / name)
+public_files += tuple(album)
+manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-21"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
 (out / "build-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 print(f"Built {len(garden['beds'])} beds, {len(cards)} legacy columns, {index_fields['IDEA_COUNT']} ideas, AI music detail and Yungu map")

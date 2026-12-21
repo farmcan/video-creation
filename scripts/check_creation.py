@@ -7,6 +7,7 @@ from stickers import render_stickers
 from beach import render_beach
 out=Path(__file__).resolve().parents[1]/'dist'
 expected={'index.html','ai-music/index.html','yungu/index.html','style.css','favicon.svg'}
+expected.update(['after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg'])
 manifest=json.loads((out/'build-manifest.json').read_text())
 assert set(manifest['files'])==expected
 assert {str(f.relative_to(out)) for f in out.rglob('*') if f.is_file()}==expected|{'build-manifest.json'}
@@ -36,6 +37,9 @@ approved.pngs.extend(beach.pngs)
 for item in expected:
     f=out/item
     assert not f.is_symlink() and hashlib.sha256(f.read_bytes()).hexdigest()==manifest['files'][item]
+    if f.suffix == '.jpg':
+        assert f.read_bytes().startswith(b'\xff\xd8') and b'Exif' not in f.read_bytes()
+        continue
     t=f.read_text()
     for marker in ('/Users/','/home/','file://','library/','localhost','127.0.0.1','local/vault','private.json','Video-Creation-Archive','X-Amz-Signature','x-oss-signature','id="files"'):
         assert marker not in t,(f,marker)
@@ -70,5 +74,5 @@ for item in expected:
             if not u.path:
                 assert u.fragment in parser.ids,(f,url)
             else:
-                assert str((f.parent/unquote(u.path)).resolve().relative_to(out)) in expected,url
+                assert str((f.parent/unquote(u.path)/('index.html' if u.path.endswith('/') else '')).resolve().relative_to(out)) in expected,url
 print('Public allowlist, hashes, local URLs, IDs and privacy markers passed')
