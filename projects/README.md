@@ -2,6 +2,7 @@
 
 | 项目 | 接续位置 | 判断边界 |
 | --- | --- | --- |
+| [3D 模型定制](model-service/README.md) | 来图接单、报价、旋转演示与首单复盘 | 单独核算数字文件业务，展示案例与付费订单分开记录 |
 | [王者荣耀 · 分路创作](hok-lane-songs/README.md) | [五路选句表](hok-lane-songs/hok-lane-songs.xlsx) | 射手、中路、打野、对抗路、辅助共 222 句社区短摘，待筛选 |
 | [阿里巴巴云谷园区](yungu/README.md) | [步行漫游](https://farmcan.pages.dev/creation/yungu/#walk) · [全园地图](https://farmcan.pages.dev/creation/yungu/) | 杭州西区地面漫游，室外示意模型，主站登录后查看 |
 | [公孙离·离恨烟｜夜街手势舞](lihenyan/README.md) | [放映厅](https://farmcan.pages.dev/creation/#play-lihenyan) | 13.86 秒单人版，登录播放，保留完整原声 |
