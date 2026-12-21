@@ -2,7 +2,7 @@
 
 | 项目 | 接续位置 | 判断边界 |
 | --- | --- | --- |
-| [王者荣耀 · 分路创作](hok-lane-songs/README.md) | [四路选句表](hok-lane-songs/hok-lane-songs.xlsx) | 射手、中路、打野、对抗路共 172 句社区短摘，待筛选 |
+| [王者荣耀 · 分路创作](hok-lane-songs/README.md) | [五路选句表](hok-lane-songs/hok-lane-songs.xlsx) | 射手、中路、打野、对抗路、辅助共 222 句社区短摘，待筛选 |
 | [阿里巴巴云谷园区](yungu/README.md) | [步行漫游](https://farmcan.pages.dev/creation/yungu/#walk) · [全园地图](https://farmcan.pages.dev/creation/yungu/) | 杭州西区地面漫游，室外示意模型，主站登录后查看 |
 | [公孙离·离恨烟｜夜街手势舞](lihenyan/README.md) | [放映厅](https://farmcan.pages.dev/creation/#play-lihenyan) | 13.86 秒单人版，登录播放，保留完整原声 |
 | [小八与邻居](doorway-motion/README.md) | [三维动作复用手册](../docs/blender-animation.md) · [影像花园](https://farmcan.pages.dev/creation/#animation) | 制作流程和复用测试在线。原声、视频和工程留在本机 |

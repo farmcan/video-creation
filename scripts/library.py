@@ -18,7 +18,7 @@ for bed in garden['beds']:
     if bed['id'] in private_projects:
         bed['items'].append(private_projects[bed['id']])
 next(b for b in garden['beds'] if b['id']=='film')['items'].append(
-    ['hok-lane-songs','王者荣耀 · 分路创作','选句中','按射手、中路、打野、对抗路分别翻看玩家原话，在同一份表里留选。'])
+    ['hok-lane-songs','王者荣耀 · 分路创作','选句中','按射手、中路、打野、对抗路、辅助分别翻看玩家原话，在同一份表里留选。'])
 next(b for b in garden['beds'] if b['id']=='film')['items'].append(
     ['guest','只带一个家属','停用存档','这版试稿已停用，现行短片和骨架在「小八与邻居」。'])
 # Slug -> primary paths and legacy prefixes. Longest prefix wins.
@@ -81,7 +81,7 @@ quick={
 'animethod':[('复用手册','docs/blender-animation.md')],
 'cook':[('v7 成片','local/jensen-community-v7/delivery/Let-Him-Cook-community-v7.mp4'),('项目记录','projects/jensen-song-2026-11-17/README.md')],
 'short':[('厨房','local/jensen-kitchen-short/NVIDIA-Bites-short.mp4'),('结账','local/jensen-checkout-short/RTX-5090-Checkout-short.mp4')],
-'hok-lane-songs':[('分路目录','projects/hok-lane-songs/README.md'),('四路选句表','projects/hok-lane-songs/hok-lane-songs.xlsx')],
+'hok-lane-songs':[('分路目录','projects/hok-lane-songs/README.md'),('五路选句表','projects/hok-lane-songs/hok-lane-songs.xlsx')],
 'song':[('创作手册','docs/creative-song-workflow.md')],
 'sixers':[('四人草稿',NJ+'sixers-fast-break-vertical-inbounds.mp4'),('四人跟拍',NJ+'sixers-follow-motion.mp4'),('单人版',NJ+'sixers-fast-break-james-solo-complete-audio.mp4')],
 'matchup':[('赛前预告','external/wrksp/videos/out/celtics-76ers-preview.mp4'),('精简版','external/wrksp/videos/out/celtics-76ers-social-preview-v3.mp4')],
