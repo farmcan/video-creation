@@ -74,3 +74,13 @@ nav a.yungu:is(:hover,:focus-visible){background:#ffcf92}
 @media(max-width:399px){header .brand{display:none}header,header.scrolled{grid-template-columns:1fr auto}header:has(a[href="#files"]) nav a{padding-inline:2px}}
 @media(max-width:374px){header nav a{padding-inline:1.5px}}
 @media(max-width:359px){header:has(a[href="#files"]) nav{font-size:10px;letter-spacing:-.04em}header:has(a[href="#files"]) nav a{padding-inline:1px}}
+
+/* Keep the study link visible even on narrow screens. */
+header nav .hookBook{color:#913b24;background:#ffe2cf}
+header nav .hookBook:hover{background:#ffc8ac}
+@media(max-width:1150px){
+ header,header.scrolled{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+ header nav{max-width:100%;min-width:0;justify-self:center;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+ header nav a{flex:none}
+}
+@media(max-width:399px){header,header.scrolled{grid-template-columns:minmax(0,1fr) auto}}

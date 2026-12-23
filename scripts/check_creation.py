@@ -7,7 +7,7 @@ from stickers import render_stickers
 from beach import render_beach
 out=Path(__file__).resolve().parents[1]/'dist'
 expected={'index.html','ai-music/index.html','yungu/index.html','style.css','favicon.svg'}
-expected.update(['after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg'])
+expected.update(['first-three/index.html', 'after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg'])
 manifest=json.loads((out/'build-manifest.json').read_text())
 assert set(manifest['files'])==expected
 assert {str(f.relative_to(out)) for f in out.rglob('*') if f.is_file()}==expected|{'build-manifest.json'}
@@ -49,7 +49,12 @@ for item in expected:
         if item=='yungu/index.html':
             assert f.read_bytes()==(out.parent/'projects/yungu/index.html').read_bytes()
             assert '云谷园区' in t
+        if item=='first-three/index.html':
+            import re
+            assert len(set(re.findall(r'https://www.douyin.com/video/[0-9]{19}', t))) == 100
+            assert all(x not in t for x in ('data:image/jpeg','data:image/png','data:video','file://','<iframe','<video'))
         if item=='index.html':
+            assert 'first-three/' in parser.urls
             assert parser.urls.count('https://farmcan.pages.dev/creation/yungu/#walk')==1
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26
             assert {'island','catalog','aquarium','screen','seeds','cast','stickers','wang','animation','anim-reuse','entry-hachiware','entry-animethod'} <= parser.ids
