@@ -94,6 +94,6 @@ from first_three import render_book
 (out / "first-three").mkdir(exist_ok=True)
 (out / "first-three/index.html").write_text(render_book(ROOT / "projects/first-three"))
 public_files += ("first-three/index.html",)
-manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-23"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
+manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-24"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
 (out / "build-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 print(f"Built {len(garden['beds'])} beds, {len(cards)} legacy columns, {index_fields['IDEA_COUNT']} ideas, AI music detail and Yungu map")

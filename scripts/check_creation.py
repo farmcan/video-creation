@@ -51,6 +51,8 @@ for item in expected:
             assert '云谷园区' in t
         if item=='first-three/index.html':
             import re
+            assert 'https://farmcan.pages.dev/creation/first-three/gallery/' in parser.urls
+            assert '/api/creation/hook-shots/' not in t and 'hook-jpeg-v1-' not in t
             assert len(set(re.findall(r'https://www.douyin.com/video/[0-9]{19}', t))) == 100
             assert all(x not in t for x in ('data:image/jpeg','data:image/png','data:video','file://','<iframe','<video'))
         if item=='index.html':

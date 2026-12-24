@@ -17,6 +17,8 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.24}h1{font-size:clamp(40px,5.3
 [hidden]{display:none!important}section{scroll-margin-top:14px}video{max-height:54vh;max-width:100%;border-radius:12px}.lab{display:flex;justify-content:center;gap:10px;align-items:start}.lab video{width:48%}#local{margin-bottom:34px}#local select{max-width:100%}
 @media(max-width:820px){header,main,footer{width:92%}.hero{grid-template-columns:1fr;gap:27px;padding-top:30px}.hero h1 br{display:none}.hero .lede{max-width:none}.three,.cols{grid-template-columns:1fr;gap:12px}.note{padding:18px}.row summary{padding:15px;gap:10px;grid-template-columns:1fr 30px}.row .num{display:none}.row .tag{text-align:left;grid-row:2}.row .tag small{display:inline;margin-left:10px}.row .plus{grid-column:2;grid-row:1 / span 2}.body{padding:15px}.localShots img{flex:0 0 auto;max-width:84%}nav{gap:14px}.brand span{display:none}h1{font-size:clamp(32px,7vw,50px)}.tools input{flex:auto;width:100%}.details{padding:27px 0}.step{gap:8px;margin:4px}.question{padding-inline:5px}.actions{margin-top:18px}.hero{padding-bottom:32px}}
 @media(max-width:490px){.hero h1 br{display:inline}.hero h1{font-size:43px}.hero .lede{font-size:15px}.step small{display:none}.actions{font-size:14px}.art svg{height:100%}.row h3{font-size:17px}.filters button{font-size:13px;padding-inline:10px}.tag b{font-size:13px}header{font-size:13px;gap:5px}.tools select{font-size:14px;padding-inline:9px}}
+.actions{flex-wrap:wrap;gap:12px}.actions .link{border:1px solid var(--pine);border-radius:40px;padding:12px 20px}
+@media(max-width:520px){.actions a{padding:11px 14px}.actions{gap:9px}}
 </style>
 </head>
 <body>
@@ -25,7 +27,7 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.24}h1{font-size:clamp(40px,5.3
 <section class="hero">
 <div><div class="rubric">影像花园  /  观众笔记　01</div><h1>前三秒，<br>观众在<em>等什么？</em></h1>
 <p class="lede">先遮住标题。一个动作刚开始，你脑子里冒出的第一句话，就是寻找钩子的起点。</p>
-<div class="actions"><a class="green action" href="#catalog">看 100 条抖音案例 ↓</a><a class="link" href="#practice">检查开头 ↘</a></div>
+<div class="actions"><a class="green action" href="https://farmcan.pages.dev/creation/first-three/gallery/">看原帖截图 · 需登录</a><a class="link" href="#catalog">看 100 条案例 ↓</a></div>
 <p class="hint">每条至少 10 万赞或 10 万分享 · 2026 年 12 月采样</p></div>
 <figure class="viewer"><div class="art" id="picture">%%egg%%</div>
 <figcaption><div class="question" id="question">蛋打开是啥呢？</div><div class="step"><div class="slideDots" id="dots"></div><small>原创分镜示意</small><button id="show" aria-expanded="false">看揭晓</button><button id="next">换一张 →</button></div><div class="reveal" id="answer" hidden></div></figcaption></figure>
@@ -43,7 +45,7 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.24}h1{font-size:clamp(40px,5.3
 </section>
 <!-- PRIVATE_LAB -->
 <section class="details" id="catalog"><div class="rubric">02 / 抖音原作与改拍练习</div><h2>100 个开头，按想试的拍法找。</h2>
-<p class="hint">每行先模拟观众第一句话。展开后，先看原帖证据，再读一条 5–8 秒的改拍分镜。拍法分类按改拍设计。选中「多段实看」可先读有前后变化的案例。</p>
+<p class="hint">想先自己猜？点<a href="https://farmcan.pages.dev/creation/first-three/gallery/">看原帖截图</a>，登录后可以先看图再揭晓。展开后，先看原帖证据，再读一条 5–8 秒的改拍分镜。拍法分类按改拍设计。选中「多段实看」可先读有前后变化的案例。</p>
 <div class="tools"><input type="search" id="search" placeholder="搜动物、动作、作者，比如“手指”" aria-label="搜索案例"><select id="level" aria-label="证据范围"><option value="">所有记录</option><option value="lead">多段实看</option><option value="comment">有评论线索</option><option value="short">10 秒以内</option><option value="star">我想拍的</option></select><select id="order" aria-label="排序"><option value="pick">编辑精选</option><option value="likes">按点赞数</option><option value="shares">按分享数</option></select></div>
 <div id="filters" class="filters"></div><div class="result"><span id="count" aria-live="polite"></span><button id="clear">清空筛选</button></div><div id="rows"></div></section>
 <section id="practice"><div class="check"><h2>上线前，最后看一遍。</h2><p>每条成片单独检查。能说出具体秒点，才有依据判断要不要改。</p>
@@ -73,7 +75,7 @@ function slide(i){
 ids.forEach((n,i)=>{let b=action('',()=>slide(i));b.setAttribute('aria-label','分镜 '+(i+1));$('dots').append(b)});slide(0);
 $('show').onclick=()=>{let el=$('answer');el.hidden=!el.hidden;$('show').textContent=el.hidden?'看揭晓':'收起';$('show').setAttribute('aria-expanded',!el.hidden)};
 $('next').onclick=()=>slide((current+1)%ids.length);
-$('coverage').textContent='2026 年 12 月 23 日采样自 '+new Set(data.map(d=>d.author)).size+' 位作者。'+data.filter(d=>d.depth===2).length+' 条核对开头和后续画面，'+data.filter(d=>d.depth===1).length+' 条核对开头画面，其余按可见证据标明。“我想拍”保存在当前浏览器。截图仅用于本地学习，网页采用原创插图。';
+$('coverage').textContent='2026 年 12 月 23 日采样自 '+new Set(data.map(d=>d.author)).size+' 位作者。'+data.filter(d=>d.depth===2).length+' 条核对开头和后续画面，'+data.filter(d=>d.depth===1).length+' 条核对开头画面，其余按可见证据标明。“我想拍”保存在当前浏览器。公开页采用原创分镜，登录后可查看真实截图。';
 const heat=v=>v.endsWith('万')?parseFloat(v)*10000:parseFloat(v)||0;
 const groups=['',...new Set(data.map(d=>d.k))];
 groups.forEach(k=>{let b=action(k||'全部',()=>{group=k;render()});$('filters').append(b)});
@@ -92,7 +94,8 @@ function detail(d,open){
  d.a.split('｜').forEach((s,i)=>{let p=tag('p','',s);p.prepend(tag('b','',['开　场','有变化','收　尾'][i]));recipe.append(p)});
  const foot=tag('div','foot'),flag=action('',()=>{if(stars.has(d.id))stars.delete(d.id);else stars.add(d.id);try{localStorage.setItem(key,JSON.stringify([...stars]))}catch{}paint();if($('level').value==='star')render()});
  function paint(){const on=stars.has(d.id);flag.textContent=on?'★ 已选入想拍':'☆ 我想拍这个';flag.setAttribute('aria-pressed',on)}paint();
- foot.append(original(d),flag);cols.append(evidence,recipe);body.append(cols,foot);box.append(body);return box;
+ const gallery=tag('a','','看截图 · 需登录');gallery.href='https://farmcan.pages.dev/creation/first-three/gallery/#case-'+num(d.n);
+ foot.append(gallery,original(d),flag);cols.append(evidence,recipe);body.append(cols,foot);box.append(body);return box;
 }
 function render(){
  const s=$('search').value.toLowerCase().trim(),l=$('level').value,o=$('order').value;
