@@ -1,5 +1,7 @@
 # 研究索引
 
+- [前 AI 时代的热门视频选材库](pre-ai-video-2026-12-24.md)收录墨水入江流 27 条作品、前六条镜头分析、原片线索和选角方法。
+
 - [王者荣耀 · 分路创作](../projects/hok-lane-songs/README.md)按射手、中路、打野、对抗路、辅助分目录存放 222 句社区短摘。[五路选句表](../projects/hok-lane-songs/hok-lane-songs.xlsx)可按编号回查原文。
 - [射手专辑 · 44 句社区原话](hok-marksman-quotes-2026-12-20.md)从 37 个作品或帖子摘取发育路、射辅和射手英雄的说法。另见的 7 条接法不占新编号。[打开 Excel 留选表](hok-marksman-quotes-2026-12-20.xlsx)。
 - [王者荣耀分路选句](hok-lane-quotes-2026-12-20.md)保留发育路、中路、打野的社区原话与接话，36 组沿梗库回查，另补 6 组。[Excel 筛选表](hok-lane-quotes-2026-12-20.xlsx)可分别选主句和接话。
