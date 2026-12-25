@@ -101,6 +101,11 @@ posts = render_posts(ROOT / "research/pre-ai-video-2026-12-24.md")
 (out / "shorts/index.html").write_text((shorts / "index.html").read_text().replace("{{SHORT_POSTS}}", posts))
 shutil.copyfile(shorts / "shorts.css", out / "shorts/shorts.css")
 public_files += ("shorts/index.html", "shorts/shorts.css")
-manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-24"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
+from pig_lab import FILES as pig_files
+(out / "pig-lab").mkdir(exist_ok=True)
+for name in pig_files:
+    shutil.copyfile(ROOT / "ip-design" / name, out / name)
+public_files += pig_files
+manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-25"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
 (out / "build-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 print(f"Built {len(garden['beds'])} beds, {len(cards)} legacy columns, {index_fields['IDEA_COUNT']} ideas, AI music detail and Yungu map")
