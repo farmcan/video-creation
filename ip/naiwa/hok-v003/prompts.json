@@ -1,0 +1,48 @@
+{
+  "base": "base-v004.png",
+  "common": "Create ONE polished wide landscape studio product photograph showing TWO distinct full body miniature collectible squeeze toys side by side at identical scale, matching the previous yellow frog character dress-up series. Reference 1 is the PRECISE immutable base for BOTH characters. Ref 2 supplies only accessories for left toy. Ref 3 supplies only accessories for right toy. No humans. Both are the same original stubby golden yellow pear-shaped frog toy, exact wide olive eye rims and shiny black eyes, tiny closed straight horizontal mouth, large exposed cream oval tummy, little brown fingers resting on tummy, almost nonexistent legs and tiny brown three-toed feet. Preserve deadpan expressions. No human body, eyebrows or expression. Super cute, tactile matte soft foam toy with intricate sculpted collectible wigs, tiny stitched capes and polished accessories. Clothes consist only of shoulder pieces and props. Do NOT cover the round belly or face. No pants, no skirts covering tummy. Keep both hands on tummy. Arrange as two separate collectible figures with a little negative space between them; absolutely no overlaps. Soft seamless warm ivory background, full figures front facing, both stand on same level with delicate contact shadows. Frame all hair, props and feet with breathing room. No labels, no type, no text, no border. ",
+  "pairs": [
+    [
+      106,
+      151,
+      "小乔 × 孙权",
+      "LEFT: Xiao Qiao. Short silvery periwinkle sculpted bangs with two large round twin space buns tied in vivid pink bows. Cherry-pink short puff shoulder sleeves, tiny navy bow and pink floral collar. Her signature oversized open magenta and dark plum folding fan with black spokes, delicate pink cherry blossoms painted on it spreads behind her LEFT shoulder, like a beautiful prop, her identity clear. RIGHT: Sun Quan, young naval strategist. Tousled side parted black hair swept back, long thin braid falling on one shoulder, white and royal blue high collared military cloak with fine gold ornamental clasp, deep navy chest sash. A VERY recognizable deep blue military banner with silver wave symbol flutters to the right from a pole behind his right shoulder; elegant curved black and gold bow and quiver of dark arrows behind his left shoulder. No crown, no beard."
+    ],
+    [
+      112,
+      502,
+      "鲁班七号 × 裴擒虎",
+      "LEFT: Lu Ban No.7 mechanical puppet. Smooth dark blue-black lacquered bob helmet with very short angular fringe and two high round carved bronze and orange mechanical gear buns plus gold chevron brow plate. Burnished wood shoulder pivots, red lacquer and brass fittings, tiny red tassel knot. A chunky oversized toy-like wooden mechanical cannon with brass rim and glowing amber circular muzzle mounted at outer left shoulder pointing outwards. Original frog eyes and hands stay unchanged. RIGHT: Pei Qinhu, fiery tiger boxing fighter. Distinctive spiky swept-up vivid burnt-red tousled hair wig with tiny side ponytail. Sleeveless dark crimson kung fu vest edged with thick ivory fur around the shoulders, short knotted Chinese toggles and red sash trailing to right behind. Translucent sculpted amber and gold crystalline flame tiger-paw gauntlet wraps one forearm only leaving little brown fingers visible. A single curved orange-black-striped tiger tail curls up on the outer right with a fluffy white tip."
+    ],
+    [
+      159,
+      142,
+      "朵莉亚 × 安琪拉",
+      "LEFT: Dolia the mermaid. A very distinctive big wavy ocean turquoise wig with cascading translucent aqua curls swept outwards like water waves, tiny pearls, shell-white starfish and pink coral decorations. Delicate fan shaped translucent peach and teal fish fins behind ears; orange-red coral necklace with pearl, iridescent opalescent seafoam shell shoulder cape. A pearly fish tail fin peeks out from BEHIND her left side only, do keep both original stubby feet. RIGHT: Angela, little book mage. Giant sculpted coral-red hair twin ponytails arch high then flow down at sides, a black headband with two little black upward curved horns, short neat bangs; thin black round spectacles over the frog eyes. Red and black miniature short wizard shoulder cape with scarlet bow and a gold clasp. One large floating open magic book with thick ivory pages, gold-edged burgundy covers and a sculpted translucent orange flicker of fire, floating off to her outer right side at elbow height, not covering tummy. No text on pages."
+    ],
+    [
+      140,
+      167,
+      "关羽 × 孙悟空",
+      "LEFT: Guan Yu. Emerald green warrior headwrap under dramatic gold winglike crown with green jewel, carved gold dragon-themed heavy shoulder armor, rich green satin cape. Iconic long flowing black sculpted beard STARTS BELOW MOUTH, gently swept out left, avoiding center belly and hands. A detailed green dragon crescent blade (guandao) with jade and gold handle and a broad crescent silver blade at upper left, slung diagonally behind him. No horse. RIGHT: Sun Wukong Monkey King classic game battle skin. Fluffy swept upward golden orange spiky mane around crown and small ears, highly distinctive glowing golden crescent fiery diadem on forehead like reference. Polished dark gunmetal black spiked demon-face shoulder armor with gold details and glowing yellow eyes, small flowing vermilion scarf, dark staff with ornate golden glowing ends diagonally on back, top at outer right. Original yellow smooth frog face untouched NO monkey snout or teeth, no beard on this toy. Tiny curved tail to side."
+    ]
+  ],
+  "design_notes": {
+    "05.png": "韩信教廷特使与少司缘聆愿之祝，沿用第一组双人稿。",
+    "horse.png": "以 04 为基础，关羽配短腿赤兔、金色马面甲和绿鞍，孙悟空站立。",
+    "dog.png": "杨戬根源之目，紫金肩甲和天眼，哮天犬坐在身旁抬头看他。",
+    "beach.png": "夏侯惇乘风破浪与项羽海滩派对，共用透明浅水浪花底座。"
+  },
+  "reference_ids": {
+    "dog.png": [
+      "178-1"
+    ],
+    "beach.png": [
+      "126-3",
+      "135-4"
+    ],
+    "horse.png": [
+      "140-1"
+    ]
+  }
+}
