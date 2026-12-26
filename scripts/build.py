@@ -106,6 +106,11 @@ from pig_lab import FILES as pig_files
 for name in pig_files:
     shutil.copyfile(ROOT / "ip-design" / name, out / name)
 public_files += pig_files
-manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-25"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
+from hok_atlas import FILES as atlas_files
+(out / "hok-atlas").mkdir(exist_ok=True)
+for name in atlas_files:
+    shutil.copyfile(ROOT / "projects" / name, out / name)
+public_files += atlas_files
+manifest = {"source_repository":"https://github.com/farmcan/video-creation", "source_commit":commit,"content_date":max(p["updated"],catalog["updated"],garden["date"],"2026-12-27"),"files":{name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in public_files}}
 (out / "build-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 print(f"Built {len(garden['beds'])} beds, {len(cards)} legacy columns, {index_fields['IDEA_COUNT']} ideas, AI music detail and Yungu map")

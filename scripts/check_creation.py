@@ -9,6 +9,8 @@ out=Path(__file__).resolve().parents[1]/'dist'
 expected={'index.html','ai-music/index.html','yungu/index.html','style.css','favicon.svg'}
 expected.update(['shorts/index.html', 'shorts/shorts.css', 'first-three/index.html', 'after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg'])
 from pig_lab import CODES, FILES as pig_files
+from hok_atlas import FILES as atlas_files
+expected.update(atlas_files)
 expected.update(pig_files)
 manifest=json.loads((out/'build-manifest.json').read_text())
 assert set(manifest['files'])==expected
