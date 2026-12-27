@@ -6,7 +6,7 @@ from urllib.parse import urlparse,unquote
 from stickers import render_stickers
 from beach import render_beach
 out=Path(__file__).resolve().parents[1]/'dist'
-expected={'index.html','ai-music/index.html','yungu/index.html','style.css','favicon.svg'}
+expected={'compare/index.html','index.html','ai-music/index.html','yungu/index.html','style.css','favicon.svg'}
 expected.update(['shorts/index.html', 'shorts/shorts.css', 'first-three/index.html', 'after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg'])
 from pig_lab import CODES, FILES as pig_files
 from hok_atlas import FILES as atlas_files
@@ -67,7 +67,13 @@ for item in expected:
             assert '/api/creation/hook-shots/' not in t and 'hook-jpeg-v1-' not in t
             assert len(set(re.findall(r'https://www.douyin.com/video/[0-9]{19}', t))) == 100
             assert all(x not in t for x in ('data:image/jpeg','data:image/png','data:video','file://','<iframe','<video'))
+        if item=='compare/index.html':
+            assert t == (out.parent/'site/garden/compare.html').read_text()
+            assert t.count('<script>') == t.count('<style>') == 1
+            assert 'sample.mp4' in t and '../' in parser.urls
+            assert not any(x in t for x in ('<iframe', 'data:video', 'oss://', 'https://', 'http://'))
         if item=='index.html':
+            assert parser.urls.count('compare/') == 1
             assert {'first-three/', 'shorts/', 'pig-lab/'} <= set(parser.urls)
             assert parser.urls.count('https://farmcan.pages.dev/creation/yungu/#walk')==1
             assert t.count('class="plot"')==6 and t.count('class="item"')>=26

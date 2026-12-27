@@ -78,7 +78,9 @@ nav a.yungu:is(:hover,:focus-visible){background:#ffcf92}
 /* Keep the study link visible even on narrow screens. */
 header nav .hookBook{color:#913b24;background:#ffe2cf}
 header nav .hookBook:hover{background:#ffc8ac}
-@media(max-width:1400px){
+header nav .compareBook{background:#c5eee6;color:#105a50}
+header nav .compareBook:hover{background:#9de5d6}
+@media(max-width:1640px){
  header,header.scrolled{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
  header nav{max-width:100%;min-width:0;justify-self:center;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
  header nav a{flex:none}

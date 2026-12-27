@@ -15,7 +15,7 @@ out = target / "site/creation"
 out.mkdir(parents=True,exist_ok=True)
 from pig_lab import FILES as pig_files
 from hok_atlas import FILES as atlas_files
-for name in atlas_files + pig_files + ('shorts/index.html', 'shorts/shorts.css', 'first-three/index.html', 'after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg') + ("index.html","ai-music/index.html","yungu/index.html","style.css","favicon.svg","build-manifest.json"):
+for name in atlas_files + pig_files + ('compare/index.html', 'shorts/index.html', 'shorts/shorts.css', 'first-three/index.html', 'after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg') + ("index.html","ai-music/index.html","yungu/index.html","style.css","favicon.svg","build-manifest.json"):
     (out / name).parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(ROOT / "dist" / name, out / name)
 # The comparison page is served only through the authenticated worker.

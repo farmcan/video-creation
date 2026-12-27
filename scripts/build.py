@@ -85,6 +85,10 @@ shutil.copyfile(yungu, out / "yungu/index.html")
 for name in ("style.css", "favicon.svg"):
     shutil.copyfile(ROOT / "site" / name, out / name)
 public_files = ("index.html", "ai-music/index.html", "yungu/index.html", "style.css", "favicon.svg")
+# The silent sample is served by the host. Only the viewer goes into this export.
+(out / "compare").mkdir(exist_ok=True)
+shutil.copyfile(ROOT / "site/garden/compare.html", out / "compare/index.html")
+public_files += ("compare/index.html",)
 album = ['after-dark/index.html', 'after-dark/album.css', 'after-dark/1.jpg', 'after-dark/2.jpg', 'after-dark/3.jpg', 'after-dark/4.jpg', 'after-dark/5.jpg', 'after-dark/6.jpg']
 (out / "after-dark").mkdir(exist_ok=True)
 for name in album:

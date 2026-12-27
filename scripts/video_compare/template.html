@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>同帧画质对比</title>
+<link rel="preload" as="image" href="start.jpg">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--pink:#ff9ec7;--line:#443740}
+body{margin:0;background:#151216;color:#fff7fb;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1030px;margin:auto;padding:14px 18px 26px}
+header,.row,.cap,.duo{display:flex;align-items:center;gap:9px}
+header{justify-content:space-between;margin-bottom:14px}
+h1{margin:0;font-size:22px;letter-spacing:-.04em}h1 b{color:var(--pink);margin-right:8px}
+#body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:26px;align-items:start}
+#compare{max-width:min(100%,72dvh);width:100%;margin:auto;--cut:50%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px;text-align:center;font-size:15px;font-weight:650;letter-spacing:.02em}
+.duo span{padding:7px 0;border-radius:10px 10px 0 0;background:#392e39}
+.duo span+span{background:var(--pink);color:#241421}
+#stage,#micro{position:relative;overflow:hidden;background:#271b25;touch-action:pan-y;isolation:isolate;cursor:ew-resize}
+#micro{border-radius:0 0 12px 12px}
+#stage video{position:absolute;left:0;top:0;display:block;width:100%;height:auto;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#top{display:none;background:#201c20}#compare.wipe #top{display:block}
+#compare.wipe{max-width:min(100%,46dvh)}
+
+.line{position:absolute;left:var(--cut);top:0;bottom:0;width:3px;background:white;box-shadow:0 0 5px #35132377;transform:translateX(-50%);pointer-events:none}
+.line i{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font:700 20px/34px system-ui;text-align:center;color:#211622;background:white;border-radius:30px;width:34px;box-shadow:0 2px 8px #24162255;display:none}
+.wipe .line i{display:block}
+.cap{justify-content:space-between;padding:6px 9px;background:#392e39;font-size:12px}
+.cap button{padding:3px 10px;background:#51434d;font-size:12px}
+button{font:inherit;cursor:pointer;min-height:35px;padding:8px 12px;border-radius:9px;background:#302732;border:1px solid #4c4249;color:#fff5fb;touch-action:manipulation}
+button:hover{border-color:#f393bf}button[aria-pressed=true],#play{background:var(--pink);color:#201019;border-color:transparent;font-weight:700}
+#tap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#231325ed;font-weight:650;border-color:#fff8}
+aside{margin-top:26px}.row{margin:10px 0}.row button{flex:1;white-space:nowrap}
+button#play{flex:1.3}.switch{background:#251f26;padding:4px;border-radius:12px;gap:4px}.switch button{border:0}
+input{width:100%;accent-color:var(--pink);height:26px;cursor:pointer;margin:0;touch-action:pan-y}
+#clock{font:600 14px ui-monospace,Menlo,monospace;color:#fff;white-space:nowrap}
+small,p,#info{font-size:13px;color:#bfb2be;margin:8px 0}
+#info{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#sliding{margin-bottom:8px}#sliding small{display:block;margin:0 0 3px}
+#presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 14px}
+#presets button{font-size:13px;text-align:left;padding:8px 10px}
+#presets button:last-child{grid-column:1/-1}
+#presets span{font:11px ui-monospace,Menlo,monospace;opacity:.78;margin-right:6px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){
+main{padding:9px 11px 28px;padding-bottom:max(28px,env(safe-area-inset-bottom))}header{margin-bottom:8px}h1{font-size:18px}header a{font-size:12px}
+#body{display:flex;flex-direction:column;gap:0}aside,#compare{width:100%;margin:0 auto;max-width:min(100%,64dvh,520px)}
+#compare.wipe{max-width:min(100%,42dvh)}.duo{font-size:14px}.duo span{padding:6px 0}
+.cap{padding:4px 8px}.cap button{min-height:27px}.row{margin:7px 0;gap:6px}.row button{padding:7px 6px;font-size:13px;min-height:36px}
+#info{font-size:11px;margin:6px 0 0}#clock{font-size:13px}#presets{grid-template-columns:1fr 1fr 1fr;gap:5px}
+#presets button{font-size:12px;padding:6px;text-align:center}#presets button:last-child{grid-column:auto}
+#presets span{display:block;margin:0 0 3px}small,p{font-size:12px}
+}
+#compare.wide,#compare.wide.wipe{max-width:100%}.duo span{overflow-wrap:anywhere}#presets button:last-child:nth-child(even){grid-column:auto}
+</style></head>
+<body><main>
+<header><h1 id="title">同帧画质对比</h1></header>
+<div id="body">
+<section id="compare" aria-label="同一时间的两版画面">
+<div class="duo"><span id="left"></span><span id="right"></span></div>
+<div id="stage" aria-label="左右滑动进入擦除对比">
+<video id="pair" poster="start.jpg" muted playsinline webkit-playsinline loop preload="auto" disablepictureinpicture></video>
+<canvas id="top" width="540" height="960"></canvas>
+<div class="line"><i>↔</i></div>
+<button id="tap" hidden>▶ 点此同步播放</button></div>
+<div class="cap"><span id="detailLabel">同一部位 · 局部 2×</span><button id="zoom">放大至 4×</button></div>
+<div id="micro" aria-label="局部同步放大"><canvas id="bottom" width="1440" height="480"></canvas><div class="line"><i>↔</i></div></div>
+</section>
+<aside>
+<div class="row switch"><button id="both" aria-pressed="true">并排对比</button><button id="wipe" aria-pressed="false">滑动对比 ↔</button></div>
+<div id="sliding" hidden><small>拖动画面中的白线，左右两版继续同步播放</small><input id="divide" type="range" aria-label="分界位置" min="0" max="100" value="50"></div>
+<div class="row"><button id="play">同步播放</button><button id="sound" aria-pressed="false">打开原声</button><button id="home">回到 0 秒</button></div>
+<div id="info"><output id="clock">载入中</output><span id="status">载入同帧画面…</span></div>
+<input id="timeline" type="range" aria-label="两版同步时间轴" min="0" max="1" step="1" value="0">
+<div class="row"><button id="prev">‹ 上一帧</button><button id="stop">定格当前帧</button><button id="next">下一帧 ›</button></div>
+<small>点选定格，查看同一部位的原始像素</small>
+<div id="presets"></div>
+<p id="note"></p>
+<hr><small id="summary"></small></aside></div>
+</main>
+<script>
+'use strict';
+const cfg=__CONFIG__;
+const byId=id=>document.getElementById(id);
+const movie=byId('pair'), cmp=byId('compare'), timeline=byId('timeline');
+const upper=byId('top').getContext('2d'), lower=byId('bottom').getContext('2d');
+const {width:w,height:h,detail:d,fps}=cfg;
+const last=cfg.count-1;
+const frameOf=t=>Math.min(last,Math.max(0,Math.floor(t*fps+.0001)));
+const frames=new Map(), presets=new Map();
+const poster=new Image();
+let frame=cfg.start, split=false, frac=.5, zoom=1, exact=null, request=0;
+let waiting=true, resume=false, userSelected=false, canDraw=false;
+
+document.title=byId('title').textContent=cfg.title;
+byId('left').textContent='左 · '+cfg.labels[0];
+byId('right').textContent='右 · '+cfg.labels[1];
+byId('note').textContent=cfg.note;
+byId('sound').hidden=cfg.audio===null;
+byId('summary').textContent=cfg.count+' 帧，'+Number(fps.toFixed(3))+' fps。'+
+  (cfg.audio===null?'静音预览。':'仅播放'+(cfg.audio?'右':'左')+'侧音轨。')+
+  '两版全景和局部共用一条视频。定格按钮直接读取源视频对应帧的局部。';
+cmp.classList.toggle('wide',w>=h);
+timeline.max=last;
+for (const [n,label] of cfg.presets) {
+  const button=document.createElement('button'), time=document.createElement('span');
+  time.textContent=(n/fps).toFixed(2)+' s';
+  button.append(time,label);
+  button.onclick=()=>seek(n);
+  byId('presets').append(button);
+  presets.set(n,button);
+}
+function ui() {
+  byId('play').textContent=movie.paused?'▶ 同步播放':'Ⅱ 暂停';
+  byId('sound').textContent=movie.muted?'打开原声':'关闭原声';
+  byId('sound').setAttribute('aria-pressed',String(!movie.muted));
+  byId('clock').value=(frame/fps).toFixed(2)+' / '+(cfg.count/fps).toFixed(2)+' s';
+  timeline.value=frame;
+  let state=movie.paused?(exact?'原帧定格':'同步定格'):(movie.muted?'同步播放 · 静音':'同步播放 · 原声');
+  byId('status').textContent=(waiting?'定位中':state)+'　#'+frame;
+  for(const [n,b] of presets)b.setAttribute('aria-pressed',String(movie.paused&&n===frame));
+}
+function draw(ctx,src,x,y,sw,sh,side,magnification=1) {
+  const width=ctx.canvas.width/(split?1:2), height=ctx.canvas.height;
+  const edge=Math.round(width*frac);
+  ctx.save();
+  if(split) {
+    ctx.beginPath();
+    ctx.rect(side?edge:0,0,side?width-edge:edge,height);
+    ctx.clip();
+  }
+  const scale=1/magnification;
+  ctx.drawImage(src,x+sw*(1-scale)/2,y+sh*(1-scale)/2,sw*scale,sh*scale,
+                split?0:side*width,0,width,height);
+  ctx.restore();
+}
+function paint() {
+  const src=canDraw&&movie.readyState>=2?movie:poster;
+  if(src===poster&&!poster.naturalWidth)return;
+  for(let j=0;j<2;j++) {
+    if(split)draw(upper,src,j*w,0,w,h,j);
+    const image=exact&&movie.paused&&!waiting?exact[j]:null;
+    if(image)draw(lower,image,0,0,image.naturalWidth,image.naturalHeight,j,zoom);
+    else draw(lower,src,j*w,h,w,d,j,zoom);
+  }
+}
+function divide(value) {
+  frac=Math.min(1,Math.max(0,value));
+  cmp.style.setProperty('--cut',frac*100+'%');
+  byId('divide').value=Math.round(frac*100);
+  paint();
+}
+function mode(on) {
+  split=on;
+  cmp.classList.toggle('wipe',on);
+  byId('sliding').hidden=!on;
+  byId('both').setAttribute('aria-pressed',String(!on));
+  byId('wipe').setAttribute('aria-pressed',String(on));
+  upper.canvas.width=w;
+  upper.canvas.height=h;
+  lower.canvas.width=(on?1:2)*w;
+  lower.canvas.height=d;
+  byId('stage').style.aspectRatio=lower.canvas.width+'/'+h;
+  byId('micro').style.aspectRatio=lower.canvas.width+'/'+d;
+  divide(.5);
+}
+function renderAt(t) {
+  if(waiting||movie.seeking||movie.paused)return;
+  frame=frameOf(t);
+  canDraw=true;
+  ui();
+  paint();
+}
+function follow() {
+  if(movie.requestVideoFrameCallback) {
+    movie.requestVideoFrameCallback((_,meta)=>{renderAt(meta.mediaTime);follow()});
+  } else requestAnimationFrame(()=>{renderAt(movie.currentTime);follow()});
+}
+function showPreset(n,id) {
+  if(!frames.has(n))frames.set(n,Promise.all(['a','b'].map(prefix=>new Promise((ok,no)=>{
+    const image=new Image();
+    image.onload=()=>ok(image);
+    image.onerror=no;
+    image.src=prefix+n+'.png';
+  }))));
+  frames.get(n).then(images=>{
+    if(id===request&&movie.paused&&frame===n){exact=images;ui();paint()}
+  }).catch(()=>{byId('status').textContent='定格图未载入，显示视频帧'});
+}
+function seek(n,freeze=true) {
+  userSelected=true;
+  frame=Math.max(0,Math.min(last,Math.round(n)));
+  waiting=true;
+  exact=null;
+  const id=++request;
+  if(freeze)movie.pause();
+  byId('tap').hidden=true;
+  ui();
+  if(movie.readyState>=1)movie.currentTime=(frame+.1)/fps;
+  if(freeze&&presets.has(frame))showPreset(frame,id);
+}
+function start() {
+  if(movie.ended)seek(0,false);
+  exact=null;
+  request++;
+  byId('tap').hidden=true;
+  movie.play().catch(e=>{
+    if(e.name!=='AbortError'){ui();byId('tap').hidden=false}
+  });
+}
+movie.muted=true;
+movie.onloadedmetadata=()=>{movie.currentTime=(frame+.1)/fps};
+movie.onseeked=()=>{
+  if(movie.seeking)return;
+  canDraw=true;
+  waiting=false;
+  frame=frameOf(movie.currentTime);
+  if(!presets.has(frame))exact=null;
+  ui();
+  paint();
+};
+movie.onplaying=()=>{byId('tap').hidden=true;ui()};
+movie.onpause=ui;
+movie.onerror=()=>{byId('status').textContent='视频未载入，请检查文件或服务';byId('tap').hidden=false};
+movie.onwaiting=()=>{byId('status').textContent='正在缓冲同帧视频…'};
+byId('play').onclick=()=>movie.paused?start():movie.pause();
+byId('tap').onclick=start;
+byId('sound').onclick=()=>{movie.muted=!movie.muted;if(movie.paused&&!movie.muted)start();ui()};
+byId('home').onclick=()=>{seek(0,false);start()};
+byId('stop').onclick=()=>seek(frame);
+byId('prev').onclick=()=>seek(frame-1);
+byId('next').onclick=()=>seek(frame+1);
+function setZoom(z) {
+  zoom=z;
+  const label=multiple=>Number((cfg.zoom*multiple).toFixed(2))+'×';
+  byId('detailLabel').textContent='同一部位 · 局部 '+label(zoom);
+  byId('zoom').textContent=z===1?'放大至 '+label(2):'还原至 '+label(1);
+  paint();
+}
+byId('zoom').onclick=()=>setZoom(zoom===1?2:1);
+byId('both').onclick=()=>mode(false);
+byId('wipe').onclick=()=>mode(true);
+byId('divide').oninput=e=>divide(+e.target.value/100);
+timeline.onpointerdown=()=>{resume=!movie.paused;movie.pause()};
+timeline.oninput=e=>seek(+e.target.value);
+function endDrag(){if(resume){resume=false;start()}}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
+for(const el of [byId('stage'),byId('micro')]) {
+  let pointer=null,origin=0;
+  function move(e) {
+    if(e.pointerId!==pointer)return;
+    if(!split){if(Math.abs(e.clientX-origin)<5)return;mode(true)}
+    const box=el.getBoundingClientRect();
+    divide((e.clientX-box.left)/box.width);
+  }
+  el.onpointerdown=e=>{
+    if(e.target===byId('tap'))return;
+    pointer=e.pointerId;
+    origin=e.clientX;
+    el.setPointerCapture(pointer);
+    if(split)move(e);
+  };
+  el.onpointermove=move;
+  el.onpointercancel=el.onpointerup=()=>{pointer=null};
+}
+window.onkeydown=e=>{
+  if(['INPUT','BUTTON','A'].includes(e.target.tagName))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(frame+(e.key==='ArrowLeft'?-1:1))}
+  if(e.code==='Space'){e.preventDefault();movie.paused?start():movie.pause()}
+};
+poster.onload=paint;
+poster.src='start.jpg';
+mode(false);
+setZoom(1);
+ui();
+follow();
+// Use a local blob for simple HTTP servers that cannot seek with byte ranges.
+async function load() {
+  let url='pair.mp4';
+  if(/^https?:$/.test(location.protocol)) {
+    try {
+      const probe=await fetch(url,{headers:{Range:'bytes=0-0'}});
+      if(probe.status===200)url=URL.createObjectURL(await probe.blob());
+      else if(probe.body)await probe.body.cancel();
+    } catch {}
+  }
+  movie.src=url;
+  if(!userSelected)start();
+}
+load();
+</script></body></html>
