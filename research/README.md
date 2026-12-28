@@ -1,5 +1,7 @@
 # 研究索引
 
+- [先看观众，再选 IP 和定形象](pet-ip-market-2026-12-28.md)收录选题方法、逐项设计依据和[宠物 IP 对照页](https://farmcan.pages.dev/creation/pet-ip/)。
+
 - [前 AI 时代的热门视频选材库](pre-ai-video-2026-12-24.md)收录墨水入江流 27 条作品、前六条镜头分析、原片线索和选角方法。
 
 - [王者荣耀 · 分路创作](../projects/hok-lane-songs/README.md)按射手、中路、打野、对抗路、辅助分目录存放 222 句社区短摘。[五路选句表](../projects/hok-lane-songs/hok-lane-songs.xlsx)可按编号回查原文。

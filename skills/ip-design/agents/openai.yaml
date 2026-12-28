@@ -1,0 +1,4 @@
+interface:
+  display_name: "IP 设计 · 先看观众"
+  short_description: "先看高互动原作和观众反应，再判断角色的记忆点与追更理由"
+  default_prompt: "用 $ip-design 先查同类原作和评论，区分观众反馈与创作假设，再给出适合这个角色的小样验证方案。"

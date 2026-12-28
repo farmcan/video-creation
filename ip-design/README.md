@@ -1,5 +1,7 @@
 # IP 设计档案
 
+开工先读 [IP 设计技能](../skills/ip-design/SKILL.md) 和 [市场选题方法](../research/pet-ip-market-2026-12-28.md)。本次[写实粉猪研究](https://farmcan.pages.dev/creation/pet-ip/#evidence)与早期卡通试稿分开，先看市场和观众偏好，改一处也复核。
+
 - [Crabro · Bro 1 和 Bro 2](../ip/crabro/README.md)收录双蟹定稿、透明全身图和短内容的角色约定。
 - [侧眼鼠](side-eye-mouse/README.md)记录从照片提取神态、舍弃复杂造型、改成线稿的过程。两张简稿待选。
 - [侧眼鼠参考图与来源](side-eye-mouse/REFERENCES.md)记录每张参考图看了什么、借用了什么，以及热度数据的口径。
