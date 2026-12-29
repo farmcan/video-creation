@@ -76,6 +76,8 @@ nav a.yungu:is(:hover,:focus-visible){background:#ffcf92}
 @media(max-width:359px){header:has(a[href="#files"]) nav{font-size:10px;letter-spacing:-.04em}header:has(a[href="#files"]) nav a{padding-inline:1px}}
 
 /* Keep the study link visible even on narrow screens. */
+header nav .pigBook{color:#792c28;background:#ffdad2}
+header nav .pigBook:hover{background:#ffc2b6}
 header nav .hookBook{color:#913b24;background:#ffe2cf}
 header nav .hookBook:hover{background:#ffc8ac}
 header nav .compareBook{background:#c5eee6;color:#105a50}

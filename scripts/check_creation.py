@@ -73,6 +73,7 @@ for item in expected:
             assert 'sample.mp4' in t and '../' in parser.urls
             assert not any(x in t for x in ('<iframe', 'data:video', 'oss://', 'https://', 'http://'))
         if item=='index.html':
+            assert parser.urls.count('https://farmcan.pages.dev/creation/pig-motion/')==1
             assert parser.urls.count('https://farmcan.pages.dev/creation/pet-ip/') == 1
             assert parser.urls.count('compare/') == 1
             assert {'first-three/', 'shorts/', 'pig-lab/'} <= set(parser.urls)
