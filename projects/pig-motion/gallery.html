@@ -59,7 +59,19 @@ function saved(){
 function source(r){const a=el('a','credit',r.credit+' ↗');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function downloads(r,box,full=false){
  for(const k of ['mp4','gif'])if(r[k]){
- const a=el('a','download',(full?'下载 ':'↓ ')+k.toUpperCase());a.href=r[k];a.download=num(all.indexOf(r)+1)+'-'+r.title+'.'+k;box.append(a)
+ const a=el('a','download',(full?'下载 ':'↓ ')+k.toUpperCase());a.href=r[k];a.download=num(all.indexOf(r)+1)+'-'+r.title+'.'+k;box.append(a);
+ if(r[k].startsWith('/api/creation/play/'))a.onclick=async event=>{
+  event.preventDefault();if(a.dataset.busy)return;
+  a.dataset.busy='1';const caption=a.textContent;a.textContent='获取中…';
+  try{
+   const res=await fetch(r[k],{credentials:'same-origin',redirect:'error',cache:'no-store'});
+   if(!res.ok||!res.headers.get('content-type')?.startsWith(k==='mp4'?'video/mp4':'image/gif'))throw Error(String(res.status));
+   const link=el('a'),url=URL.createObjectURL(await res.blob());link.download=a.download;link.href=url;
+   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.textContent=caption
+  }catch(e){
+   a.textContent=e.message==='401'?'请重新登录':'重试 '+k.toUpperCase();
+  }finally{delete a.dataset.busy}
+ }
  }}
 function sync(){
  $('play').textContent=auto?'Ⅱ　暂停预览':'▷　自动预览';
